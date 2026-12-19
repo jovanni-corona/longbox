@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Longbox</title>
 <meta name="claude:search" content="A hub of Marvel comic reading orders: Hickman's Marvel run, Frank Miller's Daredevil, Civil War, House of M, Annihilation, Planet Hulk, Infinity, Secret Wars and more. Pick a story and one big button opens the next issue in order. Track what's read, skip series or tie-ins, search, and paste in your own lists. The home screen is a dark bookshelf: tap a spine and the book slides out, turns and opens into a white page with a linked trail of issues. A comic tracker or reading order app.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Audiowide&family=Bungee&family=Cinzel:wght@900&family=Germania+One&family=Limelight&family=Londrina+Solid:wght@900&family=Michroma&family=Racing+Sans+One&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Audiowide&family=Bungee&family=Cinzel:wght@900&family=Germania+One&family=Limelight&family=Londrina+Solid:wght@900&family=Michroma&family=Racing+Sans+One&family=Saira+Stencil+One&family=Share+Tech+Mono&family=Syncopate:wght@700&display=swap">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="Longbox">
@@ -63,7 +63,7 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 <div id="splash"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></div>
 <div id="shelf">
 <header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><div id="hart"></div><div class="w"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><p id="tally"></p><button id="hgo">Continue</button></div></header>
-<div class="w case"><h2>Creator runs and your own lists</h2><div class="shelfrow" id="runs"></div><h2>Events, oldest first</h2><div class="shelfrow" id="events"></div></div>
+<div class="w case"><div class="duo"><div><h2>Creator runs and your own lists</h2><div class="shelfrow" id="runs"></div></div><section id="journal"></section></div><h2>Events, oldest first</h2><div class="shelfrow" id="events"></div></div>
 <div class="w" id="tools">
 <details id="add"><summary>Add your own order</summary>
 <form id="form"><label for="lname">Name<input id="lname" autocomplete="off" placeholder="Immortal Hulk"></label>
@@ -102,24 +102,62 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 <dialog id="stage" aria-labelledby="sname"><div id="sart"></div><button id="sback"><svg viewBox="0 0 20 20" style="width:18px" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Put it back</button>
 <div id="sgrid"><div id="bk"><div id="bk3"><div id="side"></div><div id="page"></div><div id="front"></div></div></div><div id="sinfo"><p id="sname"></p><p id="spitch"></p><div id="sfacts"></div><button id="sopen"></button></div></div></dialog>
 <style>
-#read{--a:light-dark(var(--f),color-mix(in oklab,var(--f),white 48%));animation:fade .4s}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:17px}#back{min-height:48px;display:flex;align-items:center;gap:8px}
-#now{padding:4px max(16px,4vw) 22px}
-#art{position:relative;width:min(62vw,300px);aspect-ratio:1;margin:2px auto 12px}#ring{position:absolute;inset:0}#ring rect{fill:light-dark(#c9c9c6,#4b4b50)}#ring .on{fill:var(--a)}
-#pic{position:absolute;inset:10%;border-radius:50%;overflow:hidden;background:var(--f)}
-.who{display:flex;align-items:center;gap:10px;border-top:2px solid var(--ink);padding-top:10px}#tglyph{width:26px;height:26px;flex:none;color:var(--a)}#title{font-weight:600;line-height:1.2}#part{white-space:pre;margin:0 0 0 auto;font-size:15px;color:var(--soft);text-align:right;line-height:1.2}
-#name{font-size:clamp(27px,6.6vw,40px);font-weight:500;line-height:1.05;margin:12px 0 0;text-wrap:balance}
-#num{font-size:clamp(70px,19vw,124px);font-weight:600;line-height:.95;letter-spacing:-.03em;margin:0 0 4px -3px}#num:empty{display:none}
-#sub{margin:0 0 14px;color:var(--soft)}
-.go{display:block;background:var(--ink);color:var(--bg);font-weight:600;font-size:20px;line-height:1.2;padding:18px 14px;text-align:center;text-decoration:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two button,#more summary{min-height:48px;border:2px solid var(--ink);text-align:center;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer;list-style:none}#more summary::-webkit-details-marker{display:none}
-#more[open]{grid-column:1/-1}.acts2>*{display:flex;align-items:center;min-height:46px;width:100%;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-#side2{padding:0 max(16px,4vw) 40px}
+#read{animation:fade .4s;color:var(--ink);background:var(--pat) var(--bg)}
+#read,[class*=th-]{--rail:color-mix(in srgb,var(--ink) 34%,var(--bg))}:where(#read){--a:light-dark(var(--f),color-mix(in oklab,var(--f),white 48%))}
+:where(#read,#pop){--face:Jost,Arial,sans-serif;--fw:600;--fst:100%;--fs:1;--bw:2px;--br:0;--tr:50%;--rw:4px;--mh:none;--mv:none;--pat:none}
+#now{transition:background-color .4s}
+[class*=th-]{--soft:color-mix(in srgb,var(--ink) 72%,var(--bg));--line:color-mix(in srgb,var(--ink) 24%,var(--bg));--p:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);background:var(--pat) var(--bg)}
+#pop[class*=th-]{background:var(--bg)}
+section[data-p]{margin-inline:calc(var(--sp)*-1);padding-inline:var(--sp)}.ch{margin-inline:calc(var(--sp)*-1);padding-inline:var(--sp)}
+.th-lab{--bg:light-dark(#f2f8fc,#0a1730);--ink:light-dark(#0b1c3d,#e8f3ff);--a:light-dark(#1455d9,#74c5ff);--rw:3px;--pat:linear-gradient(var(--p) 1px,#0000 1px) 0 0/22px 22px,linear-gradient(90deg,var(--p) 1px,#0000 1px) 0 0/22px 22px}
+.th-phoenix{color-scheme:dark;--bg:#2b0906;--ink:#ffead2;--a:#ff8f26;--face:"Racing Sans One",Jost,sans-serif;--fw:400;--rw:6px;--br:0 22px 0 22px;--mh:repeating-linear-gradient(115deg,#000 0 14px,#0000 14px 19px);--mv:repeating-linear-gradient(155deg,#000 0 14px,#0000 14px 19px);--pat:repeating-linear-gradient(118deg,#ff8f2614 0 3px,#0000 3px 26px)}
+.th-avengers{--bg:light-dark(#fcefeb,#2a070c);--ink:light-dark(#3c0714,#ffe7e3);--a:light-dark(#b80f2a,#ff6a6e);--face:Archivo,Arial,sans-serif;--fst:112%;--fw:900;--fs:.84;--bw:4px;--rw:9px;--pat:linear-gradient(90deg,var(--p) 0 10px,#0000 10px 15px,var(--p) 15px 18px,#0000 18px)}
+.th-infinity{color-scheme:dark;--bg:#150a33;--ink:#f0e8ff;--a:#63e2d2;--face:Michroma,Jost,sans-serif;--fw:400;--fs:.68;--br:16px;--rw:5px;--mh:radial-gradient(circle,#000 2.4px,#0000 2.6px) 0 50%/11px 5px repeat-x;--mv:radial-gradient(circle,#000 2.4px,#0000 2.6px) 50% 0/5px 11px repeat-y;--pat:radial-gradient(circle,#ffffff45 1px,#0000 1.4px) 0 0/53px 61px,radial-gradient(circle,#63e2d250 1.4px,#0000 1.8px) 21px 33px/89px 97px}
+.th-worlds{color-scheme:dark;--bg:#06292c;--ink:#e4fbf5;--a:#93f1da;--face:Syncopate,Jost,sans-serif;--fw:700;--fs:.7;--rw:8px;--mh:linear-gradient(#000 0 2px,#0000 2px 6px,#000 6px);--mv:linear-gradient(90deg,#000 0 2px,#0000 2px 6px,#000 6px);--pat:repeating-radial-gradient(circle at 100% 0,#0000 0 58px,var(--p) 58px 59px)}
+.th-worlds .box:not(.tie){box-shadow:5px -5px 0 -2px var(--bg),5px -5px 0 0 var(--rail),10px -10px 0 -2px var(--bg),10px -10px 0 0 var(--rail)}
+.th-clock{color-scheme:dark;--bg:#0d0d10;--ink:#f5f5f5;--a:#ff4852;--face:"Share Tech Mono",ui-monospace,monospace;--fw:400;--bw:1px;--rw:12px;--mh:repeating-linear-gradient(90deg,#000 0 2px,#0000 2px 7px);--mv:repeating-linear-gradient(#000 0 2px,#0000 2px 7px);--pat:repeating-linear-gradient(90deg,var(--p) 0 1px,#0000 1px 9px) 0 0/100% 7px repeat-x}
+.th-patch{--bg:light-dark(#f4e6cb,#2a1006);--ink:light-dark(#32130a,#fbe7c8);--a:light-dark(#ab400e,#f5a04a);--face:"Germania One",Jost,sans-serif;--fw:400;--fs:1.06;--bw:3px;--rw:6px;--pat:linear-gradient(30deg,var(--p) 1px,#0000 1.5px) 0 0/48px 28px,linear-gradient(-30deg,var(--p) 1px,#0000 1.5px) 0 0/48px 28px,linear-gradient(90deg,var(--p) 1px,#0000 1px) 0 0/48px 28px}
+.th-patch .tie>div{clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%);border:0;border-radius:0}
+.th-noir{color-scheme:dark;--bg:#17060a;--ink:#ffe8e0;--a:#ff5443;--face:"Alfa Slab One",Jost,serif;--fw:400;--fs:.86;--rw:3px;--pat:repeating-linear-gradient(105deg,#ffffff0d 0 1px,#0000 1px 17px)}
+.th-gems{color-scheme:dark;--bg:#25104a;--ink:#fff4da;--a:#ffd04d;--face:Bungee,Jost,sans-serif;--fw:400;--fs:.8;--bw:3px;--rw:7px;--pat:radial-gradient(circle,#ff6bb024 7px,#0000 7.6px) 0 0/46px 46px,radial-gradient(circle,#5fd4ff22 7px,#0000 7.6px) 23px 23px/46px 46px}.th-gems .box:not(.tie){box-shadow:6px 6px 0 #ff6bb0}
+.th-dream{--bg:light-dark(#fff1f4,#33081f);--ink:light-dark(#4a0a2c,#ffe4eb);--a:light-dark(#b81250,#ff97b6);--face:Limelight,Jost,serif;--fw:400;--fs:.95;--br:200px 200px 0 0;--rw:7px;--mh:linear-gradient(#000 0 1.5px,#0000 1.5px 5.5px,#000 5.5px);--mv:linear-gradient(90deg,#000 0 1.5px,#0000 1.5px 5.5px,#000 5.5px);--pat:radial-gradient(ellipse 12px 24px at 50% 100%,color-mix(in srgb,var(--a) 8%,transparent) 98%,#0000) 0 0/40px 40px}.th-dream .box:not(.tie)>div{border-radius:200px 200px 0 0}
+.th-swarm{color-scheme:dark;--bg:#10170a;--ink:#ecf8cc;--a:#b9e441;--face:Audiowide,Jost,sans-serif;--fw:400;--fs:.84;--rw:5px;--mh:repeating-linear-gradient(60deg,#000 0 5px,#0000 5px 9px);--mv:repeating-linear-gradient(30deg,#000 0 5px,#0000 5px 9px);--pat:repeating-linear-gradient(60deg,var(--p) 0 1px,#0000 1px 13px),repeating-linear-gradient(-60deg,var(--p) 0 1px,#0000 1px 13px)}
+.th-swarm .tie>div{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);border:0;border-radius:0}
+.th-arena{--bg:light-dark(#f8e5c4,#2f1506);--ink:light-dark(#3c1b08,#ffe9c8);--a:light-dark(#9c3f0b,#ffb657);--face:Cinzel,Jost,serif;--fw:900;--fs:.88;--rw:8px;--mh:linear-gradient(#000 0 2px,#0000 2px 6px,#000 6px);--mv:linear-gradient(90deg,#000 0 2px,#0000 2px 6px,#000 6px);--pat:repeating-linear-gradient(90deg,color-mix(in srgb,var(--a) 8%,transparent) 0 10px,#0000 10px 34px)}.th-arena .box:not(.tie){border-bottom-width:9px;border-top-width:6px}.th-arena .tie>div{border:6px double var(--ink)}
+.th-civil{color-scheme:dark;--bg:#17131a;--ink:#fff6e2;--a:#ffe6a6;--face:"Saira Stencil One",Jost,sans-serif;--fw:400;--fs:.95;--bw:3px;--rw:6px;--pat:linear-gradient(94deg,#12397a 49.7%,#fff3c9 49.8% 50.2%,#7f1522 50.3%)}
+.th-stone{color-scheme:dark;--bg:#1f291d;--ink:#eff6de;--a:#bde364;--face:"Londrina Solid",Jost,sans-serif;--fw:900;--fs:1.02;--bw:5px;--rw:12px;--pat:linear-gradient(152deg,#0000 49.4%,#0004 49.6% 50.3%,#0000 50.5%) 0 0/210px 170px,linear-gradient(28deg,#0000 49.5%,#0003 49.7% 50.2%,#0000 50.4%) 60px 40px/260px 210px}.th-stone .cell:nth-child(3n) .box:not(.tie){transform:rotate(-1.6deg)}.th-stone .cell:nth-child(4n+1) .box:not(.tie){transform:rotate(1.3deg)}
+#read{min-height:100vh;min-height:100dvh}#read.th-civil{--pat:linear-gradient(94deg,#12397a 50%,#7f1522 50.1%)}@media(min-width:740px){#cv{height:96px!important}}
+.vh{position:absolute!important;width:1px!important;height:1px;overflow:hidden;clip-path:inset(50%);padding:0!important;border:0!important}
+#read svg,#side2 .top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#deck svg,#list svg{width:100%;height:100%;fill:#000;stroke-width:initial;stroke:none;stroke-linecap:initial}
+.top{display:flex;align-items:center;gap:10px;min-height:56px}.top button{min-height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:16px;flex:none}#mapb,#gopen{border:1.5px solid var(--rail);padding:0 14px}
+.where{flex:1;line-height:1.2}.where b{display:block;font-weight:600;font-size:17px}.where span{font-size:15px;color:var(--soft);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#deckv{height:100vh;height:100dvh;min-height:600px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:4px max(16px,3vw) 10px;max-width:1180px;margin:auto;overflow:clip}
+#deck{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;container-type:size;overflow:clip;overflow-clip-margin:4px;margin-top:4px}
+.cm{background:var(--bg)!important;transform-origin:50% 0;position:absolute;bottom:0;left:50%;height:min(93cqh,136cqw);aspect-ratio:2/3;margin-left:calc(min(93cqh,136cqw)/-3);transition:transform .38s cubic-bezier(.3,.1,.2,1),opacity .3s;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1.5px var(--ink);will-change:transform}
+.cm::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;transition:opacity .3s}
+.mast{flex:none;padding:5% 6% 4%;font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(min(93cqh,136cqw)*.066*var(--fs));line-height:1.02;color:var(--a);overflow-wrap:anywhere;background:var(--bg)}
+.ca{flex:1;min-height:0;margin:0 6%;border-radius:4px;overflow:hidden;background:var(--f)}.ca img{width:100%;height:100%;object-fit:cover;display:block}
+.foot{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:3.5% 6% 5%;background:var(--bg)}.foot b{font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(min(93cqh,136cqw)*.125*var(--fs));line-height:.9}.foot em{font-style:normal;font-size:max(13px,calc(min(93cqh,136cqw)*.032));line-height:1.1;color:var(--soft);text-align:right}
+.cm.pic .mast{display:none}.cm.pic .ca{margin:0;border-radius:0;position:absolute;inset:0}.cm.pic .foot{position:absolute;left:0;bottom:0;border-radius:0 10px 0 0;padding:10px 14px}.cm.pic .foot b{font-size:calc(min(93cqh,136cqw)*.06*var(--fs))}
+.cm>u{position:absolute;right:5%;top:3.4%;width:40px;height:40px;border-radius:50%;background:var(--ink);opacity:0;transform:scale(1.8);transition:.3s}.cm>u::after{content:"";position:absolute;left:15px;top:9px;width:9px;height:16px;border:solid var(--bg);border-width:0 3.5px 3.5px 0;transform:rotate(42deg)}.cm.read>u{opacity:1;transform:none}.cm.read .ca{opacity:.5}
+#info{padding-top:12px;text-align:center}#line{margin:0;font-size:21px;line-height:1.15;font-weight:600}@media(max-width:899px),(min-height:1001px){#line:not(.show){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}#sub{margin:2px 0 10px;color:var(--soft);font-size:16px;line-height:1.3}
+#spot{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px;background:var(--a);color:var(--bg);font-weight:600;font-size:15.5px;margin-bottom:10px}#spot svg{width:18px;height:18px}
+.ctl{display:grid;grid-template-columns:58px minmax(0,1fr) 58px;gap:8px}.ctl>*{min-height:58px;border-radius:14px;display:grid;place-items:center}.ctl button{border:1.5px solid var(--rail)}.ctl button:disabled{opacity:.3}
+#go{background:var(--ink);color:var(--bg);font-weight:600;font-size:19px;line-height:1.15;text-align:center;text-decoration:none;padding:6px 12px}
+.acts3{display:flex;justify-content:center;gap:4px;margin-top:4px}.acts3 button{flex:1;max-width:130px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;line-height:1.1}.acts3 svg{width:20px!important;height:20px!important}
+#scrub{position:relative;margin-top:4px}#cv{display:block;width:100%;height:82px;touch-action:none;cursor:ew-resize}#scrub .cnt{margin:4px 0 0;text-align:center;font-size:14px;color:var(--soft);line-height:1.2}
+#bub{position:absolute;bottom:calc(100% - 8px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px;font-weight:600;font-size:16px;white-space:nowrap;z-index:5;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px) and (max-height:1000px){#deckv{grid-template:"t t" auto "d i" minmax(0,1fr) "s s" auto/minmax(0,1.05fr) minmax(320px,.95fr);column-gap:40px}.top{grid-area:t}#deck{grid-area:d}#info{grid-area:i;align-self:center;text-align:left}#scrub{grid-area:s}#side2 .top{grid-area:auto}
+#line{display:flex;flex-direction:column}#name{font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(clamp(30px,3.4vw,46px)*var(--fs));line-height:1.04}#num{font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(clamp(80px,10vw,132px)*var(--fs));line-height:1}#sub{font-size:18px;margin:8px 0 16px}.acts3{justify-content:flex-start}}
+#clinks{margin-top:6px}#clinks>*{display:flex;align-items:center;min-height:48px;width:100%;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}#clinks>:last-child{border:0}
+#pop,#gal{border-radius:16px}#cread,.tiles button{border-radius:12px}.tiles button{border-width:1.5px;border-color:var(--rail)}#cx,#cedit{border-radius:12px}
+#side2{--sp:max(16px,4vw);padding:4px var(--sp) 40px;max-width:1100px;margin:auto;overflow-x:clip}
 #pitch{font-size:clamp(22px,4.6vw,30px);line-height:1.22;font-weight:400;margin:22px 0 18px;max-width:24em;text-wrap:pretty}#pitch:empty{display:none}
 #mode{display:flex;border:2px solid var(--ink);margin:0 0 12px}#mode button{flex:1;min-height:44px;padding:4px 8px;text-align:center;font-weight:500;line-height:1.15}#mode [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #skipped{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#skipped button{border:1px solid var(--soft);min-height:40px;padding:4px 12px}
 #list{margin-top:18px}
-.ch{display:flex;align-items:center;gap:14px;margin:0;background:var(--ink);color:var(--bg);padding:12px 14px;scroll-margin-top:10px;font-weight:500;font-size:23px;line-height:1.1}.ch>b{font-size:40px;font-weight:600;line-height:1;flex:none;min-width:26px}.ch>span{flex:1}.ch small{font-weight:400;font-size:16px;line-height:1.3;margin-top:3px}.ch em{font-style:normal;font-weight:400;font-size:16px;flex:none}
+.ch{position:relative;display:flex;align-items:center;gap:14px;margin:0;background:var(--a);color:var(--bg);padding:12px 14px;scroll-margin-top:10px;font-weight:500;font-size:calc(25px*var(--fs));line-height:1.12}.ch>b{font-size:calc(42px*var(--fs));font-weight:600;line-height:1;flex:none;min-width:26px}.ch>span{flex:1}.ch small{font-weight:400;font-size:16px;line-height:1.3;margin-top:3px}.ch em{font-style:normal;font-weight:400;font-size:16px;flex:none}
 section[data-p]{scroll-margin-top:8px}
 #parts p{margin:0 0 8px;color:var(--soft);font-size:16px}#parts div{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}#parts button{position:relative;flex:none;min-height:46px;padding:4px 14px 6px 10px;border:2px solid var(--ink);display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}#parts b{font-size:21px}#parts [aria-current]{background:var(--ink);color:var(--bg)}#parts i{position:absolute;left:0;bottom:0;height:4px;background:var(--a)}
 #key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 0;font-size:16px}#key span{display:flex;align-items:center;gap:8px}#key i{width:15px;height:21px;border:2px solid var(--ink);background:var(--a)}#key .o{width:18px;height:18px;border-radius:50%}
@@ -130,44 +168,106 @@ section[data-p]{scroll-margin-top:8px}
 .hits{margin:4px 0 8px;color:var(--soft)}
 .trail{--g:22px;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:var(--g);padding:26px 0;isolation:isolate}
 .cell{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3}
-.cell>u{position:absolute;z-index:-1;background:light-dark(#c9c9c6,#4b4b50)}.cell>u::after{content:"";position:absolute;inset:0;background:var(--ink);transition:transform .6s cubic-bezier(.4,0,.2,1)}
-.cell[data-to=right]>u{left:50%;width:calc(100% + var(--g))}.cell[data-to=left]>u{right:50%;width:calc(100% + var(--g))}.cell[data-to=right]>u,.cell[data-to=left]>u{height:4px;top:calc(50% - 2px)}.cell[data-to=down]>u{top:50%;height:calc(100% + var(--g));width:4px;left:calc(50% - 2px)}
+.cell>u{position:absolute;z-index:-1;background:var(--rail)}.cell>u::after{content:"";position:absolute;inset:0;background:var(--ink);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.cell[data-to=right]>u{left:50%;width:calc(100% + var(--g))}.cell[data-to=left]>u{right:50%;width:calc(100% + var(--g))}.cell[data-to=right]>u,.cell[data-to=left]>u{height:var(--rw);top:calc(50% - var(--rw)/2);-webkit-mask:var(--mh);mask:var(--mh)}.cell[data-to=down]>u{top:50%;height:calc(100% + var(--g));width:var(--rw);left:calc(50% - var(--rw)/2);-webkit-mask:var(--mv);mask:var(--mv)}
 .cell>u::after{transform:scaleX(0);transform-origin:0 0}.cell[data-to=left]>u::after{transform-origin:100% 0}.cell[data-to=down]>u::after{transform:scaleY(0)}.cell.past>u::after{transform:none!important}.loose u{display:none}
-.cell[data-to=end]>u{top:50%;height:calc(50% + 26px);width:4px;left:calc(50% - 2px)}.cell[data-to=end]>u::after{transform:scaleY(0)}
-.cell.from::before{content:"";position:absolute;z-index:-1;top:-26px;height:calc(50% + 26px);width:4px;left:calc(50% - 2px);background:light-dark(#c9c9c6,#4b4b50)}.cell.from.past::before{background:var(--ink)}
-.box{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--ink)}
+.cell[data-to=wrap]>u{left:50%;width:calc(50% + var(--sp));height:var(--rw);top:calc(50% - var(--rw)/2);-webkit-mask:var(--mh);mask:var(--mh)}
+.cell.from::before{content:"";position:absolute;z-index:-1;right:50%;width:calc(50% + var(--sp));height:var(--rw);top:calc(50% - var(--rw)/2);-webkit-mask:var(--mh);mask:var(--mh);background:var(--rail)}.cell.from.past::before{background:var(--ink)}
+.box{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);border:var(--bw) solid var(--ink);border-radius:var(--br)}
 .box>div{flex:1;min-height:0;overflow:hidden;background:var(--f);transition:opacity .4s}.box img,#pic img,#cart img{display:block;width:100%;height:100%;object-fit:cover}
-.box>span{flex:none;height:66px;padding:6px 8px;font-size:14px;line-height:1.1;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;overflow-wrap:anywhere}
-.box i{font-style:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.box b{font-size:23px;font-weight:600;line-height:1}.gate b{font-size:16px}.gate{border-style:dashed}
-.tie{border:0;height:auto;width:70%;background:none;display:block}.tie>div{aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background-clip:padding-box}.tie>span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:142%;height:auto;padding:3px 2px 4px;text-align:center;gap:2px;font-size:13.5px;background:var(--bg);align-items:center}.tie b{font-size:18px}.tie.done::before{right:-4px;top:-2px}.tie.done::after{right:5.5px;top:4px}
+.box:not(.tie){overflow:hidden}.box>span{flex:none;height:72px;padding:6px 8px;font-size:14px;line-height:1.1;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;overflow-wrap:anywhere}
+.box i{flex:none;font-style:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.box b{font-size:calc(24px*var(--fs));font-weight:600;line-height:1}.gate b{font-size:16px}.gate{border-style:dashed}
+.tie{border:0;height:auto;width:70%;background:none;display:block}.tie>div{aspect-ratio:1;border-radius:var(--tr);border:2px solid var(--ink);background-clip:padding-box}.tie>span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:142%;height:auto;padding:3px 2px 4px;text-align:center;gap:2px;font-size:13.5px;background:var(--bg);align-items:center}.tie b{font-size:calc(18px*var(--fs))}.tie.done::before{right:-4px;top:-2px}.tie.done::after{right:5.5px;top:4px}
 .box>div{position:relative}.box>div::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .4s}.done>div::after{opacity:.64}.done::before{content:"";position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);z-index:1;animation:stamp .35s}.done::after{content:"";position:absolute;right:17.5px;top:13px;width:9px;height:14px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(42deg);z-index:2}
 @keyframes stamp{from{transform:scale(2.2);opacity:0}}
-.box.cur:not(.tie){background:var(--a);border-color:var(--a);color:var(--bg);outline:5px solid var(--a);outline-offset:0}.tie.cur>div{outline:7px solid var(--a)}.tie.cur>span{color:var(--a);font-weight:700;margin-top:7px}
+.box.cur:not(.tie){background:var(--a);border-color:var(--a);color:var(--bg);outline:5px solid var(--a);outline-offset:0}.tie.cur>div{outline:7px solid var(--a)}.th-patch .tie.cur>div,.th-swarm .tie.cur>div{outline:0}.th-patch .tie.cur,.th-swarm .tie.cur{filter:drop-shadow(5px 0 0 var(--a)) drop-shadow(-5px 0 0 var(--a)) drop-shadow(0 5px 0 var(--a)) drop-shadow(0 -5px 0 var(--a))}.th-patch .tie.cur>span,.th-swarm .tie.cur>span{color:var(--bg)!important;background:var(--a)}
+.tie.cur>span{color:var(--a);font-weight:700;margin-top:7px}
 #pop{border:0;padding:0;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);max-height:92dvh}#pop::backdrop{background:#000b}
-#cart{height:210px;background:var(--f);overflow:hidden}#cart.own img{object-fit:contain}#pop .in{padding:14px 16px 18px}#cname{font-size:27px;font-weight:500;line-height:1.1;margin:0}#ctier{margin:2px 0 12px;color:var(--soft)}
+#cart{height:210px;background:var(--f);overflow:hidden}#cart.own img{object-fit:contain}#pop .in{padding:14px 16px 18px}#cname{font-size:calc(28px*var(--fs));font-weight:500;line-height:1.1;margin:0}#ctier{margin:2px 0 12px;color:var(--soft)}
 #cread{display:block;background:var(--ink);color:var(--bg);text-align:center;font-weight:600;font-size:19px;padding:14px;text-decoration:none}
-#pop .acts button{display:block;width:100%;min-height:46px;border-bottom:1px solid var(--line)}#cx{position:absolute;right:8px;top:8px;width:44px;height:44px;background:#000b;color:#fff;text-align:center;font-size:24px;line-height:1}
+#pop button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;flex:none}#cname:focus,#gh:focus{outline:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.tiles button{min-height:88px;border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 4px;text-align:center;font-weight:500;font-size:16px;line-height:1.1}
+#cpics button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;border-bottom:1px solid var(--line);line-height:1.2}#cback{border-bottom:0!important;color:var(--soft)}
+#cedit{position:absolute;right:8px;top:158px;width:44px;height:44px;background:#000b;color:#fff;display:grid;place-items:center}#pop .msg:empty{display:none}
+#cx{position:absolute;right:8px;top:8px;width:44px;height:44px;background:#000b;color:#fff;text-align:center;font-size:24px;line-height:1}
 .minor{display:flex;gap:20px}.minor button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
-@media(min-width:740px){#read{display:grid;grid-template-columns:minmax(320px,41%) minmax(0,1fr);max-width:1500px;margin:auto}
-#now{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;padding:8px 26px 24px;border-right:2px solid var(--ink)}#art{width:min(100%,calc(100dvh - 500px),460px);min-width:200px;margin:auto}#info{flex:none}#name{font-size:clamp(28px,3.2vw,42px)}#num{font-size:clamp(84px,10vw,132px)}#side2{padding-inline:30px}}
+#side2 input,#mode,#parts button,#skipped button{border-radius:12px;border-width:1.5px;border-color:var(--rail)}#mode{overflow:hidden}#parts{margin-top:14px}#parts button{overflow:hidden}
+.box b em{font-family:Jost,Arial,sans-serif;font-stretch:100%;font-style:normal;font-weight:400;font-size:13px;color:inherit;opacity:.85;margin-left:auto}.box b{display:flex;align-items:baseline;gap:6px}
+@media(min-width:740px){#side2{--sp:30px}}
 </style>
 <div id="read" hidden>
-<header id="now"><div class="top"><button id="back"><svg viewBox="0 0 20 20" style="width:18px" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Bookshelf</button><span id="count"></span></div>
-<div id="art"><div id="ring"></div><div id="pic"></div></div>
-<div id="info"><div class="who"><span id="tglyph"></span><span id="title"></span><p id="part"></p></div><p id="name"></p><div id="num"></div><p id="sub"></p>
-<a class="go" id="go" rel="noopener"></a>
-<div class="two"><button id="skip">Mark read</button><details id="more"><summary>More</summary><div class="acts2"><a id="again" rel="noopener"></a><a id="web" target="_blank" rel="noopener">Open in browser</a><button id="series"></button><button id="undo">Undo</button></div></details></div></div></header>
-<main id="side2"><p id="pitch"></p>
+<div id="deckv">
+<header class="top"><button id="back" aria-label="Bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="where"><b id="title"></b><span id="part"></span></div><button id="aboutb" aria-label="About this story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 6.5 4.3 3 4.8v13.6c3.5-.5 7 0 9 1.7 2-1.7 5.500-2.200 9-1.700V4.800c-3.500-.5-7 0-9 1.700zM12 6.500V20"/></svg></button><button id="mapb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Browse</button></header>
+<div id="deck"></div>
+<div id="info"><p id="line"><span id="name"></span> <span id="num"></span></p><p id="why"></p><p id="sub" role="status"></p>
+<button id="spot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2"/></svg><span id="spotL"></span></button>
+<div class="ctl"><button id="pv" aria-label="Previous issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><a id="go" rel="noopener"></a><button id="nx" aria-label="Next issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+<div class="acts3"><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span id="skipL"></span></button><button id="picb" aria-label="Change the picture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/></svg><span>Picture</span></button><button id="moreb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></button><button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2"/></svg><span>Undo</span></button></div><div id="soon"></div></div>
+<div id="scrub"><div id="bub" hidden></div><canvas id="cv"></canvas><input id="rng" type="range" min="0" step="1" aria-label="Jump through the box" class="vh"><p class="cnt"></p></div>
+</div>
+<main id="intro" hidden><div id="iart"></div><header class="top"><button id="iback" aria-label="Bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><i style="flex:1"></i><button id="iclose">Go to the box</button></header><div id="ibody"></div></main>
+<main id="side2" hidden><header class="top"><button id="mapx" aria-label="Back to the box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="where"><b>Browse</b><span class="cnt"></span></div><button id="gopen">Add pictures</button></header>
+<p id="pitch"></p>
 <div id="mode" role="group" aria-label="What to read"></div><div id="skipped" hidden></div>
-<div class="row2"><input id="find" type="search" aria-label="Find an issue" placeholder="Find an issue" autocomplete="off"><button id="gopen">Add pictures</button></div>
-<div id="parts" hidden></div><div id="key" hidden></div>
+<input id="find" type="search" aria-label="Find an issue" placeholder="Find an issue, like Avengers 34" autocomplete="off">
+<div id="parts" hidden></div>
 <div id="list"></div>
-<p class="note" style="margin-top:24px">Tap a box to read it, start there, mark it read or give it your own picture. <span id="src"></span></p>
+<p class="note" style="margin-top:24px">Tap any comic to flip to it. <span id="src"></span></p>
 <div class="minor" id="own" hidden><button id="edit">Edit this list</button><button id="del">Delete this list</button></div>
 </main></div>
-<dialog id="gal" aria-labelledby="gh"><header><h2 id="gh">Add pictures</h2><p id="gsum"></p><p>One picture covers a whole series. Pick several at once to fill the list from top to bottom.</p><p id="gmsg" role="status"></p><button id="gx" aria-label="Close">×</button></header><div id="grows"></div><input type="file" id="gfile" accept="image/*" multiple hidden></dialog>
-<dialog id="pop" aria-labelledby="cname"><button id="cx" aria-label="Close">×</button><div id="cart"></div><div class="in"><p id="cname"></p><p id="ctier"></p><a id="cread" rel="noopener"></a>
-<div class="acts"><button id="cstart">Start from here</button><button id="cdone"></button><button id="cprev">Mark everything before this read</button><button id="cser"></button><button id="cbatch">Add a batch of pictures, starting here</button><button id="cpic"></button><button id="cdel">Remove my picture</button></div><p class="msg" id="cmsg" role="status" style="margin-bottom:0"></p><input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden></div></dialog>
+<style>
+#why{margin:6px auto 4px;font-size:17px;line-height:1.32;max-width:34em;text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#why b{font-weight:600}
+.strs{display:inline-flex;gap:1px;vertical-align:-2px;color:#d89b12}.strs svg,#read .strs svg{width:17px;height:17px;fill:currentColor;stroke:none}[class*=th-] .strs{color:var(--a)}
+#soon{display:none}
+@media(min-width:900px) and (max-height:1000px){#why{margin:10px 0 0;font-size:19px;-webkit-line-clamp:4}#num{font-size:calc(clamp(64px,8vw,104px)*var(--fs))!important}#soon:not([hidden]){display:block;margin-top:14px}#soon p{margin:0 0 2px;color:var(--soft);font-size:16px}#soon button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:44px;align-items:center;border-top:1px solid var(--line)}#soon b{font-weight:500}#soon span{color:var(--soft);font-size:16px;flex:none}}
+@media(min-width:900px) and (max-height:820px){#soon button:nth-of-type(3){display:none}}
+#intro{--sp:max(20px,5vw);padding-bottom:40px;position:relative}#intro .top{position:absolute;top:4px;left:0;right:0;padding:0 max(12px,2vw);z-index:2}#intro .top button{background:var(--bg);color:var(--ink);border:1.5px solid var(--rail);padding:0 14px}#iback{padding:0!important}
+#iart{height:min(38vh,420px);background:var(--f);overflow:hidden}#iart svg,.bks .th svg{width:100%!important;height:100%!important;fill:#000!important;stroke:none!important;stroke-width:initial!important}#iart img{width:100%;height:100%;object-fit:cover;display:block}
+#ibody{padding:20px var(--sp) 0;max-width:760px;margin:auto;font-size:18px}#ibody>p{margin:0 0 14px;max-width:36em;text-wrap:pretty}
+#ibody .ino{color:var(--soft);font-size:16px;margin:0 0 6px}.ttl{font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(clamp(38px,9vw,66px)*var(--fs));line-height:1.02;margin:0 0 14px;color:var(--a);text-wrap:balance;overflow-wrap:break-word}.ttl:focus{outline:0}
+#ibody .lead{font-size:clamp(21px,4.4vw,26px);line-height:1.3;font-weight:500}.igo{width:100%;min-height:58px;border-radius:14px;text-align:center;font-size:19px;font-weight:600;line-height:1.15;margin:6px 0 18px}
+.th-civil #intro{background:#17131a;min-height:100dvh}@media(max-width:500px){#deckv .top{gap:4px}#mapb{padding:0 11px}#deckv .where b{white-space:nowrap}}#ibody>.tip{max-width:none}.tip{border-top:1px solid var(--line);padding-top:14px}.tip b{font-weight:600;display:block}
+#ibody dl{margin:0;border-top:1px solid var(--line)}#ibody dl div{padding:10px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft);font-size:16px}dd{margin:0;line-height:1.35}
+#ibody h2{font-size:24px;font-weight:600;margin:34px 0 8px}#ibody summary{min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer}#ibody summary::after{content:"+";margin-left:auto;font-size:26px;font-weight:400}#ibody details[open] summary::after{content:"\2212"}
+.bks button,.toc button{display:flex;align-items:center;gap:14px;width:100%;padding:10px 0;border-top:1px solid var(--line);line-height:1.3;font-size:16.5px}.bks b,.toc strong{display:block;font-weight:600;font-size:18px}.bks span:nth-child(2),.toc span{flex:1}.bks em,.toc em{font-style:normal;color:var(--soft);font-size:16px;flex:none}.bks .th{width:46px;height:66px;border-radius:4px}
+.toc>button>b{font-family:var(--face);font-weight:var(--fw);font-size:calc(34px*var(--fs));line-height:1;width:34px;flex:none;color:var(--a)}.toc [aria-current]{background:var(--p);box-shadow:-10px 0 0 var(--p),10px 0 0 var(--p)}
+@media(min-width:900px){#intro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);padding:0}#intro[hidden]{display:none}#iart{position:sticky;top:0;height:100vh;height:100dvh}#ibody{padding:84px var(--sp) 50px;margin:0;width:100%}}
+#ratebox{border:0;border-radius:16px;padding:20px;width:min(400px,calc(100vw - 32px));background:#1b1b20;color:#f4f4f1;color-scheme:dark}#ratebox::backdrop{background:#000b}#ratebox h2{margin:0;font-size:24px;font-weight:600}#ratebox h2:focus{outline:0}#ratebox p{margin:2px 0 10px;color:#b4b4ba}#ratebox label{min-height:0;margin:14px 0 6px}#ratebox textarea{background:#0b0b0e;border:1.5px solid #66666e;border-radius:10px;resize:none;display:block}#ratebox .solid{background:#fff;color:#0b0b0e;width:100%;border-radius:12px;text-align:center;margin-top:14px;min-height:52px}
+#rstars{display:flex;margin-left:-8px}#rstars button{width:54px;height:54px;padding:8px}#rstars svg{fill:none;stroke:#a6a6ac;stroke-width:1.6;stroke-linejoin:round}#rstars .on svg{fill:#ffcf3f;stroke:#ffcf3f}
+.jn{padding-top:20px}.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;border-bottom:0}.wk div{display:flex;flex-direction:column;align-items:center;font-size:14px;color:var(--soft)}.wk{height:132px}.wk div{justify-content:flex-end}.wk i{display:flex;flex-direction:column-reverse;gap:2px;width:100%;padding-bottom:2px;border-bottom:3px solid #3a3a42}.wk u{display:block;height:5px;filter:brightness(1.7);border-radius:1px;flex:none}.wk u:nth-child(odd){margin-inline:2px 0}.wk u:nth-child(even){margin-inline:0 3px}.wk span{height:20px;line-height:20px;color:var(--ink)}.wk b{font-weight:400;margin-top:5px}
+.sum{margin:14px 0 6px;font-size:17px;color:var(--soft)}.sum b{color:var(--ink);font-weight:600}
+.rec button{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:6px 0;border-top:1px solid var(--line);line-height:1.25}.rec .th{width:36px;height:52px;border-radius:3px}.rec span:nth-child(2){flex:1;color:var(--soft);font-size:16px}.rec b{display:block;color:var(--ink);font-weight:500;font-size:17px}.rec q{quotes:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rec em{font-style:normal;color:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:3px 14px}.rec .strs{color:#ffcf3f;flex:none}
+@media(min-width:740px){.duo{display:grid;grid-template-columns:auto minmax(340px,1fr);gap:clamp(24px,5vw,90px);align-items:start}.duo>div .shelfrow{padding-right:40px}}
+.fin .in{box-shadow:inset 0 0 0 3px #f0c14b}.fin .in::before{content:"";position:absolute;inset:6px;border:1px solid #f0c14b99;z-index:1;pointer-events:none}.spine.fin b,.fin .gl{color:#ffe08a}
+</style>
+<style>
+#deckv .where b{overflow:hidden;text-overflow:ellipsis}.ca{margin:0;border-radius:0}.mast{padding:3.5% 5% 3%}.foot{padding:3% 5% 3.5%}
+#info{padding-top:8px}#why{font-size:15.5px;line-height:1.25;margin:0 auto 1px;-webkit-line-clamp:2}#sub{font-size:15px;line-height:1.25;margin:0 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#line{font-size:17px}
+.ctl{grid-template-columns:50px minmax(0,1fr) 50px;max-width:560px;margin-inline:auto}.ctl>*{min-height:48px;border-radius:12px}#go{font-size:17.5px}
+.acts3{margin-top:0}.acts3 button{min-height:44px}#spot{min-height:36px;margin-bottom:7px}
+#scrub{margin-top:0}#cv{height:74px!important}#scrub .cnt{position:absolute;left:0;right:0;bottom:0;height:27px;line-height:27px;margin:0;color:#3a2c14;font-weight:500;font-size:14px;pointer-events:none}
+@media(min-width:740px){#cv{height:86px!important}}
+@media(min-width:900px) and (max-height:1000px){#deckv{grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr)!important}.ctl{max-width:none}#name{font-size:calc(clamp(24px,2.5vw,32px)*var(--fs))!important}#num{font-size:calc(clamp(40px,4.4vw,56px)*var(--fs))!important}#why{font-size:17px;margin:8px 0 2px}#sub{font-size:16px;margin:2px 0 14px;white-space:normal}}
+</style>
+<style>
+/* Browse: the comics come first, the controls stay small */
+#pitch{display:none}#side2 .top{margin-bottom:8px}#list{margin-top:12px}
+.box>span{height:auto!important;padding:6px 8px 7px!important;display:block!important}.box>span i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;font-size:14px;line-height:1.2;min-height:0!important}.box>span>b{margin-top:1px!important;line-height:1.15!important}
+@media(min-width:740px){#side2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-items:start}#side2[hidden]{display:none}#side2>*{grid-column:1/-1}#side2>#mode:not([hidden]){grid-column:1;margin:0 0 12px;min-height:48px}#side2>#mode:not([hidden])~#find{grid-column:2;grid-row:2;min-height:48px}#side2>#skipped{grid-row:3;margin:0 0 12px}}
+#side2>.top{grid-column:1/-1!important;grid-row:1!important}@media(max-width:559px){.box>span i{white-space:normal!important;display:-webkit-box!important;font-size:13.5px!important}}
+@media(min-width:1101px){#side2{max-width:none;--sp:max(16px,calc(50vw - 560px))}}
+/* More: only what the main screen doesn't already have */
+#pop.slim #cart,#pop.slim #cedit,#pop.slim #cread,#pop.slim #cdone{display:none}#pop.slim .tiles{grid-template-columns:1fr 1fr}#pop.slim .in{padding-top:18px}#pop.slim #cname{padding-right:48px}#pop.slim #cx{background:none!important;color:var(--ink)!important}
+/* Book pull-out on an upright iPad */
+@media(min-width:740px) and (max-width:1000px){#sgrid{gap:44px;padding-inline:76px 36px}#bk{--bh:min(48vh,430px)}}
+.wk{height:auto!important;align-items:end;margin-top:4px}
+</style>
+<dialog id="ratebox" aria-labelledby="rname"><h2 id="rname" tabindex="-1" autofocus></h2><p id="rwhen"></p><div id="rstars" role="group" aria-label="Your rating"></div><label for="rnote">A note to yourself</label><textarea id="rnote" rows="2" maxlength="240" placeholder="What stuck with you?"></textarea><button class="solid" id="rdone">Done</button></dialog>
+<dialog id="gal" aria-labelledby="gh"><header><h2 id="gh" tabindex="-1" autofocus>Add pictures</h2><p id="gsum"></p><p>One picture covers a whole series. Pick several at once to fill the list from top to bottom.</p><p id="gmsg" role="status"></p><button id="gx" aria-label="Close">×</button></header><div id="grows"></div><input type="file" id="gfile" accept="image/*" multiple hidden></dialog>
+<dialog id="pop" aria-labelledby="cname"><button id="cx" aria-label="Close">×</button><div id="cart"></div><button id="cedit" aria-label="Change the picture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/><circle cx="16" cy="8.5" r="1.6"/></svg></button><div class="in"><p id="cname" tabindex="-1" autofocus></p><p id="ctier"></p><a id="cread" rel="noopener"></a>
+<div id="cmain" class="tiles"><button id="cstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.5L18 13H6"/></svg><span>Start here</span></button><button id="cdone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span id="cdoneL"></span></button><button id="cprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 13l4.5 4.5L15 8M10.5 16l1.5 1.5L22.5 7"/></svg><span>Read up to here</span></button></div><div id="clinks"><button id="rateb">Rate it or add a note</button><button id="series"></button><a id="web" target="_blank" rel="noopener">Open in browser instead</a></div>
+<div id="cpics" hidden><p style="margin:2px 0 4px;color:var(--soft)">Use a picture for</p><button id="cpic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18"/></svg><span id="cpicL"></span></button><button id="cser"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="10" height="15"/><path d="M7 6V3h13v15h-7"/></svg><span id="cserL"></span></button><button id="cbatch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="8" height="12"/><path d="M13 12h8M17.5 8l4 4-4 4"/></svg><span>Several, starting at this issue</span></button><button id="cdel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg><span id="cdelL"></span></button><button id="cback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg><span>Back</span></button></div>
+<p class="msg" id="cmsg" role="status" style="margin-bottom:0"></p><input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden></div></dialog>
 <script>
 {
 const TEXT={
@@ -739,6 +839,308 @@ const ink=()=>{const a="d"+ ++uid,b="d"+ ++uid,c="d"+ ++uid;return`<defs><patter
 const crop=h=>{const z=.7+(h%100)/100*.28,w=400*z,v=240*z;return`${((400-w)*((h>>7)%100)/100).toFixed(0)} ${((240-v)*((h>>14)%100)/100).toFixed(0)} ${w.toFixed(0)} ${v.toFixed(0)}`};
 const art=(k,t,seed,label,h)=>`<svg viewBox="${h?crop(h):"0 0 400 240"}" preserveAspectRatio="xMidYMid slice" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${SCENE[k](t,rnd(1+k*997+seed))}${ink()}</svg>`;
 
+/* ---- What the comics are: an opening page for each part, a line for each series, notes on big issues. No spoilers. ---- */
+const PAGE={
+ff:{t:"Reed Richards decides he can solve everything. Then he finds out what that asks of the people who love him.",
+ b:"Fantastic Four and FF are one long family story told across two titles. Secret Warriors and S.H.I.E.L.D. run beside it, with their own casts and their own secrets.",
+ w:[["Writer","Jonathan Hickman, with Brian Michael Bendis on Secret Warriors #1-6"],["Art, Fantastic Four and FF","Dale Eaglesham, Neil Edwards, Steve Epting, Barry Kitson, Nick Dragotta and others"],["Art, Secret Warriors","Stefano Caselli, Alessandro Vitti and others"],["Art, S.H.I.E.L.D.","Dustin Weaver"]],
+ c:["Reed Richards","Sue Storm","Ben Grimm","Johnny Storm","Valeria","Franklin","Doctor Doom","Nick Fury"],q:"Short on time? Stay with Fantastic Four and FF."},
+avx:{t:"The Phoenix is coming back to Earth. The X-Men think it could save their people. The Avengers think it could end the world.",
+ b:"At the center is Hope Summers, a teenager both sides want to protect, each in their own way. Five writers took turns on the main series, so it moves fast and changes voice as it goes.",
+ w:[["Writers","Brian Michael Bendis, Jason Aaron, Ed Brubaker, Jonathan Hickman and Matt Fraction"],["Art","John Romita Jr., Olivier Coipel and Adam Kubert, with Frank Cho on #0"]],
+ c:["Hope Summers","Cyclops","Captain America","Wolverine","Scarlet Witch"],q:"Avengers vs. X-Men #0 to #12 is the complete story. The rest shows what each team was doing at the time."},
+av:{t:"Captain America and Iron Man build the biggest Avengers team yet. In another room, a much smaller group is keeping a secret.",
+ b:"Avengers is loud, cosmic and huge. New Avengers is quiet and uneasy. They look like different stories, and watching them pull on each other is the point.",
+ w:[["Writer","Jonathan Hickman"],["Art, Avengers","Jerome Opeña, Adam Kubert, Dustin Weaver, Mike Deodato Jr., Stefano Caselli and others"],["Art, New Avengers","Steve Epting, then Mike Deodato Jr."]],
+ c:["Captain America","Iron Man","Black Panther","Namor","Doctor Strange","Reed Richards","Captain Universe","Hyperion"],q:"New to all this? You can begin the whole Avengers story right here."},
+inf:{t:"An ancient fleet is crossing the galaxy, and the Avengers go out to meet it. That leaves Earth unguarded, and Thanos has noticed.",
+ b:"It's one war on two fronts. Avengers follows the fight in space, New Avengers stays on Earth, and Infinity ties them together.",
+ w:[["Writer","Jonathan Hickman"],["Art, Infinity","Jim Cheung, Jerome Opeña and Dustin Weaver"]],
+ c:["Captain America","Thanos","Black Bolt","Black Panther","Captain Marvel","Thor"],q:"Read Infinity, Avengers and New Avengers together. They hand the story back and forth."},
+after:{t:"The war is over, but the bigger problem never went away. The people who know about it are running out of good options.",
+ b:"New Avengers turns into a hard question about what you'd do to save your own world. Avengers finally starts asking what the Illuminati have been hiding.",
+ w:[["Writer","Jonathan Hickman, with Sam Humphries on the last Ultimates issues"],["Art","Simone Bianchi, Rags Morales, Valerio Schiti, Kev Walker, Salvador Larroca and others"],["Art, Ultimates","Esad Ribić, Brandon Peterson and Luke Ross"]],
+ c:["Black Panther","Namor","Doctor Strange","Captain America","Iron Man","Reed Richards"],q:"The Ultimate books are older and take place in a separate universe. Hickman comes back to it later."},
+tro:{t:"The story jumps ahead eight months. The Avengers have split into sides, and everyone can see the end coming.",
+ b:"Avengers and New Avengers now trade off issue by issue, like one book with two titles. Nearly everything since the first issue of Avengers has been building to this.",
+ w:[["Writer","Jonathan Hickman"],["Art","Stefano Caselli, Mike Deodato Jr., Kev Walker, Valerio Schiti, Mike Mayhew, Szymon Kudranski, Dalibor Talajić and others"]],
+ c:["Captain America","Iron Man","Black Panther","Namor","Reed Richards","Sunspot","Doctor Doom"],q:"Don't skip around in this one. The two titles only work in order."},
+sw:{t:"Every universe is gone. What's left is one world stitched together from the pieces, and it has a ruler.",
+ b:"The main series is the ending of everything Hickman built at Marvel. Most of the tie-ins are side trips, each set in its own corner of the patchwork world.",
+ w:[["Writer","Jonathan Hickman"],["Art","Esad Ribić"],["Colors","Ive Svorcina"]],
+ c:["Doctor Doom","Reed Richards","Black Panther","Doctor Strange","Sue Storm","Valeria","Miles Morales"],q:"The nine main issues are the story. Pick tie-ins by what sounds fun, since few of them need each other."},
+dd1:{t:"A blind lawyer spends his nights on the rooftops of Hell's Kitchen. Then somebody from his past walks back into his life.",
+ b:"Frank Miller arrived as the artist. Ten issues later he was writing it too, and the book turned into a crime story full of ninjas, gangsters and bad choices.",
+ w:[["Writers","Roger McKenzie and David Michelinie, then Frank Miller from #168"],["Art","Frank Miller and Klaus Janson"]],
+ c:["Matt Murdock","Elektra","Bullseye","The Kingpin","Foggy Nelson","Ben Urich","Stick"],q:"In a hurry? Start at #168, where Miller takes over the writing."},
+dd2:{t:"The Kingpin learns who Daredevil is under the mask. He doesn't attack. He takes Matt Murdock's life apart, piece by piece.",
+ b:"This is Born Again. It's short, and it's often named among the best Daredevil stories ever told.",
+ w:[["Writer","Frank Miller, with Dennis O'Neil on #226"],["Art, #227-233","David Mazzucchelli"]],
+ c:["Matt Murdock","Karen Page","The Kingpin","Ben Urich","Foggy Nelson"],q:"Read it in as few sittings as you can."},
+dd3:{t:"Elektra gets stories of her own, and Miller goes back to show how Matt Murdock became Daredevil.",
+ b:"Each one has its own look, from painted pages to widescreen action. They aren't one continuous plot, so take breaks between them.",
+ w:[["Writer","Frank Miller"],["Art, Love and War and Elektra: Assassin","Bill Sienkiewicz"],["Art, Elektra Lives Again","Frank Miller, with colors by Lynn Varley"],["Art, The Man Without Fear","John Romita Jr."]],
+ c:["Elektra","Matt Murdock","The Kingpin","Stick"],q:"The Man Without Fear is the origin story. It also works as a place to start."},
+ig:{t:"Thanos is in love with Death, and he wants to impress her. He goes looking for the power to do it.",
+ b:"It starts quietly in Silver Surfer, turns into a hunt for the Infinity Gems, and then pulls in nearly every hero Marvel has.",
+ w:[["Writer","Jim Starlin"],["Art, Infinity Gauntlet","George Pérez, then Ron Lim"],["Art, Silver Surfer and Thanos Quest","Ron Lim"]],
+ c:["Thanos","Adam Warlock","Silver Surfer","Doctor Strange","Nebula","Mephisto","Captain America"],q:"For the short version, read Thanos Quest and then Infinity Gauntlet."},
+hom:{t:"Wanda Maximoff can change reality, and she's losing control of it. While her friends argue about what to do, the world changes around them.",
+ b:"In the new world mutants are in charge, and most people have the life they always wanted. A few of them start to notice something is wrong.",
+ w:[["Writer","Brian Michael Bendis"],["Art","Olivier Coipel"]],
+ c:["Scarlet Witch","Magneto","Quicksilver","Wolverine","Spider-Man","Emma Frost"],q:"House of M #1 to #8 is the story. The tie-ins show what other heroes' lives look like in the changed world."},
+ann:{t:"A huge fleet breaks out of the Negative Zone and starts taking the galaxy apart. Earth's heroes aren't coming to help.",
+ b:"So it falls to the cosmic characters most people had forgotten: Nova, Drax, Ronan, the Super-Skrull. Each gets a short story first, then they meet in the war.",
+ w:[["Writers","Keith Giffen, with Dan Abnett and Andy Lanning, Javier Grillo-Marxuach and Simon Furman"],["Art, Annihilation","Andrea Di Vito"],["Art, the lead-ins","Scott Kolins, Kev Walker, Renato Arlem, Gregory Titus, Jorge Lucas and Mitch Breitweiser"]],
+ c:["Nova","Drax","Silver Surfer","Ronan","Super-Skrull","Gamora","Thanos","Annihilus"],q:"You don't need to know any of these characters first."},
+ph:{t:"A few of Earth's smartest heroes decide the Hulk is too dangerous to stay. They trick him into a ship and send him away.",
+ b:"He lands on Sakaar, a brutal world where the strong are made to fight for a crowd. For once, being the Hulk is exactly what people need.",
+ w:[["Writer","Greg Pak"],["Art","Carlo Pagulayan and Aaron Lopresti"]],
+ c:["Hulk","Caiera","Korg","Miek","The Red King"],q:"Planet Hulk itself starts at Incredible Hulk #92. Everything before it is setup."},
+cw:{t:"After a disaster, a new law says every hero has to register and give up their secret identity. Iron Man says yes. Captain America says no.",
+ b:"Friends end up on opposite sides, and Spider-Man gets stuck between them. The main series is short, and the tie-ins show what it cost everyone else.",
+ w:[["Writer","Mark Millar"],["Art","Steve McNiven, with inks by Dexter Vines"],["Colors","Morry Hollowell"]],
+ c:["Captain America","Iron Man","Spider-Man","Reed Richards","Sue Storm","Luke Cage","Falcon"],q:"If you add just one tie-in, make it Amazing Spider-Man."},
+wwh:{t:"The Hulk is coming back to Earth with an army and a list of names.",
+ b:"It picks up right after Planet Hulk. He gives the city a day to clear out. After that, it's mostly the Hulk against everybody.",
+ w:[["Writer","Greg Pak"],["Art","John Romita Jr., with inks by Klaus Janson"],["Colors","Christina Strain"]],
+ c:["Hulk","The Warbound","Iron Man","Reed Richards","Doctor Strange","Black Bolt","Sentry"],q:"Read Planet Hulk first. This story is the answer to it."}};
+const PAGES={hickman:["ff","avx","av","inf","after","tro","sw"],daredevil:["dd1","dd2","dd3"],"infinity-gauntlet":["ig"],"house-of-m":["hom"],annihilation:["ann"],"planet-hulk":["ph"],"civil-war":["cw"],"world-war-hulk":["wwh"],"avengers-vs-x-men":["avx"],infinity:["inf"],"secret-wars":["sw"]};
+// One line per series. "6:Name" is the version used only in parts with scene 6.
+const ABT={};`Dark Reign: New Nation|A sampler from the Dark Reign era, with a short lead-in to Secret Warriors.
+Secret Warriors|Nick Fury runs a secret team of young recruits against Hydra.
+Dark Reign: Fantastic Four|Reed looks into other worlds for answers. This is where the whole run begins.
+Dark Reign: The Cabal|Short stories about the villains now holding power, including Doctor Doom.
+Dark Reign: The List, Secret Warriors|Nick Fury and Norman Osborn cross paths.
+0:Fantastic Four|The main book. Family first, giant ideas second.
+S.H.I.E.L.D.|A secret history of the Marvel world, with Leonardo da Vinci in it.
+Siege: Secret Warriors|The team during the attack on Asgard.
+S.H.I.E.L.D. Vol. 2|The secret history goes on. The last two issues came out years later, in 2018.
+FF|The family opens its doors to a school of very smart kids.
+Marvel NOW! Point One|A sampler that sets up Marvel's next wave of series.
+Avengers: X-Sanction|Cable comes back from the future convinced the Avengers have to be stopped.
+Avengers Vol. 4|The main Avengers team during the fight.
+Avengers vs. X-Men|The main event.
+Wolverine & the X-Men|Wolverine runs a school now, and the war lands on its doorstep.
+New Avengers Vol. 2|Luke Cage's team, plus some history of the Phoenix.
+AVX: Vs|Nothing but fights, one matchup at a time.
+1:Uncanny X-Men|Cyclops and his team, from the X-Men's side.
+Avengers Academy|The teenage trainees get pulled into the grown-ups' war.
+X-Men: Legacy|Rogue has friends on both sides.
+1:Secret Avengers|A team heads into space to meet the Phoenix.
+A-Babies vs. X-Babies|The whole war again, as babies. It's a joke issue.
+2:New Avengers|The Illuminati, and the secret they're keeping.
+3:New Avengers|What happens on Earth while the Avengers are away.
+4:New Avengers|The Illuminati's secret gets heavier.
+5:New Avengers|One half of the countdown.
+10:New Avengers|The New Avengers have to pick sides.
+2:Avengers|The big team, and big trouble from space.
+3:Avengers|The war in space.
+4:Avengers|The Avengers start finding out what was kept from them.
+5:Avengers|One half of the countdown.
+Thanos Rising|Where Thanos came from.
+Guardians of the Galaxy|Star-Lord's crew, back in their own series.
+Infinity|The center of the event. Both fronts meet here.
+Infinity: Against the Tide|The Silver Surfer sees the danger up close.
+3:Thunderbolts|Red Hulk's crew of killers, in the city when the attack comes.
+3:Nova|Sam Alexander, a very new Nova, out of his depth.
+Infinity: The Hunt|Students from Marvel's schools, caught in the invasion.
+Mighty Avengers|Luke Cage pulls a team together because nobody else is home.
+Avengers Assemble|Smaller, more personal stories from the war.
+Captain Marvel|Carol Danvers at the front of the war.
+Infinity: Heist|Crooks see an empty Avengers Tower as an opportunity.
+Superior Spider-Man Team-Up|The Superior Spider-Man during the invasion.
+Fearless Defenders|Valkyrie and Misty Knight's team.
+3:Secret Avengers|The S.H.I.E.L.D. side of the team during the invasion.
+Wolverine and the X-Men Annual|What Kid Gladiator was doing during the war.
+Original Sin|The time-travel side of Original Sin, with Hulk and Iron Man's past.
+New Avengers Annual|A Doctor Strange story.
+Ultimate Thor|The other universe's Thor, and how he got there.
+Ultimate Fallout|The other universe after losing its Spider-Man. Miles Morales first appears here.
+Ultimate Comics Ultimates|The other universe's Avengers meet a very smart enemy.
+Ultimate Hawkeye|Hawkeye's mission, running beside Ultimates.
+4:Captain America|Steve Rogers and Sam Wilson, as things change for Cap.
+Inhuman|The Inhumans after Infinity.
+Superior Iron Man|Tony Stark, but not the nice one.
+Thor|Somebody new picks up the hammer.
+Miles Morales: Ultimate Spider-Man|The end of the world as seen from Miles's universe.
+Black Widow|Natasha's last days before the end.
+Secret Wars|The main event.
+Loki: Agent of Asgard|Loki and Asgard at the end of everything.
+Captain America and the Mighty Avengers|Sam Wilson's team on the last day.
+6:Ms. Marvel|Kamala Khan spends the last day looking after her city.
+Magneto|Magneto tries to stop the end by himself.
+Punisher|Frank Castle's last days before the end.
+Ant-Man: Last Days|Scott Lang's last day, with some retired heroes.
+Silk|Cindy Moon's last day.
+6:Silver Surfer|The Surfer and Dawn Greenwood after there's nothing left.
+Secret Wars: Battleworld|Short stories from all over the patchwork world.
+Secret Wars Journal|More short stories from the patchwork world.
+Old Man Logan|An old, tired Logan walks out of his own corner of the world.
+Master of Kung Fu|Shang-Chi in a world ruled by martial arts schools.
+A-Force|An island defended by a team of women, led by She-Hulk.
+Planet Hulk|A gladiator named Captain America rides in with a dinosaur.
+Spider-Verse|Spider-Gwen and other Spider-people share one city.
+M.O.D.O.K. Assassin|M.O.D.O.K. kills people for a living and falls in love.
+6:Infinity Gauntlet|A family tries to survive a world overrun by bugs, with Infinity Stones around.
+Inferno|Colossus goes back into a demon-filled New York for his sister.
+Secret Wars 2099|The Avengers of 2099.
+Where Monsters Dwell|A pilot crash-lands somewhere full of dinosaurs.
+X-Men '92|The X-Men the way the 90s remembers them.
+Years of Future Past|Mutants in hiding in the Days of Future Past world.
+X-Tinction Agenda|Back to Genosha, years after the old crossover.
+Giant-Size Little Marvel: AVX|Little kid Avengers against little kid X-Men.
+Future Imperfect|The Maestro, an older and crueler Hulk, rules here.
+Amazing Spider-Man: Renew Your Vows|Peter and Mary Jane are still married, with a daughter.
+Armor Wars|Everybody in this city wears armor.
+Marvel Zombies|Elsa Bloodstone on the wrong side of the wall.
+Weirdworld|Arkon wanders a strange fantasy land looking for home.
+1602 Witch Hunter Angela|Angela hunts witches in the world of 1602.
+Captain Marvel and the Carol Corps|Carol leads a squad of pilots who start asking what's above the sky.
+Mrs. Deadpool and the Howling Commandos|Shiklah and her monsters go on a quest.
+1872|A western, with Steve Rogers as the sheriff.
+Runaways|Kids at a very strict school figure out they need to leave.
+Squadron Sinister|Hyperion's squad conquers its neighbors.
+Age of Ultron vs. Marvel Zombies|Robots on one side, zombies on the other, people in between.
+E Is For Extinction|A twist on the New X-Men era, with a new headmaster.
+Korvac Saga|The old Guardians of the Galaxy meet an old Avengers enemy.
+Star-Lord and Kitty Pryde|A lounge-singing Star-Lord runs into another version of Kitty.
+Inhumans: Attilan Rising|Medusa hunts a rebel group.
+Secret Wars: Secret Love|Short romance stories.
+Ghost Racers|Ghost Riders race each other in an arena.
+Thors|A police story where every cop is a Thor.
+Red Skull|A team is sent past the wall to find the Red Skull.
+Spider-Island|New York is full of spider people, and Agent Venom fights back.
+Captain Britain and the Mighty Defenders|Two very different towns become neighbors.
+6:Civil War|The Civil War never ended. It's years later and worse.
+Age of Apocalypse|Apocalypse still rules this corner.
+Guardians of Knowhere|Gamora and crew on a moon over the patchwork world.
+Hail Hydra|Someone lands in a world Hydra won.
+Ultimate End|The last story of the Ultimate universe.
+6:House of M|Magneto is still king here.
+Howard the Human|Howard is the only human in a city of animals.
+6:Siege|Abigail Brand holds the wall at the edge of the world.
+Hank Johnson, Agent of Hydra|A day in the life of an ordinary Hydra employee.
+Secret Wars: Agents of Atlas|The Agents of Atlas in their own corner.
+Secret Wars Too|Jokes and short gags about the event.
+Daredevil|The main book.
+Marvel Graphic Novel|Daredevil: Love and War, a painted graphic novel about the Kingpin and his wife.
+Elektra: Assassin|A wild painted thriller. It's strange on purpose.
+Elektra Lives Again|A graphic novel about Matt and his dreams of Elektra.
+Daredevil: The Man Without Fear|How Matt Murdock became Daredevil.
+Thanos Quest|Thanos goes after the Infinity Gems, one owner at a time.
+13:Infinity Gauntlet|The main event.
+13:Silver Surfer|The Surfer is the first to see what Thanos is up to.
+Mutant Misadventures of Cloak and Dagger|A side stop for Cloak and Dagger.
+Spider-Man|A one-issue side story with Thanos in it.
+Sleepwalker|A brand-new hero meets a very big event.
+Quasar|The Protector of the Universe, during the crisis.
+Doctor Strange, Sorcerer Supreme|What Strange is doing between the big scenes.
+13:Incredible Hulk|The Hulk's side of the event.
+Warlock and the Infinity Watch|What comes next for the Gems.
+Excalibur|Professor X and Magneto, right before everything changes.
+Civil War: House of M|How Magneto came to power in the changed world.
+House of M: Masters of Evil|The Hood runs a gang of villains in the changed world.
+House of M: Avengers|Luke Cage leads the humans nobody else will protect.
+The Pulse House of M Special|A newspaper from the changed world.
+Fantastic Four: House of M|Doctor Doom leads a family team of his own.
+Spider-Man: House of M|Peter Parker has everything he ever wanted, and a secret.
+11:Incredible Hulk|The Hulk finds a home in Australia.
+Iron Man: House of M|Tony Stark, star athlete and businessman.
+Mutopia X|A detective in a city where mutants are in charge.
+New Thunderbolts|The team during House of M.
+11:Uncanny X-Men|Captain Britain's side sees reality coming apart.
+11:New X-Men|The students have very different lives here.
+11:Wolverine|Logan remembers the old world.
+The Pulse|A House of M side story.
+11:Captain America|Steve Rogers grew old in this world.
+11:Black Panther|The Black Panther in the changed world.
+Exiles|The reality-hopping Exiles drop in.
+11:Cable & Deadpool|Deadpool looks for Cable across realities.
+Giant-Size Ms. Marvel|Carol Danvers remembers being the best version of herself.
+House of M|The main event.
+Drax the Destroyer|Drax crashes in Alaska and comes out of it changed. The run-up to the war.
+Annihilation: Prologue|The attack begins.
+Annihilation: Nova|Richard Rider and a whole police force's worth of power.
+Annihilation: Silver Surfer|Someone is hunting the Heralds of Galactus.
+Annihilation: Super-Skrull|The Super-Skrull goes after the fleet's biggest weapon.
+Annihilation: Ronan|Ronan wants his name cleared.
+Annihilation|The war itself.
+Annihilation: Heralds of Galactus|Two short books about what the war left behind.
+What If: Annihilation Reached Earth?|A what-if. It didn't really happen.
+12:Nova|Nova comes home, and home has changed.
+New Avengers: Illuminati|The secret group meets, and one of their decisions sends the Hulk away.
+15:Fantastic Four|The Hulk gets loose in Las Vegas, with Ben Grimm in the way.
+15:Incredible Hulk|The main book.
+Giant-Size Hulk|Side stories, including one set on Sakaar.
+Amazing Spider-Man|Peter makes a huge choice in public, then has to live with it.
+10:Fantastic Four|The law splits a family down the middle.
+Civil War: Opening Shot|A short primer for the event.
+Civil War|The main event.
+10:Wolverine|Logan hunts the man who started it.
+She-Hulk|A superhero who is also a lawyer looks at the new law.
+X-Factor|A detective agency decides where it stands.
+Civil War: Front Line|Two reporters cover the war from the street.
+10:Thunderbolts|Villains get offered a job.
+Sensational Spider-Man|What Peter's choice does to the people around him.
+10:Invincible Iron Man|The war from Tony Stark's side.
+10:Ms. Marvel|Carol Danvers enforces the law and doubts herself.
+10:New X-Men|The X-Men's students.
+10:Black Panther|T'Challa and Storm try to stay out of it.
+Civil War: X-Men|The X-Men have their own version of this fight.
+10:Heroes for Hire|A team hired to bring in people who won't register.
+10:Cable & Deadpool|Partners on opposite sides.
+Civil War: Young Avengers and Runaways|Two teams of teenagers meet.
+Daily Bugle Special Edition: Civil War|The war as a newspaper.
+Iron Man/Captain America: Casualties of War|Steve and Tony meet and just talk.
+Civil War Files|Tony Stark's notes on everybody.
+10:Captain America|What Cap's closest allies do during the war.
+Civil War: Choosing Sides|Short stories about heroes deciding.
+10:Punisher War Journal|Frank Castle gets involved.
+Civil War: War Crimes|The Kingpin makes a deal from prison.
+Winter Soldier: Winter Kills|Bucky's first Christmas back.
+Blade|A quick stop with Blade.
+Civil War: The Return|An old hero turns up.
+Moon Knight|Moon Knight doesn't fit on either side.
+Civil War: The Confession|For after the ending. Two conversations.
+Civil War: The Initiative|For after the ending. It sets up what comes next.
+Fallen Son: The Death of Captain America|For after the ending. The heroes deal with loss.
+Civil War: Battle Damage Report|For after the ending. A file on where everyone landed.
+World War Hulk Prologue: World Breaker|A recap and a warning.
+World War Hulk|The main event.
+16:Incredible Hulk|Amadeus Cho and friends think the Hulk is right.
+16:Invincible Iron Man|The war from Tony Stark's side.
+16:Heroes for Hire|The team gets mixed up with the Hulk's army.
+Irredeemable Ant-Man|The worst Ant-Man tries to help, sort of.
+Ghost Rider|The one fighter the Hulk might not be ready for.
+World War Hulk: Front Line|Reporters in an occupied city.
+World War Hulk: Gamma Corps|Soldiers made to take down the Hulk.
+World War Hulk: X-Men|The Hulk has a question for Professor X.
+16:Punisher War Journal|Frank Castle in an evacuated New York.
+Avengers: The Initiative|New recruits get sent in far too early.
+What If? Planet Hulk|A what-if. It didn't really happen.
+World War Hulk: Aftersmash|Cleaning up.
+Incredible Hercules|Hercules and Amadeus Cho take over the book.
+World War Hulk Aftersmash: Damage Control|The people who rebuild the city get to work. It's a comedy.
+World War Hulk Aftersmash: Warbound|What happens to the Hulk's friends from Sakaar.`.split("\n").forEach(l=>{const i=l.indexOf("|");ABT[l.slice(0,i)]=l.slice(i+1)});
+// Named stories inside a longer series: [scene, series, name, issues in it]
+const ARC=[[0,"Fantastic Four","Solve Everything","570 571 572"],[0,"Fantastic Four","Three","583 584 585 586 587"],[14,"Daredevil","Born Again","227 228 229 230 231 232 233"],[15,"Incredible Hulk","Exile","92 93 94 95"],[15,"Incredible Hulk","Anarchy","96 97 98 99"],[15,"Incredible Hulk","Allegiance","100 101 102 103"],[15,"Incredible Hulk","Armageddon","104 105"]];
+const KEY={"0:Fantastic Four#570":"Hickman takes over the main book here. Solve Everything, part 1 of 3.","0:Fantastic Four#583":"Steve Epting joins as artist. Three, part 1. The title is a countdown.","0:Fantastic Four#588":"The last issue before the book changes its name.","0:FF#1":"Fantastic Four stops, and this takes its place for a while.","0:Fantastic Four#600":"Fantastic Four is back. From here the two books take turns.","0:Fantastic Four#611":"Hickman's last issue of Fantastic Four.","0:FF#23":"The goodbye. Hickman's last issue with the family.",
+"1:Avengers vs. X-Men#0":"Two short stories, one about the Scarlet Witch and one about Hope.","1:Avengers vs. X-Men#1":"The main event starts here.","1:Avengers vs. X-Men#4":"Hickman's first turn writing the main series.","1:Avengers vs. X-Men#6":"Written by Hickman, with Olivier Coipel on art.","1:Avengers vs. X-Men#12":"The end of the main event.",
+"2:New Avengers#1":"Black Panther finds something terrible. This one matters all the way to Secret Wars.","2:Avengers#1":"The team gets bigger. The start of Hickman's Avengers.","3:Infinity#1":"The main event starts here.","3:Infinity#6":"The end of the main event.",
+"4:Ultimate Fallout#4":"The first appearance of Miles Morales.","5:Avengers#35":"Eight months have passed. It's normal to feel a little lost.","5:New Avengers#33":"The last issue of New Avengers.","5:Avengers#44":"The last issue of Avengers. Secret Wars is next.",
+"6:Secret Wars#0":"A short recap from Free Comic Book Day.","6:Secret Wars#1":"The main event starts here, and so does the end.","6:Secret Wars#9":"The end of the main event, and of Hickman's whole run.",
+"14:Daredevil#158":"Frank Miller's first issue on the book, as artist.","14:Daredevil#168":"Elektra's first appearance, and Miller's first issue as writer.","14:Daredevil#191":"The end of Miller's first run.","14:Daredevil#219":"A single issue Miller wrote between his two runs.","14:Daredevil#226":"Miller returns, sharing the writing with Dennis O'Neil.","14:Daredevil#227":"Born Again starts here, part 1 of 7.",
+"13:Silver Surfer#34":"Jim Starlin takes over Silver Surfer, and the road to Infinity Gauntlet begins.","13:Infinity Gauntlet#1":"The main event starts here.","13:Infinity Gauntlet#4":"George Pérez hands the art over to Ron Lim partway through.","13:Infinity Gauntlet#6":"The end of the main event.",
+"11:House of M#1":"The main event starts here.","11:House of M#8":"The end of the main event.","12:Annihilation#1":"The separate stories come together here.","12:Annihilation#6":"The end of the war.",
+"15:Incredible Hulk#92":"Planet Hulk starts here. Exile, part 1 of 4.","10:Civil War#1":"The main event starts here.","10:Civil War#7":"The end of the main event. A few issues after this deal with what it left behind.","16:World War Hulk#1":"The main event starts here.","16:World War Hulk#5":"The end of the main event."};
+const about=(sc,s)=>ABT[sc+":"+s]||ABT[s]||"";
+function why(o,x){if(o.mine)return["",""];const sc=o.parts[x.k][2],a=build(o),same=o._s??={},l=same[x.s]??=a.filter(y=>y.s===x.s),i=l.indexOf(x),T=["Main story","Also by "+o.by,"Tie-in, safe to skip"][x.tier];
+  const k=KEY[sc+":"+x.s+"#"+x.n];if(k)return[T,k];const q=ARC.find(r=>r[0]===sc&&r[1]===x.s&&r[3].split(" ").includes(x.n)),ab=about(sc,x.s);
+  if(q){const n=q[3].split(" ");return[T,`${q[2]}, part ${n.indexOf(x.n)+1} of ${n.length}.`]}
+  if(ab&&ab!=="The main event."&&ab!=="The main book."&&(!i||l.length<7||a[a.indexOf(x)-1]?.k!==x.k))return[T,ab];
+  return[T,l.length>1?`${x.s}, ${i+1} of ${l.length} in this order.`:ab]}
+
 /* ---- Library ---- */
 const MOOD=[[/new avengers|illuminati/i,9],[/civil war/i,10],[/hulk|hercules/i,15],[/house of m|siege|1602|weirdworld|britain|runaways|korvac/i,11],[/annihilation|zombies|monsters|inferno|drax/i,12],[/spider|daredevil|punisher|blade|moon knight|elektra|silk|ghost|heroes for hire|cloak|kung fu|sleepwalker|deadpool/i,14],[/x-|wolverine|logan|mutopia|magneto|exiles|apocalypse|excalibur|extinction|future past|avx/i,1],[/thor|loki|strange|witch|panther|iron man|armor|ant-man/i,8],[/secret av|secret war[^s]|agent|widow|hydra|captain|winter|thunderbolts|fallen son|skull|atlas|initiative/i,7],[/surfer|thanos|quasar|warlock|gauntlet/i,13],[/nova|guardians|star-lord|marvel and|against the tide|hunt|heist/i,3],[/avengers|a-force|defenders|squadron/i,2],[/fantastic|2099|ultron|inhuman|imperfect/i,0]];
 // [pitch, [a line per chapter], story before, story after]
@@ -776,10 +1178,10 @@ const orders=()=>[...LIB,...st.custom.map(c=>{const k=c.id+c.text+c.name;if(!cus
 const nm=x=>x.s+(x.n?" #"+x.n:"");
 
 /* ---- State ---- */
-const blank=()=>({done:{},cur:{},mode:{},skip:{},custom:[],last:"",open:"",t:0});
+const blank=()=>({done:{},cur:{},mode:{},skip:{},custom:[],last:"",open:"",t:0,rate:{},note:{},seen:{}});
 function clean(d){if(typeof d?.j==="string")try{d=JSON.parse(d.j)}catch{d={}}const s=blank();d=d||{};s.done={...(d.done||{})};s.t=+d.t||0;
   if(typeof d.cur==="string"){if(d.cur){s.cur.hickman=d.cur;s.last="hickman"}if(d.main)s.mode.hickman="main"}else Object.assign(s.cur,d.cur||{});
-  Object.assign(s.mode,d.mode&&typeof d.mode==="object"?d.mode:{});for(const k in d.skip||{})s.skip[k]=[...d.skip[k]];
+  Object.assign(s.mode,d.mode&&typeof d.mode==="object"?d.mode:{});for(const k in d.skip||{})s.skip[k]=[...d.skip[k]];for(const k in d.rate||{})if(d.rate[k]>=1&&d.rate[k]<=5)s.rate[k]=Math.round(d.rate[k]);for(const k in d.note||{})s.note[k]=String(d.note[k]).slice(0,240);s.seen={...(d.seen||{})};
   s.custom=(d.custom||[]).filter(c=>c&&/^my-[a-z0-9-]+$/.test(c.id)).map(c=>({id:c.id,name:String(c.name),text:String(c.text)}));s.last=d.last||s.last;s.open=d.open||"";return s}
 let st=blank(),hist=[],save=()=>{};
 try{const s=localStorage.getItem("longbox1")||localStorage.getItem("hickman1");if(s)st=clean(JSON.parse(s))}catch{}
@@ -808,7 +1210,7 @@ const okIn=o=>{const m={all:2,side:1,main:0}[st.mode[o.id]||"all"],sk=new Set(st
 const after=(o,i,no)=>{const a=build(o),ok=okIn(o);for(;i<a.length;i++)if(!st.done[a[i].id]&&a[i]!==no&&ok(a[i]))return a[i]};
 const curOf=o=>after(o,Math.max(0,build(o).findIndex(x=>x.id===st.cur[o.id])));
 const stat=o=>{const v=build(o).filter(okIn(o));return[v.filter(x=>st.done[x.id]).length,v.length,v]};
-function finish(go){const o=ord(),x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=1;st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:""})}
+function finish(go){const o=ord(),x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=Date.now();st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:"";if(!go&&n&&n.k!==x.k&&fresh0(o,n.k))intro=n.k})}
 
 /* ---- Shelf: every order is a book, thicker when it has more issues ---- */
 const G=(d,x="")=>`<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6">${d}</g>${x}</svg>`,dot=(x,y,q=3)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="currentColor"/>`,ci=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}"/>`;
@@ -819,14 +1221,14 @@ const face2=o=>FACE[o.id]?`font-family:'${FACE[o.id]}',Archivo,Arial,sans-serif;
 const cover=o=>pics.has("o|"+o.id)?`<img src="${pics.get("o|"+o.id)}" alt="">`:art(o.parts[0][2],.6,7);
 const coverScene=o=>o.parts[0][2],thick=n=>Math.round(52+Math.sqrt(n)*2.1);
 function spine(o,i){const[d,n]=stat(o),k=coverScene(o),N=build(o).length,size=34;
-  return`<button class="spine" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${d?`, ${d} read`:""}">${d?'<em class="rib"></em>':""}<span class="in"><span class="band">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></button>`}
+  const F=fin(o);return`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${F?", finished":d?`, ${d} read`:""}">${d&&!F?'<em class="rib"></em>':""}<span class="in"><span class="band">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></button>`}
 function shelf(){
   const all=orders(),o=all.find(y=>y.id===st.last),x=o&&curOf(o),y=x||null,read=Object.keys(st.done).length;
   const k=y?y.scene:5,[d,n]=o?stat(o):[0,0];
   $("hero").style.setProperty("--f",FIELD[k]);$("hart").innerHTML=y?face(y,1):art(5,.55,3,ALT[5]);$("hart").className=y&&pic(y)?"mypic":"";
   $("hsmall").textContent=y?`Keep reading ${o.name}`:"Pick a book off the shelf";$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hgo").hidden=!y;$("hgo").textContent="Continue";
   $("tally").textContent=y?`${d} of ${n} read in this story${read>d?`, ${read} overall`:""}`:"It always knows what comes next.";
-  const put=(id,l,x="")=>{$(id).innerHTML=l.map(spine).join("")+x};put("events",LIB.filter(z=>!z.run));put("runs",[...LIB.filter(z=>z.run),...all.filter(z=>z.mine)],'<button class="spine blank" id="addbook" style="--w:64px;--h:-9px"><span class="in"><b style="font-size:24px">Add your own</b><span class="gl">+</span></span></button>');fit();
+  const put=(id,l,x="")=>{$(id).innerHTML=l.map(spine).join("")+x};put("events",LIB.filter(z=>!z.run));put("runs",[...LIB.filter(z=>z.run),...all.filter(z=>z.mine)],'<button class="spine blank" id="addbook" style="--w:64px;--h:-9px"><span class="in"><b style="font-size:24px">Add your own</b><span class="gl">+</span></span></button>');journal();fit();
 }
 // Shrink any spine title that doesn't fit its book.
 function fit(){document.querySelectorAll(".shelfrow .spine b").forEach(b=>{let z=parseFloat(b.style.fontSize);while(z>11&&(b.scrollHeight>b.clientHeight+1||z*1.12>b.parentNode.clientWidth))b.style.fontSize=(z-=1)+"px"})}
@@ -837,8 +1239,8 @@ const homePose=()=>{const a=from.getBoundingClientRect(),b=$("bk").getBoundingCl
 const REST="translate(0px,0px) scale(1) translateZ(0px) rotateY(26deg)";
 async function pull(id,btn){
   const o=orders().find(y=>y.id===id);if(!o||moving)return;held=id;from=btn;const[d,n]=stat(o),k=coverScene(o),x=curOf(o),N=build(o).length,S=$("stage");
-  S.style.setProperty("--f",FIELD[k]);const th=document.documentElement.dataset.theme;S.style.setProperty("--pg",(th?th==="dark":matchMedia("(prefers-color-scheme:dark)").matches)?"#141414":"#fff");$("sart").innerHTML=cover(o);$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
-  const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>`;
+  S.style.setProperty("--f",FIELD[k]);{const q=document.createElement("i");q.className=look(o,x?x.k:0);q.style.cssText="position:absolute;visibility:hidden";if(!q.className)q.style.background="light-dark(#fff,#141414)";document.documentElement.append(q);S.style.setProperty("--pg",getComputedStyle(q).backgroundColor);q.remove()}$("sart").innerHTML=cover(o);$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
+  const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>${fin(o)>1e12?`<div><b>${day(fin(o))}</b>finished</div>`:""}`;
   $("sopen").textContent=!x?"Open":d?`Continue at ${nm(x)}`:"Start reading";
   $("front").innerHTML=`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`;
   S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=btn.offsetWidth*H/h0;$("bk3").style.setProperty("--d",D+"px");
@@ -854,31 +1256,87 @@ async function openBook(){if(moving)return;const S=$("stage"),id=held;if(!calm()
 
 /* ---- One order ---- */
 const TIER=o=>["Main story","Also by "+o.by,"Tie-in"];
-function ring(d,n){const N=Math.min(n,120),on=n?Math.round(d/n*N):0;$("ring").innerHTML=`<svg viewBox="0 0 400 400" aria-hidden="true">${Array.from({length:N},(_,i)=>`<rect x="${200-Math.min(3,260/N)}" y="3" width="${Math.min(6,520/N).toFixed(2)}" height="${i<on?24:13}" class="${i<on?"on":""}" transform="rotate(${(i*360/N).toFixed(2)} 200 200)"/>`).join("")}</svg>`}
+/* ---- Costumes: a look per story or part. Controls and layout never change. ---- */
+const LOOK={0:"lab",1:"phoenix",2:"avengers",3:"infinity",4:"worlds",5:"clock",6:"patch",10:"civil",11:"dream",12:"swarm",13:"gems",14:"noir",15:"arena",16:"stone"};
+const look=(o,k=0)=>o.mine||!(o.parts[k][2]in LOOK)?"":"th-"+LOOK[o.parts[k][2]],oneLook=o=>o.parts.every((q,k)=>look(o,k)===look(o));
+let at="",browse=false,shown=[],intro=-1;
+const pageOf=(o,k)=>PAGE[PAGES[o.id]?.[k]],fresh0=(o,k)=>!!pageOf(o,k)&&!st.seen[o.id+":"+k]&&!build(o).some(y=>y.k===k&&st.done[y.id]);
+const day=v=>new Date(v).toLocaleDateString(undefined,{month:"short",day:"numeric",...(new Date(v).getFullYear()===new Date().getFullYear()?{}:{year:"numeric"})});
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.5l-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg>',rated=n=>n?`<span class="strs" role="img" aria-label="${n} of 5 stars">${STAR.repeat(n)}</span>`:"";
+/* The opening page of a part, like the first pages of a collected edition. */
+function opening(o,v){const k=intro,g=pageOf(o,k),many=o.parts.length>1,L=v.filter(y=>y.k===k),d=L.filter(y=>st.done[y.id]).length,c=curOf(o),here=c&&c.k===k,f=here?c:L.find(y=>!st.done[y.id])||L[0];
+  $("iart").style.setProperty("--f",FIELD[o.parts[k][2]]);$("iart").innerHTML=many?art(o.parts[k][2],.6,7,ALT[o.parts[k][2]]):cover(o);
+  const S=new Map();L.forEach(y=>{const e=S.get(y.s)||{n:0,d:0,t:y.tier,x:y};e.n++;if(st.done[y.id])e.d++;e.t=Math.min(e.t,y.tier);S.set(y.s,e)});
+  const row=([n,e])=>`<button data-i="${esc(e.x.id)}"><span class="th" style="background:${FIELD[e.x.scene]}">${pics.has("s|"+n)?`<img src="${pics.get("s|"+n)}" alt="">`:art(e.x.scene,.6,hash(n)%999,"",hash(n))}</span><span><b>${esc(n)}</b>${esc(about(o.parts[k][2],n))}</span><em>${e.d?e.d+" of "+e.n:e.n}</em></button>`,A=[...S],main=A.filter(q=>q[1].t<2).sort((a,b)=>a[1].t-b[1].t),ties=A.filter(q=>q[1].t===2);
+  const h=Math.round(L.length/4);
+  $("ibody").innerHTML=`<p class="ino">${many?`Part ${k+1} of ${o.parts.length} in ${esc(o.name)}`:esc(o.years)}</p><h1 class="ttl" tabindex="-1">${esc(o.parts[k][0])}</h1><p class="lead">${esc(g.t)}</p><p>${esc(g.b)}</p>
+<button class="solid igo" data-f="${esc(f?.id||"")}">${f?(d?"Continue with ":"Start with ")+esc(nm(f)):"Open the box"}</button>
+<p class="tip"><b>Good to know</b> ${esc(g.q)}</p>
+<dl><div><dt>Length</dt><dd>${L.length} ${L.length===1?"issue":"issues"}${h>1?`, about ${h} hours at 15 minutes each`:""}</dd></div>${g.w.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}<div><dt>Who's in it</dt><dd>${esc(g.c.join(", "))}</dd></div></dl>
+<h2>The books in ${many?"this part":"this story"}</h2><div class="bks">${main.map(row).join("")}</div>${ties.length?`<details><summary>${ties.length} tie-in series</summary><div class="bks">${ties.map(row).join("")}</div></details>`:""}
+${many?`<h2>The whole run</h2><div class="toc">${o.parts.map(([q],j)=>{const w=v.filter(y=>y.k===j),e=w.filter(y=>st.done[y.id]).length;return`<button data-k="${j}" ${j===k?'aria-current="true"':""}><b>${j+1}</b><span><strong>${esc(q)}</strong>${esc(ABOUT[o.id]?.[1]?.[j]||"")}</span><em>${w.length&&e===w.length?"Finished":e?e+" of "+w.length:w.length}</em></button>`}).join("")}</div>`:""}`}
+/* Reading history */
+const byId=id=>{for(const o of orders()){const x=build(o).find(y=>y.id===id);if(x)return[o,x]}return null};
+const fin=o=>{const[d,n,v]=stat(o);return n&&d===n?Math.max(...v.map(y=>st.done[y.id])):0};
+function journal(){const e=Object.entries(st.done).filter(q=>q[1]>1e12).sort((a,b)=>b[1]-a[1]),J=$("journal"),total=Object.keys(st.done).length;
+  const t0=new Date;t0.setHours(0,0,0,0);const days=[...Array(7)].map((_,i)=>{const a=new Date(t0);a.setDate(a.getDate()-6+i);const b=new Date(a);b.setDate(b.getDate()+1);return{a,l:e.filter(q=>q[1]>=+a&&q[1]<+b)}}),wk=days.reduce((n,q)=>n+q.l.length,0);
+  const f=LIB.concat(orders().filter(o=>o.mine)).map(o=>[o,fin(o)]).filter(q=>q[1]);
+  J.innerHTML=`<h2>Your reading</h2><div class="jn"><div class="wk" ${e.length?"":"hidden"} role="img" aria-label="${wk} read in the last 7 days">${days.map(({a,l},i)=>`<div><span>${l.length||""}</span><i>${l.slice(0,11).reverse().map(q=>`<u style="background:${FIELD[byId(q[0])?.[1].scene??0]}"></u>`).join("")}</i><b>${i===6?"Today":a.toLocaleDateString(undefined,{weekday:"short"})}</b></div>`).join("")}</div>
+<p class="sum">${e.length?`<b>${wk}</b> in the last 7 days. <b>${total}</b> in all.${f.length?` <b>${f.length}</b> ${f.length===1?"story":"stories"} finished.`:""}`:`${total?`<b>${total}</b> read so far. `:""}Comics you finish from now on stack up here by day.`}</p>
+${e.length?`<div class="rec">${e.slice(0,3).map(([id,w])=>{const q=byId(id);if(!q)return"";const x=q[1];return`<button data-r="${esc(id)}"><span class="th" style="background:${FIELD[x.scene]}">${face(x)}</span><span><b>${esc(nm(x))}</b>${st.note[id]?`<q>${esc(st.note[id])}</q>`:day(w)}</span>${rated(st.rate[id])||"<em>Rate</em>"}</button>`}).join("")}</div>`:""}</div>`}
+let rid="";
+function rateBox(id){rid=id;const q=byId(id);if(!q)return;const x=q[1],o=q[0];$("rname").textContent=nm(x);$("rwhen").textContent=st.done[id]>1e12?"Read "+day(st.done[id]):st.done[id]?"Read":"Not read yet";$("rnote").value=st.note[id]||"";rateStars();if(!$("ratebox").open)$("ratebox").showModal()}
+const rateStars=()=>{$("rstars").innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} ${n===1?"star":"stars"}" aria-pressed="${st.rate[rid]===n}" class="${st.rate[rid]>=n?"on":""}">${STAR}</button>`).join("")};
+const tierName=(o,x)=>o.mine?"":TIER(o)[x.tier];
 function read(){
-  const o=ord(),a=build(o),[d,total,v]=stat(o),x=curOf(o),n=x&&after(o,a.indexOf(x),x),show=x||a[a.length-1];
-  $("title").textContent=o.name;$("count").textContent=`${d} of ${total}`;$("undo").hidden=!hist.length;
-  for(const i of["skip","series","web"])$(i).hidden=!x;$("again").hidden=true;$("go").hidden=!x;
-  $("read").style.setProperty("--f",FIELD[show.scene]);ring(d,total);$("tglyph").innerHTML=glyph(o);$("pic").innerHTML=face(show,1);$("pic").className=pic(show)?"own":"";
-  for(const i of["go","again"])inApp?$(i).removeAttribute("target"):$(i).target="_blank";
+  const o=ord(),a=build(o),[d,total,v]=stat(o),c=curOf(o);shown=v;
+  let i=v.findIndex(y=>y.id===at);if(i<0){i=c?v.indexOf(c):v.length-1;at=v[i]?.id||""}
+  const x=v[i],n=c&&after(o,a.indexOf(c),c),mineNow=x===c,done=x&&!!st.done[x.id],many=o.parts.length>1;
+  $("read").className=browse?(oneLook(o)?look(o):""):look(o,x?.k||0);$("read").style.setProperty("--f",FIELD[x?x.scene:0]);const op=intro>=0&&!!pageOf(o,intro);if(op)$("read").className=look(o,intro);$("deckv").hidden=browse||op;$("side2").hidden=!browse||op;$("intro").hidden=!op;$("aboutb").hidden=!pageOf(o,0);if(op){opening(o,v);return}
+  $("title").textContent=o.name;$("part").textContent=x&&many?`Part ${x.k+1} of ${o.parts.length}, ${x.p}`:o.mine?"Your list":o.years;
+  for(const e of document.querySelectorAll(".cnt"))e.textContent=`${d} of ${total} read`;
+  $("undo").hidden=!hist.length;
   if(x){
-    $("part").textContent=o.parts.length>1?`Part ${x.k+1} of ${o.parts.length}\n${TIER(o)[x.tier]}`:o.mine?"":TIER(o)[x.tier];$("name").textContent=x.s;$("num").textContent=x.n?"#"+x.n:"";
-    $("sub").textContent=x.none?"No direct link for this one, so the button searches for the series.":n?"Then "+nm(n):"The last one";
-    $("series").textContent="Skip all "+x.s;$("web").hidden=!inApp||x.none;$("web").href=x.url;
-    if(st.open===x.id&&n){$("go").textContent=(n.none?"Done, find ":"Done, open ")+nm(n);$("go").href=link(n);$("go").dataset.a="next";$("again").hidden=false;$("again").textContent=x.n?"Reopen #"+x.n:"Reopen";$("again").href=link(x)}
-    else{$("go").textContent=(x.none?"Find ":"Read ")+nm(x);$("go").href=link(x);$("go").dataset.a="open"}
-  }else{const all=d>=total;$("part").textContent="";$("name").textContent=all?"You finished it":"That's the end of the list";$("num").textContent="End";$("sub").textContent=all?"":`${total-d} earlier ones are still unread. Tap one to go back.`}
+    $("name").textContent=x.s;$("num").textContent=x.n?"#"+x.n:"";
+    const ci=c?v.indexOf(c):-1;$("sub").textContent=x.none?"No direct link, so this searches for the series.":done?"You've read this one.":mineNow?(n?"Next up: "+nm(n):"The last one."):ci<0?"":i>ci?`${i-ci} ahead of your spot.`:"You skipped this one.";
+    {const[q,w]=why(o,x),rt=st.rate[x.id],nt=st.note[x.id];$("why").innerHTML=done&&(rt||nt)?`${rated(rt)} ${nt?esc(nt):""}`:(q?`<b>${esc(q)}.</b> `:"")+esc(w);$("why").hidden=!$("why").textContent&&!rt;const nx=v.slice(i+1,i+4);$("soon").hidden=!nx.length;$("soon").innerHTML="<p>Coming up</p>"+nx.map(y=>`<button data-i="${esc(y.id)}"><b>${esc(nm(y))}</b><span>${esc(y.tier===2?"Tie-in":y.tier===1?"Extra":"")}</span></button>`).join("")}$("spot").hidden=mineNow||!c;if(c)$("spotL").textContent="Back to "+nm(c);
+    inApp?$("go").removeAttribute("target"):$("go").target="_blank";
+    if(mineNow&&st.open===x.id&&n){$("go").textContent=(n.none?"Done, find ":"Done, open ")+nm(n);$("go").href=link(n);$("go").dataset.a="next"}
+    else{$("go").textContent=x.none?"Find this series":done?"Read again":mineNow&&st.open===x.id?"Open again":"Read this issue";$("go").href=link(x);$("go").dataset.a="open"}
+    $("skipL").textContent=done?"Mark unread":"Mark read";$("line").className=pic(x)?"show":"";$("pv").disabled=i<=0;$("nx").disabled=i>=v.length-1;
+  }
+  if(!c&&d>=total&&total)$("sub").textContent="You finished the whole thing.";
+  deck(o,v,i);box(o,v,i,c);
+  if(!browse)return;
   const ab=ABOUT[o.id]||[];$("pitch").textContent=ab[0]||"";
-  const ti=new Set(a.map(y=>y.tier)),m=st.mode[o.id]||"all",opt=[["all","Everything"]];if(ti.has(1))opt.push(["side",ti.has(2)?"All "+o.by:"All "+o.by]);if(ti.size>1)opt.push(["main","Main story"]);
-  const use=ti.has(1)&&!ti.has(2)?opt.filter(y=>y[0]!=="side"):opt;$("mode").hidden=use.length<2;$("mode").innerHTML=use.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===m}">${esc(l)}</button>`).join("");
-  const sk=st.skip[o.id]||[];$("skipped").hidden=!sk.length;$("skipped").innerHTML="Skipping: "+sk.map(s=>`<button data-u="${esc(s)}" aria-label="Bring back ${esc(s)}">${esc(s)} <b aria-hidden="true">×</b></button>`).join("");
+  const ti=new Set(a.map(y=>y.tier)),m=st.mode[o.id]||"all",opt=[["all","Everything"]];if(ti.has(1)&&ti.has(2))opt.push(["side","All "+o.by]);if(ti.size>1)opt.push(["main","Main story"]);
+  $("mode").hidden=opt.length<2;$("mode").innerHTML=opt.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===m}">${esc(l)}</button>`).join("");
+  const sl=st.skip[o.id]||[];$("skipped").hidden=!sl.length;$("skipped").innerHTML="Skipping: "+sl.map(q=>`<button data-u="${esc(q)}" aria-label="Bring back ${esc(q)}">${esc(q)} <b aria-hidden="true">×</b></button>`).join("");
   $("own").hidden=!o.mine;$("src").innerHTML=o.mine?"":`Order and links from <a href="${o.url}" target="_blank" rel="noopener">Comic Book Reading Orders</a>.`;
-  const many=o.parts.length>1;$("parts").hidden=!many;if(many)$("parts").innerHTML=`<p>One reading order in ${o.parts.length} parts. Tap to jump.</p><div>`+o.parts.map(([p],k)=>{const q=v.filter(y=>y.k===k),c=q.filter(y=>st.done[y.id]).length;return q.length?`<button data-k="${k}" ${x?.k===k?'aria-current="true"':""}><b>${k+1}</b>${esc(p)}<i style="width:${(c/q.length*100).toFixed(1)}%"></i></button>`:""}).join("")+"</div>";
-  const ts=new Set(v.map(y=>y.tier));$("key").hidden=ts.size<2||!ts.has(0);$("key").innerHTML=`<span><i></i>Main story</span><span><i class="o"></i>${ts.has(1)?ts.has(2)?`Tie-in or extra by ${esc(o.by)}`:`Extra by ${esc(o.by)}`:"Tie-in"}</span>`;
+  $("parts").hidden=!many;if(many)$("parts").innerHTML="<div>"+o.parts.map(([q],k)=>{const g=v.filter(y=>y.k===k),e=g.filter(y=>st.done[y.id]).length;return g.length?`<button data-k="${k}" ${x?.k===k?'aria-current="true"':""}><b>${k+1}</b>${esc(q)}<i style="width:${(e/g.length*100).toFixed(1)}%"></i></button>`:""}).join("")+"</div>";
   trail(o,a,v,x);
 }
+/* The deck: each issue is a comic, filed in order. Only the few you can see exist at once. */
+const cards=new Map();let deckOf="";
+function cover1(o,x){const own=!!pic(x);return`<div class="mast">${esc(x.s)}</div><div class="ca">${face(x,1)}</div><div class="foot"><b>${x.n?"#"+esc(x.n):""}</b>${x.tier?`<em>${esc(tierName(o,x))}</em>`:""}</div><u aria-hidden="true"></u>`}
+function deck(o,v,i){const D=$("deck"),key=o.id+pics.size;if(deckOf!==key){D.innerHTML="";cards.clear();deckOf=key}
+  const keep=new Set();for(let j=Math.max(0,i-1);j<=Math.min(v.length-1,i+5);j++){const x=v[j];keep.add(x.id);let e=cards.get(x.id);
+    if(!e){e=document.createElement("div");e.className=`cm ${look(o,x.k)}${pic(x)?" pic":""}`;e.style.setProperty("--f",FIELD[x.scene]);e.dataset.id=x.id;e.innerHTML=cover1(o,x);place(e,j<i?-1:6);D.append(e);cards.set(x.id,e);void e.offsetWidth}
+    place(e,j-i);e.classList.toggle("read",!!st.done[x.id])}
+  for(const[id,e]of cards)if(!keep.has(id)){cards.delete(id);const j=v.findIndex(y=>y.id===id);place(e,j>=0&&j<i?-1:6);setTimeout(()=>e.remove(),420)}}
+function place(e,d){const q=Math.max(0,Math.min(d,5));e.style.zIndex=d<0?60:50-d;e.style.transform=d<0?"translateY(118%) rotate(-5deg)":`translateY(${(-(q?.4+q*1.45:0)).toFixed(1)}%) scale(${(1-q*.04).toFixed(3)})`;e.style.opacity=d>4?0:1;e.style.setProperty("--dim",q*.11);e.inert=d!==0;e.setAttribute("aria-hidden",d!==0)}
+/* The slider is the box itself: one edge per issue, a numbered tab where each part starts. */
+function box(o,v,i,c){const C=$("cv"),W=C.clientWidth,H=C.clientHeight;if(!W)return;const R=Math.min(2,devicePixelRatio||1);if(C.width!==W*R){C.width=W*R;C.height=H*R}const g=C.getContext("2d");g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
+  const cs=getComputedStyle($("read")),ink=cs.color,N=v.length,w=(W-16)/N,X=k=>8+k*w,top=24,bot=H-19;
+  v.forEach((x,k)=>{g.globalAlpha=st.done[x.id]?.34:1;g.fillStyle=FIELD[x.scene];const h=((k*7)%5)*1.1;g.fillRect(X(k),top+6+h,Math.max(.7,w-(w>3?1:0)),bot-top)});
+  g.globalAlpha=1;g.strokeStyle="#ffffff55";g.lineWidth=1;if(w>3)v.forEach((x,k)=>{g.beginPath();g.moveTo(X(k)+.5,top+7+((k*7)%5)*1.1);g.lineTo(X(k)+.5,bot);g.stroke()});
+  if(o.parts.length>1){let last=-99;g.font="600 13px Jost,Arial,sans-serif";g.textAlign="center";o.parts.forEach((q,k)=>{const f=v.findIndex(y=>y.k===k);if(f<0)return;const tx=Math.max(X(f),last+17);last=tx;const on=v[i]?.k===k;g.fillStyle=on?ink:"#e9dcc0";g.beginPath();g.roundRect(tx,5,16,24,[4,4,0,0]);g.fill();g.fillStyle=on?cs.backgroundColor:"#3a2c14";g.fillText(k+1,tx+8,20)})}
+  const y0=bot-12;g.fillStyle="#efe7d6";g.beginPath();g.roundRect(0,y0,W,H-y0,[2,2,8,8]);g.fill();g.fillStyle="#0000001c";g.fillRect(0,y0,W,2);
+  if(c){const k=v.indexOf(c);g.fillStyle="#d22336";g.beginPath();g.moveTo(X(k)+w/2-5,y0);g.lineTo(X(k)+w/2+5,y0);g.lineTo(X(k)+w/2+5,y0+15);g.lineTo(X(k)+w/2,y0+10);g.lineTo(X(k)+w/2-5,y0+15);g.fill()}
+  if(i>=0){const m=X(i)+w/2,q=Math.max(9,w);g.fillStyle=cs.backgroundColor;g.fillRect(m-q/2-2.5,top-10,q+5,y0-top+10);g.fillStyle=FIELD[v[i].scene];g.fillRect(m-q/2,top-8,q,y0-top+8);g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(m-q/2,top-8,q,y0-top+8)}
+  $("rng").max=N-1;$("rng").value=i;$("rng").setAttribute("aria-valuetext",v[i]?nm(v[i]):"")}
 let drawn="",eye;
-const tile=y=>`<div class="cell"><u></u><button class="box${y.tier?" tie":""}" data-i="${esc(y.id)}" style="--f:${FIELD[y.scene]}"><div></div><span><i>${esc(y.s)}</i>${y.n?`<b>#${esc(y.n)}</b>`:""}</span></button></div>`;
+const tile=y=>`<div class="cell"><u></u><button class="box" data-i="${esc(y.id)}" style="--f:${FIELD[y.scene]}"><div></div><span><i>${esc(y.s)}</i>${y.n?`<b>#${esc(y.n)}${y.tier?`<em>${y.tier===1?"Extra":"Tie-in"}</em>`:""}</b>`:""}</span></button></div>`;
 const gate=(id,l)=>{const o=LIB.find(y=>y.id===id);return o?`<div class="cell"><u></u><button class="box gate" data-o="${id}" style="--f:${FIELD[o.parts[0][2]]}"><div>${art(o.parts[0][2],.6,7)}</div><span>${l}<b>${esc(o.name)}</b></span></button></div>`:""};
 function trail(o,a,v,x){
   const q=$("find").value.trim().toLowerCase().replace(/#/g,""),ab=ABOUT[o.id]||[],key=[o.id,st.mode[o.id],st.skip[o.id],q,a.length].join("~"),fresh=key!==drawn,L=$("list");
@@ -887,47 +1345,66 @@ function trail(o,a,v,x){
     if(q){const w=q.split(/\s+/),hit=a.filter(y=>{const h=y.s.toLowerCase();return w.every(z=>/^[\d.]+$/.test(z)?y.n===z||y.s.split(" ").includes(z):h.includes(z))});
       L.innerHTML=`<p class="hits">${hit.length?`${hit.length} ${hit.length===1?"match":"matches"}${hit.length>60?", showing the first 60":""}`:"No issue matches that."}</p><div class="trail loose">${hit.slice(0,60).map(tile).join("")}</div>`}
     else{const many=o.parts.length>1;L.innerHTML=o.parts.map(([p],k)=>{const r=v.filter(y=>y.k===k);if(!r.length)return"";const t=`<div class="trail">${k===0&&ab[2]?gate(ab[2],"Read before"):""}${r.map(tile).join("")}${k===o.parts.length-1&&ab[3]?gate(ab[3],"Read after"):""}</div>`;
-      return many?`<section data-p="${k}"><h2 class="ch"><b>${k+1}</b><span>${esc(p)}<small>Part ${k+1} of ${o.parts.length}${ab[1]?.[k]?". "+esc(ab[1][k]):""}</small></span><em data-n="${k}"></em></h2>${t}</section>`:t}).join("")}
+      return many?`<section data-p="${k}" class="${look(o,k)}"><h2 class="ch"><b>${k+1}</b><span>${esc(p)}<small>Part ${k+1} of ${o.parts.length}${ab[1]?.[k]?". "+esc(ab[1][k]):""}</small></span><em data-n="${k}"></em></h2>${t}</section>`:t}).join("")}
     eye?.disconnect();eye=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target.firstElementChild;if(!e.isIntersecting)d.textContent="";else if(!d.firstChild)d.innerHTML=face(a.find(y=>y.id===e.target.dataset.i))}),{rootMargin:"300px"});
     L.querySelectorAll("[data-i]").forEach(b=>eye.observe(b));lay();
   }
   L.querySelectorAll("[data-i]").forEach(b=>{const d=!!st.done[b.dataset.i],c=b.dataset.i===x?.id;b.classList.toggle("done",d);b.parentNode.classList.toggle("past",d);b.classList.toggle("cur",c);b.setAttribute("aria-label",b.lastElementChild.textContent.replace("#"," #")+(d?", read":c?", next up":""))});
   L.querySelectorAll("[data-n]").forEach(e=>{const r=v.filter(y=>y.k===+e.dataset.n);e.textContent=r.filter(y=>st.done[y.id]).length+"/"+r.length});
-  if(x&&!q&&x.id!==seen&&innerWidth>=740){const b=L.querySelector(`[data-i="${CSS.escape(x.id)}"]`);b?.scrollIntoView({block:"center"})}seen=x?.id;
+  if(x&&!q&&x.id!==seen){const b=L.querySelector(`[data-i="${CSS.escape(x.id)}"]`);b?.scrollIntoView({block:"center"})}seen=x?.id;
 }
 let seen="";
 // Lay boxes out as a path that snakes back and forth, so each one touches the next.
 function lay(){const w=$("list").clientWidth;if(!w)return;const c=w<560?3:w<800?4:5;
-  $("list").querySelectorAll(".trail").forEach(t=>{t.style.setProperty("--c",c);const k=[...t.children];k.forEach((b,i)=>{const row=i/c|0,p=i%c,back=row%2&&!t.classList.contains("loose");b.style.gridArea=`${row+1}/${(back?c-1-p:p)+1}`;const last=i===k.length-1,sec=t.closest("section");b.dataset.to=last?(sec?.nextElementSibling?"end":""):p===c-1?"down":back?"left":"right";b.classList.toggle("from",!i&&!!sec)})})}
+  $("list").querySelectorAll(".trail").forEach(t=>{t.style.setProperty("--c",c);const k=[...t.children];k.forEach((b,i)=>{const row=i/c|0,p=i%c,back=0;b.style.gridArea=`${row+1}/${p+1}`;b.dataset.to=i===k.length-1?(t.closest("section")?.nextElementSibling?"wrap":""):p===c-1?"wrap":"right";b.classList.toggle("from",!p&&(row>0||!!t.closest("section")?.previousElementSibling))})})}
 new ResizeObserver(lay).observe($("list"));
 function draw(){const o=ord();$("shelf").hidden=!!o;document.body.className=o?"":"dark";$("read").hidden=!o;document.title=o?o.name+" - Longbox":"Longbox";$("inapp").checked=inApp;$("appL").hidden=FRAMED;$("psave").hidden=FRAMED;o?read():shelf()}
-function route(){const h=decodeURIComponent(location.hash.slice(1)),was=oid;oid=orders().some(o=>o.id===h)?h:"";if(oid!==was){first=true;$("find").value="";drawn="";seen="";scrollTo(0,0)}draw()}
+function route(){const h=decodeURIComponent(location.hash.slice(1)),was=oid;oid=orders().some(o=>o.id===h)?h:"";if(oid!==was){first=true;$("find").value="";drawn="";seen="";at="";browse=false;deckOf="";intro=-1;const o=ord(),c=o&&curOf(o);if(c&&!st.open&&fresh0(o,c.k))intro=c.k;scrollTo(0,0)}draw()}
 const go=id=>{location.hash=id;route()};
 
 /* ---- Events ---- */
 $("shelf").addEventListener("click",e=>{if(e.target.closest("#addbook")){$("add").open=true;$("add").scrollIntoView({behavior:calm()?"auto":"smooth"});return}const b=e.target.closest("[data-o]");if(b)pull(b.dataset.o,b)});
 $("hgo").onclick=()=>go(st.last);$("sopen").onclick=openBook;$("bk").onclick=openBook;$("sback").onclick=putBack;$("stage").addEventListener("cancel",e=>{e.preventDefault();putBack()});$("stage").onclick=e=>{if(e.target===$("stage")||e.target===$("sgrid"))putBack()};
-$("back").onclick=()=>go("");addEventListener("hashchange",route);
+$("back").onclick=$("iback").onclick=()=>go("");
+const closeIntro=id=>{const o=ord();st.seen[o.id+":"+intro]=1;store();save();intro=-1;at=id||"";read();scrollTo(0,0)};
+$("aboutb").onclick=()=>{const x=shown.find(y=>y.id===at);intro=x?x.k:0;read();scrollTo(0,0)};$("iclose").onclick=()=>closeIntro(at);
+$("ibody").onclick=e=>{const f=e.target.closest("[data-f]"),i=e.target.closest("[data-i]"),k=e.target.closest("[data-k]");if(f)closeIntro(f.dataset.f);else if(i)closeIntro(i.dataset.i);else if(k){intro=+k.dataset.k;read();scrollTo(0,0)}};
+$("soon").onclick=e=>{const b=e.target.closest("[data-i]");if(b){at=b.dataset.i;read()}};
+$("journal").onclick=e=>{const b=e.target.closest("[data-r]");if(b)rateBox(b.dataset.r)};
+$("rateb").onclick=()=>{$("pop").close();rateBox(pick)};
+$("rstars").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const n=+b.dataset.n;change(()=>{st.rate[rid]===n?delete st.rate[rid]:st.rate[rid]=n});rateStars();$("rstars").querySelector(`[data-n="${n}"]`)?.focus()};
+const keepNote=()=>{const n=$("rnote").value.trim();if(rid&&n!==(st.note[rid]||""))change(()=>{n?st.note[rid]=n:delete st.note[rid]})};
+$("ratebox").addEventListener("close",keepNote);$("rdone").onclick=()=>$("ratebox").close();$("ratebox").onclick=e=>{if(e.target===$("ratebox"))$("ratebox").close()};
+const flip=k=>{const i=shown.findIndex(y=>y.id===at),y=shown[Math.max(0,Math.min(shown.length-1,i+k))];if(y&&y.id!==at){at=y.id;read()}};
+$("pv").onclick=()=>flip(-1);$("nx").onclick=()=>flip(1);$("spot").onclick=()=>{at="";read()};
+$("mapb").onclick=()=>{browse=true;seen="";drawn="";read()};$("mapx").onclick=()=>{browse=false;read();scrollTo(0,0)};
+addEventListener("keydown",e=>{if(!ord()||browse||intro>=0||document.querySelector("dialog[open]")||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")flip(1);else if(e.key==="ArrowLeft")flip(-1)});
+{let x0=null,y0=0;const D=$("deck");D.onpointerdown=e=>{x0=e.clientX;y0=e.clientY};D.onpointercancel=()=>x0=null;D.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy))flip(dx<0?1:-1);else if(Math.abs(dx)<8&&Math.abs(dy)<8&&e.clientY<D.getBoundingClientRect().top+D.clientHeight*.16)flip(1)}}
+{const C=$("cv");let on=false;const to=e=>{const b=C.getBoundingClientRect(),i=Math.max(0,Math.min(shown.length-1,Math.floor((e.clientX-b.left-8)/(b.width-16)*shown.length))),y=shown[i];if(!y)return;const B=$("bub");B.hidden=false;B.textContent=nm(y);B.style.left=Math.max(80,Math.min(b.width-80,e.clientX-b.left))+"px";if(y.id!==at){at=y.id;read()}};
+  C.onpointerdown=e=>{on=true;try{C.setPointerCapture(e.pointerId)}catch{}to(e)};C.onpointermove=e=>{if(on)to(e)};C.onpointerup=C.onpointercancel=()=>{on=false;$("bub").hidden=true};$("rng").oninput=e=>{at=shown[+e.target.value]?.id||"";read()}}
+new ResizeObserver(()=>{if(ord()&&!browse&&intro<0)read()}).observe($("cv"));addEventListener("hashchange",route);
 // Let the link open first, then move on, so the tap never opens the wrong issue.
-$("go").addEventListener("click",()=>{const a=$("go").dataset.a,o=ord(),x=curOf(o);setTimeout(()=>a==="next"?finish(true):change(()=>{st.open=x.id;st.cur[o.id]=x.id;st.last=o.id}),60)});
-$("skip").onclick=()=>finish(false);
-$("series").onclick=()=>{const o=ord(),x=curOf(o);change(()=>{const n=build(o).slice(build(o).indexOf(x)).find(y=>y.s!==x.s&&!st.done[y.id]&&okIn(o)(y));(st.skip[o.id]??=[]).push(x.s);if(n)st.cur[o.id]=n.id;st.last=o.id;st.open=""})};
-$("undo").onclick=()=>{const h=hist.pop();if(h){st=clean(JSON.parse(h));st.t=Date.now();store();save();route()}};
-$("mode").onclick=e=>{const m=e.target.dataset.m;if(m)change(()=>st.mode[oid]=m)};
+$("go").addEventListener("click",()=>{const a=$("go").dataset.a,o=ord(),id=at;setTimeout(()=>{if(a==="next"){at="";finish(true)}else if(!st.done[id])change(()=>{st.open=id;st.cur[o.id]=id;st.last=o.id})},60)});
+$("skip").onclick=()=>{const o=ord(),id=at,c=curOf(o);if(c&&c.id===id){at="";finish(false)}else if(st.done[id])change(()=>{delete st.done[id]});else{const i=shown.findIndex(y=>y.id===id);change(()=>{st.done[id]=Date.now();at=shown[i+1]?.id||id})}};
+$("series").onclick=()=>{const o=ord(),x=picked();$("pop").close();at="";change(()=>{(st.skip[o.id]??=[]).push(x.s);st.last=o.id;st.open=""})};
+$("undo").onclick=()=>{const h=hist.pop();if(h){at="";intro=-1;st=clean(JSON.parse(h));st.t=Date.now();store();save();route()}};
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(m)at="";if(m)change(()=>st.mode[oid]=m)};
 $("skipped").onclick=e=>{const b=e.target.closest("[data-u]");if(b)change(()=>st.skip[oid]=st.skip[oid].filter(s=>s!==b.dataset.u))};
 $("find").oninput=()=>read();
 $("inapp").onchange=e=>{inApp=e.target.checked;try{localStorage.setItem("longbox-open",inApp?"app":"web")}catch{}draw()};
-function startAt(id){const o=ord(),y=build(o).find(z=>z.id===id);$("find").value="";change(()=>{delete st.done[id];st.cur[o.id]=id;st.last=o.id;st.open="";if(st.skip[o.id])st.skip[o.id]=st.skip[o.id].filter(s=>s!==y.s);if(!okIn(o)(y))st.mode[o.id]="all"});if(innerWidth<740)scrollTo({top:0})}
-/* tap a box */
+function startAt(id){const o=ord(),y=build(o).find(z=>z.id===id);$("find").value="";change(()=>{delete st.done[id];st.cur[o.id]=id;st.last=o.id;st.open="";if(st.skip[o.id])st.skip[o.id]=st.skip[o.id].filter(s=>s!==y.s);if(!okIn(o)(y))st.mode[o.id]="all"});at=id;browse=false;draw();scrollTo(0,0)}
+/* tap a box: reading first, pictures behind their own button */
+const side3=on=>{$("cpics").hidden=!on;for(const i of["cmain","cread","cedit","clinks"])$(i).hidden=on;$("ctier").hidden=on;$("pop").classList.toggle("slim",!on)};
 let pick="";
-function card(){const o=ord(),x=build(o).find(y=>y.id===pick);if(!x)return;const own=!!pic(x);$("cart").innerHTML=face(x,1);$("cart").style.setProperty("--f",FIELD[x.scene]);$("cart").className=own?"own":"";$("cname").textContent=nm(x);$("ctier").textContent=o.mine?"":TIER(o)[x.tier];
-  $("cread").textContent=x.none?"Find this series":"Read this";$("cread").href=link(x);inApp?$("cread").removeAttribute("target"):$("cread").target="_blank";$("cdone").textContent=st.done[x.id]?"Mark unread":"Mark read";$("cpic").textContent=pics.has(x.id)?"Change this picture":"Add a picture for this issue";$("cser").textContent=(pics.has(sk(x))?"Change the picture for all ":"One picture for all ")+x.s;$("cdel").textContent=pics.has(x.id)?"Remove this picture":"Remove the picture for all "+x.s;$("cdel").hidden=!own;$("cmsg").textContent=""}
-$("list").addEventListener("click",e=>{const b=e.target.closest("[data-i]"),g=e.target.closest("[data-o]");if(g)go(g.dataset.o);else if(b){pick=b.dataset.i;card();$("pop").showModal()}});
-$("pop").onclick=e=>{if(e.target===$("pop"))$("pop").close()};$("cx").onclick=()=>$("pop").close();
+function card(){const o=ord(),x=build(o).find(y=>y.id===pick);if(!x)return;const own=!!pic(x);$("pop").className=look(o,x.k)+($("cpics").hidden?" slim":"");$("cart").innerHTML=face(x,1);$("cart").style.setProperty("--f",FIELD[x.scene]);$("cart").className=own?"own":"";$("cname").textContent=nm(x);$("ctier").textContent=o.mine?"":TIER(o)[x.tier];
+  $("series").textContent="Skip all "+x.s;$("web").hidden=!inApp||x.none;$("web").href=x.url;$("cread").textContent=x.none?"Find this series":"Read this";$("cread").href=link(x);inApp?$("cread").removeAttribute("target"):$("cread").target="_blank";$("cdoneL").textContent=st.done[x.id]?"Mark unread":"Mark read";$("cpicL").textContent=pics.has(x.id)?"Change this issue's picture":"Just this issue";$("cserL").textContent=(pics.has(sk(x))?"Change it for every ":"Every ")+x.s+" issue";$("cdelL").textContent=pics.has(x.id)?"Remove this picture":"Remove it from every "+x.s+" issue";$("cdel").hidden=!own;$("cmsg").textContent=""}
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-i]"),g=e.target.closest("[data-o]");if(g)go(g.dataset.o);else if(b){at=b.dataset.i;$("find").value="";browse=false;read();scrollTo(0,0)}});
+$("moreb").onclick=$("picb").onclick=e=>{pick=at;side3(e.currentTarget.id==="picb");card();$("pop").showModal()};
+$("pop").onclick=e=>{if(e.target===$("pop"))$("pop").close()};$("cx").onclick=()=>$("pop").close();$("cedit").onclick=()=>side3(true);$("cback").onclick=()=>side3(false);
 $("cread").addEventListener("click",()=>{const id=pick;setTimeout(()=>{$("pop").close();startAt(id);st.open=id;store();save();draw()},60)});
 $("cstart").onclick=()=>{$("pop").close();startAt(pick)};
-$("cdone").onclick=()=>{$("pop").close();change(()=>{st.done[pick]?delete st.done[pick]:st.done[pick]=1})};
-$("cprev").onclick=()=>{const o=ord(),a=build(o),i=a.findIndex(y=>y.id===pick),ok=okIn(o);$("pop").close();change(()=>{a.slice(0,i).filter(ok).forEach(y=>st.done[y.id]=1);st.cur[o.id]=pick;st.last=o.id;st.open=""})};
+$("cdone").onclick=()=>{$("pop").close();change(()=>{st.done[pick]?delete st.done[pick]:st.done[pick]=Date.now()})};
+$("cprev").onclick=()=>{const o=ord(),a=build(o),i=a.findIndex(y=>y.id===pick),ok=okIn(o);$("pop").close();change(()=>{a.slice(0,i).filter(ok).forEach(y=>st.done[y.id]||=1);at=pick;st.cur[o.id]=pick;st.last=o.id;st.open=""})};
 let want="one";const picked=()=>build(ord()).find(y=>y.id===pick),redo=()=>{drawn="";draw();card()};
 $("cpic").onclick=()=>{want="one";$("file").click()};$("cser").onclick=()=>{want="series";$("file").click()};$("cbatch").onclick=()=>$("files").click();
 $("file").onchange=async e=>{const f=e.target.files[0],x=picked(),k=want==="series"?sk(x):x.id;e.target.value="";if(!f)return;$("cmsg").textContent="Adding...";try{await putPic(k,await shrink(f));redo()}catch{$("cmsg").textContent="That picture couldn't be saved here. Try a JPEG or PNG."}};
@@ -968,10 +1445,10 @@ $("form").onsubmit=e=>{e.preventDefault();const name=$("lname").value.trim(),tex
 $("edit").onclick=()=>{const c=st.custom.find(y=>y.id===oid);editing=c.id;go("");$("add").open=true;$("lname").value=c.name;$("ltext").value=c.text;$("save").textContent="Save changes";prev();$("add").scrollIntoView()};
 $("del").onclick=()=>{if($("del").dataset.sure){const id=oid;delete $("del").dataset.sure;$("del").textContent="Delete this list";change(()=>{st.custom=st.custom.filter(c=>c.id!==id);if(st.last===id)st.last=""});go("")}else{$("del").dataset.sure=1;$("del").textContent="Tap again to delete";setTimeout(()=>{delete $("del").dataset.sure;$("del").textContent="Delete this list"},4000)}};
 /* move progress */
-const packed=()=>{const n=[],o=[];for(const k in st.done)/^i\d+$/.test(k)?n.push(+k.slice(1)):o.push(k);n.sort((a,b)=>a-b);let p=0;return"LB1-"+btoa(unescape(encodeURIComponent(JSON.stringify({n:n.map(x=>{const d=x-p;p=x;return d.toString(36)}).join("."),o,c:st.cur,m:st.mode,s:st.skip,l:st.last,k:st.custom}))))};
+const packed=()=>{const n=[],o=[];for(const k in st.done)/^i\d+$/.test(k)?n.push(+k.slice(1)):o.push(k);n.sort((a,b)=>a-b);let p=0;return"LB1-"+btoa(unescape(encodeURIComponent(JSON.stringify({n:n.map(x=>{const d=x-p;p=x;return d.toString(36)}).join("."),o,c:st.cur,m:st.mode,s:st.skip,l:st.last,k:st.custom,w:Object.entries(st.done).filter(q=>q[1]>1e12).map(([k,v])=>[k,Math.round(v/6e4)]),r:st.rate,e:st.note}))))};
 $("copy").onclick=async()=>{const c=packed();$("code").value=c;try{await navigator.clipboard.writeText(c);$("msg").textContent="Copied. Paste it on your other device."}catch{$("code").select();$("msg").textContent="Copy the code in the box."}};
-$("use").onclick=()=>{try{const c=$("code").value.trim();if(!c.startsWith("LB1-"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(c.slice(4))))),done={};let p=0;if(d.n)for(const x of d.n.split(".")){p+=parseInt(x,36);done["i"+p]=1}d.o.forEach(x=>done[x]=1);
-  change(()=>{st=clean({done,cur:d.c,mode:d.m,skip:d.s,last:d.l,custom:d.k})});$("code").value="";$("msg").textContent=`Done. ${Object.keys(st.done).length} issues marked read.`}catch{$("msg").textContent="That code doesn't look right. Copy it again from your other device."}};
+$("use").onclick=()=>{try{const c=$("code").value.trim();if(!c.startsWith("LB1-"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(c.slice(4))))),done={};let p=0;if(d.n)for(const x of d.n.split(".")){p+=parseInt(x,36);done["i"+p]=1}d.o.forEach(x=>done[x]=1);(d.w||[]).forEach(([k,v])=>{if(done[k])done[k]=v*6e4});
+  change(()=>{st=clean({done,cur:d.c,mode:d.m,skip:d.s,last:d.l,custom:d.k,rate:d.r,note:d.e})});$("code").value="";$("msg").textContent=`Done. ${Object.keys(st.done).length} issues marked read.`}catch{$("msg").textContent="That code doesn't look right. Copy it again from your other device."}};
 route();
 // Opening: the logo's books drop onto the shelf, once per visit.
 {const L=$("splash");let seen=1;try{seen=sessionStorage.getItem("lb");sessionStorage.setItem("lb",1)}catch{}if(seen||oid||calm())L.remove();else{const off=()=>{L.classList.add("bye");setTimeout(()=>L.remove(),500)};L.onclick=off;setTimeout(off,1500)}}
