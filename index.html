@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longbox</title>
+<meta name="claude:search" content="A hub of Marvel comic reading orders: Hickman's Marvel run, Frank Miller's Daredevil, Civil War, House of M, Annihilation, Planet Hulk, Infinity, Secret Wars and more. Pick a story and one big button opens the next issue in order. Track what's read, skip series or tie-ins, search, and paste in your own lists. The home screen is a dark bookshelf: tap a spine and the book slides out, turns and opens into a white page with a linked trail of issues. A comic tracker or reading order app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Audiowide&family=Bungee&family=Cinzel:wght@900&family=Germania+One&family=Limelight&family=Londrina+Solid:wght@900&family=Michroma&family=Racing+Sans+One&family=Saira+Stencil+One&display=swap">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Longbox">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..112,400..900&family=Jost:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f3f3f0);--soft:light-dark(#5a5a5a,#a9a9a5);--line:light-dark(#d9d9d6,#383838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+small{display:block;font-size:15px}
+svg{display:block;width:100%;height:100%}
+input,textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--ink);padding:10px 12px;width:100%;border-radius:0}
+input[type=checkbox]{width:24px;height:24px;margin:0;padding:0;accent-color:var(--ink);flex:none}
+label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+h2{font-size:22px;font-weight:800;line-height:1.1;margin:30px 0 12px}
+.solid{min-height:48px;padding:0 18px;font-weight:700;background:var(--ink);color:var(--bg)}
+.note{color:var(--soft);font-size:15px;max-width:65ch}.note a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34343b;background:#0b0b0e}
+</style></head><body>
+<style>
+#hero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden;background:#0b0b0e}
+#hart{position:absolute;inset:0}#hart img{width:100%;height:100%;object-fit:cover;display:block}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0b0e99,#0b0b0e00 30%,#0b0b0e00 38%,#0b0b0ee0 78%,#0b0b0e)}
+.w{max-width:1120px;margin-inline:auto;width:100%;padding-inline:max(16px,4vw)}
+#hero .w{position:relative;z-index:1;padding-block:70px 22px}
+#mark{position:absolute;z-index:2;top:16px;left:max(16px,4vw);margin:0;font-size:22px;font-weight:600;line-height:1}
+.lg{display:inline-flex;align-items:flex-end;gap:.08em;font:800 1em/1 Archivo,Arial,sans-serif;border-bottom:.14em solid #8a8a92;padding:0 .12em}
+.lg i{font-style:normal;background:#f4f4f1;color:#0b0b0e;width:1.02em;text-align:center;padding:.38em 0 .2em;border-radius:.06em .06em 0 0}
+.lg i:nth-child(2){padding-top:.22em}.lg i:nth-child(3){padding-top:.5em}.lg i:nth-child(4){padding-top:.3em}.lg i:nth-child(6){padding-top:.48em}.lg i:nth-child(7){background:#e02434;color:#fff;transform:rotate(-9deg);transform-origin:0 100%;margin-left:.14em}
+#splash{position:fixed;inset:0;z-index:9;background:#0b0b0e;display:grid;place-items:center;font-size:clamp(34px,9vw,76px);transition:opacity .45s}#splash.bye{opacity:0;pointer-events:none}
+#splash .lg i{animation:drop .6s calc(.12s + var(--n)*.09s) both}@keyframes drop{0%{translate:0 -70vh;animation-timing-function:ease-in}68%{translate:0 0;animation-timing-function:ease-out}84%{translate:0 -9%;animation-timing-function:ease-in}100%{translate:0 0}}
+#hsmall,#tally{margin:0;font-size:17px}#tally{color:var(--soft)}
+#hname{font-size:clamp(36px,8vw,74px);font-weight:600;line-height:1;margin:4px 0 8px;text-wrap:balance}#hnum{font-weight:400}
+#hgo{margin-top:16px;background:#fff;color:#0b0b0e;font-weight:600;font-size:19px;min-height:52px;padding:0 34px}
+.case h2{font-size:19px;font-weight:500;margin:26px 0 0;color:var(--soft)}
+.shelfrow{--H:318px;--gap:34px;display:flex;flex-wrap:wrap;column-gap:3px;row-gap:var(--gap);padding:20px 10px 0;margin-bottom:8px;background:repeating-linear-gradient(#0000 0 calc(var(--H) + 20px),#3a3a42 calc(var(--H) + 20px) calc(var(--H) + 23px),#1d1d22 calc(var(--H) + 23px) calc(var(--H) + 33px),#0000 calc(var(--H) + 33px) calc(var(--H) + 34px));background-size:100% calc(var(--H) + var(--gap));background-position:0 0;padding-bottom:14px}
+.spine{position:relative;height:calc(var(--H) + var(--h));margin-top:calc(var(--h)*-1);width:var(--w);transition:transform .18s}
+.spine .in{display:flex;flex-direction:column;align-items:center;position:absolute;inset:0;background:var(--f);color:#fff;overflow:hidden;border-radius:3px 3px 0 0}
+.spine .in::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006,#fff3 14%,#0000 30%,#0000 78%,#0006)}
+.band{display:block;width:100%;height:46px;flex:none}
+.spine b{flex:1;min-height:0;writing-mode:vertical-rl;font-family:Archivo,Arial,sans-serif;font-stretch:75%;font-weight:800;line-height:1.02;display:flex;align-items:center;padding:12px 0 8px;overflow:hidden;white-space:nowrap}
+.gl{display:block;width:30px;height:30px;margin-bottom:12px;flex:none;text-align:center;font-size:30px;line-height:1}
+.spine .in>i{position:absolute;left:0;bottom:0;width:5px;background:#fff}
+.rib{position:absolute;top:-9px;right:12px;width:11px;height:30px;background:#ffcf3f;z-index:-1}.shelfrow{isolation:isolate}
+.blank .in{background:#0000;border:2px dashed #66666e;border-bottom:0;color:#d5d5da}.blank .in::after{display:none}
+@media(hover:hover){.spine:hover{transform:translateY(-12px)}}.spine:active{transform:translateY(-12px)}
+#tools{padding-block:20px 50px}
+#add{border-top:1px solid var(--line);margin-top:26px}#add summary,#move summary{font-weight:500;font-size:20px;min-height:56px;display:flex;align-items:center;cursor:pointer}
+#form{display:grid;gap:12px;max-width:640px;padding-bottom:24px}#form label{display:block}#form input,#form textarea{margin-top:4px;display:block}
+#move{border-block:1px solid var(--line)}#move div{display:flex;flex-wrap:wrap;gap:10px}#move input{flex:1 1 220px;width:auto}
+.msg{margin:10px 0;min-height:1.5em}
+</style>
+<div id="splash"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></div>
+<div id="shelf">
+<header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><div id="hart"></div><div class="w"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><p id="tally"></p><button id="hgo">Continue</button></div></header>
+<div class="w case"><h2>Creator runs and your own lists</h2><div class="shelfrow" id="runs"></div><h2>Events, oldest first</h2><div class="shelfrow" id="events"></div></div>
+<div class="w" id="tools">
+<details id="add"><summary>Add your own order</summary>
+<form id="form"><label for="lname">Name<input id="lname" autocomplete="off" placeholder="Immortal Hulk"></label>
+<label for="ltext">Issues, in reading order<textarea id="ltext" rows="8" placeholder="Immortal Hulk #1-5&#10;Avengers #684&#10;Immortal Hulk #6-10"></textarea></label>
+<p class="note" style="margin:0">One per line. Ranges like #1-5 work. To make an issue open directly, paste its Marvel Comics app viewer link after the number.</p>
+<p class="msg" id="lmsg" role="status"></p><div><button class="solid" id="save">Add to my shelf</button></div></form></details>
+<details id="move"><summary>Move to another device</summary><p class="note">Copy the code here, then paste it on the other device and tap Use code. That replaces the progress saved there.</p>
+<div><button class="solid" id="copy">Copy my code</button><input id="code" aria-label="Progress code" placeholder="Paste a code" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="solid" id="use">Use code</button></div><p class="msg" id="msg" role="status"></p>
+<p class="note">Pictures travel separately, as one file.</p><div><button class="solid" id="psave">Save my pictures to a file</button><button class="solid" id="pload">Load a picture file</button><input type="file" id="pfile" accept=".json,application/json" hidden></div><p class="msg" id="pmsg" role="status"></p></details>
+<label id="appL" for="inapp" style="margin-top:14px"><input type="checkbox" id="inapp">Open issues in the Marvel app</label>
+<p class="note"><span id="sync">Your progress is saved on this device.</span> Reading needs a Marvel Comics subscription. The art is original to this page. Pictures you add stay on this device.</p>
+</div></div>
+<style>
+#stage{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#0b0b0e;color:#f4f4f1;overflow:hidden auto;color-scheme:dark}
+#stage::backdrop{background:#0b0b0e00}
+#sart{position:fixed;inset:0;opacity:.5}#sart::after{content:"";position:absolute;inset:0;background:radial-gradient(#0b0b0e55,#0b0b0ef2 75%)}
+#sgrid{position:relative;min-height:100%;display:grid;gap:26px;align-content:center;justify-items:center;padding:64px 24px 34px;max-width:1000px;margin:auto}
+#bk{--bh:min(44vh,400px);height:var(--bh);width:calc(var(--bh)*.66);perspective:1500px;cursor:pointer}
+#bk3{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:translate(0px,0px) scale(1) translateZ(0px) rotateY(26deg)}
+#front,#side,#page,#edge{position:absolute;top:0;height:100%;overflow:hidden}
+#front{inset:0;transform:translateZ(calc(var(--d)/2));transform-origin:0 50%;background:var(--f);display:flex;flex-direction:column;backface-visibility:visible}
+#page{inset:0;background:var(--pg,#fff);opacity:0;transform:translateZ(calc(var(--d)/2 - 1px))}
+#side{width:var(--d);left:calc((100% - var(--d))/2);transform:rotateY(-90deg) translateZ(calc(var(--bh)*.33))}#side .spine{margin:0;height:100%}
+.cv{flex:1;min-height:0}.ct{padding:14px 16px 16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-end;border-top:5px solid #fff}.ct b{font-size:clamp(22px,3.4vh,30px);line-height:1.02;font-weight:600}.ct span{width:30px;flex:none}.ct span svg{height:30px}
+#sinfo{max-width:460px;width:100%}#sname{font-size:clamp(34px,6vw,58px);font-weight:600;line-height:1;margin:0 0 12px;text-wrap:balance}#spitch{margin:0 0 16px;font-size:19px;line-height:1.4}
+#sfacts{display:flex;gap:26px;margin-bottom:20px;font-size:15px;color:#c3c3c8}#sfacts b{display:block;font-size:25px;font-weight:500;line-height:1.15;color:#fff}
+#sopen{background:#fff;color:#0b0b0e;font-weight:600;font-size:19px;line-height:1.2;min-height:56px;width:100%;text-align:center;padding:8px 16px}
+#sback{position:absolute;top:10px;left:16px;min-height:44px;display:flex;align-items:center;gap:8px;z-index:3}
+#sinfo,#sart,#sback{transition:opacity .35s}
+#stage.in #sinfo,#stage.in #sback{animation:fade .45s .5s both}#stage.in #sart{animation:dim .7s both}#stage.in{animation:ground .5s both}
+#stage.out #sinfo,#stage.out #sart,#stage.out #sback,#stage.open #sinfo,#stage.open #sback{opacity:0}#stage.out{animation:ground .45s reverse both}
+#stage.open{animation:toPage .6s .15s both}#stage.open #sart{opacity:0}#stage.open #page{opacity:1}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}@keyframes dim{from{opacity:0}}@keyframes ground{from{background:#0b0b0e00}}@keyframes toPage{to{background:var(--pg,#fff)}}
+@media(min-width:740px){#sgrid{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center}#bk{--bh:min(60vh,520px)}}
+</style>
+<dialog id="stage" aria-labelledby="sname"><div id="sart"></div><button id="sback"><svg viewBox="0 0 20 20" style="width:18px" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Put it back</button>
+<div id="sgrid"><div id="bk"><div id="bk3"><div id="side"></div><div id="page"></div><div id="front"></div></div></div><div id="sinfo"><p id="sname"></p><p id="spitch"></p><div id="sfacts"></div><button id="sopen"></button></div></div></dialog>
+<style>
+#read{--a:light-dark(var(--f),color-mix(in oklab,var(--f),white 48%));animation:fade .4s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:17px}#back{min-height:48px;display:flex;align-items:center;gap:8px}
+#now{padding:4px max(16px,4vw) 22px}
+#art{position:relative;width:min(62vw,300px);aspect-ratio:1;margin:2px auto 12px}#ring{position:absolute;inset:0}#ring rect{fill:light-dark(#c9c9c6,#4b4b50)}#ring .on{fill:var(--a)}
+#pic{position:absolute;inset:10%;border-radius:50%;overflow:hidden;background:var(--f)}
+.who{display:flex;align-items:center;gap:10px;border-top:2px solid var(--ink);padding-top:10px}#tglyph{width:26px;height:26px;flex:none;color:var(--a)}#title{font-weight:600;line-height:1.2}#part{white-space:pre;margin:0 0 0 auto;font-size:15px;color:var(--soft);text-align:right;line-height:1.2}
+#name{font-size:clamp(27px,6.6vw,40px);font-weight:500;line-height:1.05;margin:12px 0 0;text-wrap:balance}
+#num{font-size:clamp(70px,19vw,124px);font-weight:600;line-height:.95;letter-spacing:-.03em;margin:0 0 4px -3px}#num:empty{display:none}
+#sub{margin:0 0 14px;color:var(--soft)}
+.go{display:block;background:var(--ink);color:var(--bg);font-weight:600;font-size:20px;line-height:1.2;padding:18px 14px;text-align:center;text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two button,#more summary{min-height:48px;border:2px solid var(--ink);text-align:center;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer;list-style:none}#more summary::-webkit-details-marker{display:none}
+#more[open]{grid-column:1/-1}.acts2>*{display:flex;align-items:center;min-height:46px;width:100%;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+#side2{padding:0 max(16px,4vw) 40px}
+#pitch{font-size:clamp(22px,4.6vw,30px);line-height:1.22;font-weight:400;margin:22px 0 18px;max-width:24em;text-wrap:pretty}#pitch:empty{display:none}
+#mode{display:flex;border:2px solid var(--ink);margin:0 0 12px}#mode button{flex:1;min-height:44px;padding:4px 8px;text-align:center;font-weight:500;line-height:1.15}#mode [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#skipped{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#skipped button{border:1px solid var(--soft);min-height:40px;padding:4px 12px}
+#list{margin-top:18px}
+.ch{display:flex;align-items:center;gap:14px;margin:0;background:var(--ink);color:var(--bg);padding:12px 14px;scroll-margin-top:10px;font-weight:500;font-size:23px;line-height:1.1}.ch>b{font-size:40px;font-weight:600;line-height:1;flex:none;min-width:26px}.ch>span{flex:1}.ch small{font-weight:400;font-size:16px;line-height:1.3;margin-top:3px}.ch em{font-style:normal;font-weight:400;font-size:16px;flex:none}
+section[data-p]{scroll-margin-top:8px}
+#parts p{margin:0 0 8px;color:var(--soft);font-size:16px}#parts div{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}#parts button{position:relative;flex:none;min-height:46px;padding:4px 14px 6px 10px;border:2px solid var(--ink);display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}#parts b{font-size:21px}#parts [aria-current]{background:var(--ink);color:var(--bg)}#parts i{position:absolute;left:0;bottom:0;height:4px;background:var(--a)}
+#key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 0;font-size:16px}#key span{display:flex;align-items:center;gap:8px}#key i{width:15px;height:21px;border:2px solid var(--ink);background:var(--a)}#key .o{width:18px;height:18px;border-radius:50%}
+.row2{display:flex;gap:10px;margin-bottom:16px}.row2 input{flex:1}#gopen{flex:none;border:2px solid var(--ink);padding:0 16px;font-weight:500}
+#gal{border:0;padding:0;width:min(480px,calc(100vw - 24px));max-height:88dvh;background:var(--bg);color:var(--ink)}#gal::backdrop{background:#000b}#gal header{position:sticky;top:0;z-index:2;background:var(--bg);padding:16px 62px 10px 16px;border-bottom:2px solid var(--ink)}#gal h2{margin:0;font-size:25px;font-weight:500}#gal header p{margin:4px 0 0;color:var(--soft);font-size:16px;line-height:1.35}#gmsg:empty{display:none}#gx{position:absolute;right:8px;top:8px;width:44px;height:44px;text-align:center;font-size:28px;line-height:1}
+#grows button{display:flex;align-items:center;gap:14px;width:100%;padding:8px 16px;border-bottom:1px solid var(--line);line-height:1.25}#grows b{display:block;font-weight:500;font-size:18px}#grows span:nth-child(2){flex:1;color:var(--soft)}#grows b{color:var(--ink)}#grows em{font-style:normal;font-weight:500;text-decoration:underline;text-underline-offset:3px}.th{flex:none;width:52px;height:74px;overflow:hidden}
+.th img,.band img,.cv img,#sart img,.gate img{width:100%;height:100%;object-fit:cover;display:block}
+.hits{margin:4px 0 8px;color:var(--soft)}
+.trail{--g:22px;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:var(--g);padding:26px 0;isolation:isolate}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:2/3}
+.cell>u{position:absolute;z-index:-1;background:light-dark(#c9c9c6,#4b4b50)}.cell>u::after{content:"";position:absolute;inset:0;background:var(--ink);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.cell[data-to=right]>u{left:50%;width:calc(100% + var(--g))}.cell[data-to=left]>u{right:50%;width:calc(100% + var(--g))}.cell[data-to=right]>u,.cell[data-to=left]>u{height:4px;top:calc(50% - 2px)}.cell[data-to=down]>u{top:50%;height:calc(100% + var(--g));width:4px;left:calc(50% - 2px)}
+.cell>u::after{transform:scaleX(0);transform-origin:0 0}.cell[data-to=left]>u::after{transform-origin:100% 0}.cell[data-to=down]>u::after{transform:scaleY(0)}.cell.past>u::after{transform:none!important}.loose u{display:none}
+.cell[data-to=end]>u{top:50%;height:calc(50% + 26px);width:4px;left:calc(50% - 2px)}.cell[data-to=end]>u::after{transform:scaleY(0)}
+.cell.from::before{content:"";position:absolute;z-index:-1;top:-26px;height:calc(50% + 26px);width:4px;left:calc(50% - 2px);background:light-dark(#c9c9c6,#4b4b50)}.cell.from.past::before{background:var(--ink)}
+.box{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--ink)}
+.box>div{flex:1;min-height:0;overflow:hidden;background:var(--f);transition:opacity .4s}.box img,#pic img,#cart img{display:block;width:100%;height:100%;object-fit:cover}
+.box>span{flex:none;height:66px;padding:6px 8px;font-size:14px;line-height:1.1;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;overflow-wrap:anywhere}
+.box i{font-style:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.box b{font-size:23px;font-weight:600;line-height:1}.gate b{font-size:16px}.gate{border-style:dashed}
+.tie{border:0;height:auto;width:70%;background:none;display:block}.tie>div{aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background-clip:padding-box}.tie>span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:142%;height:auto;padding:3px 2px 4px;text-align:center;gap:2px;font-size:13.5px;background:var(--bg);align-items:center}.tie b{font-size:18px}.tie.done::before{right:-4px;top:-2px}.tie.done::after{right:5.5px;top:4px}
+.box>div{position:relative}.box>div::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .4s}.done>div::after{opacity:.64}.done::before{content:"";position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--ink);z-index:1;animation:stamp .35s}.done::after{content:"";position:absolute;right:17.5px;top:13px;width:9px;height:14px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(42deg);z-index:2}
+@keyframes stamp{from{transform:scale(2.2);opacity:0}}
+.box.cur:not(.tie){background:var(--a);border-color:var(--a);color:var(--bg);outline:5px solid var(--a);outline-offset:0}.tie.cur>div{outline:7px solid var(--a)}.tie.cur>span{color:var(--a);font-weight:700;margin-top:7px}
+#pop{border:0;padding:0;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink);max-height:92dvh}#pop::backdrop{background:#000b}
+#cart{height:210px;background:var(--f);overflow:hidden}#cart.own img{object-fit:contain}#pop .in{padding:14px 16px 18px}#cname{font-size:27px;font-weight:500;line-height:1.1;margin:0}#ctier{margin:2px 0 12px;color:var(--soft)}
+#cread{display:block;background:var(--ink);color:var(--bg);text-align:center;font-weight:600;font-size:19px;padding:14px;text-decoration:none}
+#pop .acts button{display:block;width:100%;min-height:46px;border-bottom:1px solid var(--line)}#cx{position:absolute;right:8px;top:8px;width:44px;height:44px;background:#000b;color:#fff;text-align:center;font-size:24px;line-height:1}
+.minor{display:flex;gap:20px}.minor button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:740px){#read{display:grid;grid-template-columns:minmax(320px,41%) minmax(0,1fr);max-width:1500px;margin:auto}
+#now{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;padding:8px 26px 24px;border-right:2px solid var(--ink)}#art{width:min(100%,calc(100dvh - 500px),460px);min-width:200px;margin:auto}#info{flex:none}#name{font-size:clamp(28px,3.2vw,42px)}#num{font-size:clamp(84px,10vw,132px)}#side2{padding-inline:30px}}
+</style>
+<div id="read" hidden>
+<header id="now"><div class="top"><button id="back"><svg viewBox="0 0 20 20" style="width:18px" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Bookshelf</button><span id="count"></span></div>
+<div id="art"><div id="ring"></div><div id="pic"></div></div>
+<div id="info"><div class="who"><span id="tglyph"></span><span id="title"></span><p id="part"></p></div><p id="name"></p><div id="num"></div><p id="sub"></p>
+<a class="go" id="go" rel="noopener"></a>
+<div class="two"><button id="skip">Mark read</button><details id="more"><summary>More</summary><div class="acts2"><a id="again" rel="noopener"></a><a id="web" target="_blank" rel="noopener">Open in browser</a><button id="series"></button><button id="undo">Undo</button></div></details></div></div></header>
+<main id="side2"><p id="pitch"></p>
+<div id="mode" role="group" aria-label="What to read"></div><div id="skipped" hidden></div>
+<div class="row2"><input id="find" type="search" aria-label="Find an issue" placeholder="Find an issue" autocomplete="off"><button id="gopen">Add pictures</button></div>
+<div id="parts" hidden></div><div id="key" hidden></div>
+<div id="list"></div>
+<p class="note" style="margin-top:24px">Tap a box to read it, start there, mark it read or give it your own picture. <span id="src"></span></p>
+<div class="minor" id="own" hidden><button id="edit">Edit this list</button><button id="del">Delete this list</button></div>
+</main></div>
+<dialog id="gal" aria-labelledby="gh"><header><h2 id="gh">Add pictures</h2><p id="gsum"></p><p>One picture covers a whole series. Pick several at once to fill the list from top to bottom.</p><p id="gmsg" role="status"></p><button id="gx" aria-label="Close">×</button></header><div id="grows"></div><input type="file" id="gfile" accept="image/*" multiple hidden></dialog>
+<dialog id="pop" aria-labelledby="cname"><button id="cx" aria-label="Close">×</button><div id="cart"></div><div class="in"><p id="cname"></p><p id="ctier"></p><a id="cread" rel="noopener"></a>
+<div class="acts"><button id="cstart">Start from here</button><button id="cdone"></button><button id="cprev">Mark everything before this read</button><button id="cser"></button><button id="cbatch">Add a batch of pictures, starting here</button><button id="cpic"></button><button id="cdel">Remove my picture</button></div><p class="msg" id="cmsg" role="status" style="margin-bottom:0"></p><input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden></div></dialog>
+<script>
+{
+const TEXT={
+t0:`Dark Reign: New Nation|1:22550
+Secret Warriors|1:22629 2:22630 3:22632 4:22636 5:22635 6:22640
+Dark Reign: Fantastic Four|1:22682 2:22689 3:22687 4:22688 5:22692
+Dark Reign: The Cabal|1:22764
+Secret Warriors|7:22642 8:22643 9:22644
+Dark Reign: The List, Secret Warriors|1:14235
+Secret Warriors|10:22647 11:22648 12:22649 13:13900 14:13902 15:13901 16:13904
+Fantastic Four|570:8009 571:8012 572:8013 573:8014 574:8015 575:8020 576:8018 577:8019 578:8017
+S.H.I.E.L.D.|1:14515 2:14519 3:14517 4:14523 5:14520 6:14524
+Fantastic Four|579:8024 580:8027 581:8022 582:8028
+Siege: Secret Warriors|1:14610
+Secret Warriors|17:13905 18:13903 19:13906 20:13908 21:13907 22:13910
+Fantastic Four|583:8029 584:8031 585:8034 586:8036 587:8037 588:8045
+Secret Warriors|23:13912 24:13911 25:13913 26:13915 27:13916 28:13914
+S.H.I.E.L.D. Vol. 2|1:15658 2:15661 3:15662 4:15660 5:15668 6:15665
+FF|1:15564 2:15565 3:15567 4:15571 5:15573 6:15570 7:15578 8:15580 9:15576 10:15583 11:15582
+Fantastic Four|600:8044
+FF|12:15585
+Fantastic Four|601:8046
+FF|13:15587
+Fantastic Four|602:8047
+FF|14:15594
+Fantastic Four|603:8049
+FF|15:15590
+Fantastic Four|604:8051
+FF|16:15593
+Fantastic Four|605:8053 605.1:8054 606:8057
+FF|17:15595 18:15601
+Fantastic Four|607:8055 608:8058
+FF|19:15597 20:15602 21:15604
+Fantastic Four|609:8062 610:8060
+FF|22:15607
+Fantastic Four|611:8065
+FF|23:15606`,
+t1:`Marvel NOW! Point One|1:16656
+Avengers: X-Sanction|1:16291 2:16295 3:16296 4:16294
+Avengers Vol. 4|24.1:14699
+Avengers vs. X-Men|0:16378 1:16379
+Wolverine & the X-Men|9:16144
+New Avengers Vol. 2|24:14960
+Avengers vs. X-Men|2:16374
+Avengers Vol. 4|25:14703
+AVX: Vs|1:16426
+Uncanny X-Men|11:16227
+Avengers vs. X-Men|3:16381
+Avengers Academy|29:14894 30:14891 31:14896
+Wolverine & the X-Men|10:16150
+X-Men: Legacy|266:13757 267:13755
+Secret Avengers|26:14792 27:14789 28:14791
+Avengers Vol. 4|26:14707 27:14708
+Avengers vs. X-Men|4:16383
+AVX: Vs|2:16428
+Uncanny X-Men|12:16231
+Wolverine & the X-Men|11:16149
+Avengers vs. X-Men|5:16384
+Uncanny X-Men|13:16225
+AVX: Vs|3:16497
+X-Men: Legacy|268:13756
+Avengers Academy|32:14900 33:14898
+Uncanny X-Men|14:16232
+Avengers vs. X-Men|6:16386
+New Avengers Vol. 2|25:14961 26:14957
+Avengers Vol. 4|28:14704
+Uncanny X-Men|15:16234 16:16237 17:16238
+Avengers Vol. 4|29:14710
+Wolverine & the X-Men|12:16155 13:16156
+Avengers vs. X-Men|7:16388
+AVX: Vs|4:16498 5:16500
+New Avengers Vol. 2|28:36665 29:14967
+Avengers vs. X-Men|8:16392
+New Avengers Vol. 2|27:14964
+X-Men: Legacy|269:13760 270:13759
+Wolverine & the X-Men|14:16154
+Avengers vs. X-Men|9:16400 10:16398
+Wolverine & the X-Men|15:16159 16:16163
+Avengers vs. X-Men|11:16397
+Uncanny X-Men|18:16240
+Avengers vs. X-Men|12:16401
+Uncanny X-Men|19:16239
+AVX: Vs|6:16429
+New Avengers Vol. 2|30:36666
+Avengers Vol. 4|30:36667
+Wolverine & the X-Men|18:16164
+Uncanny X-Men|20:16241
+A-Babies vs. X-Babies|1:16662`,
+t2:`New Avengers|1:17023 2:17025 3:17021
+Avengers|1:16899 2:16902 3:16903 4:16904 5:16905
+New Avengers|4:17026 5:17027 6:17031
+Avengers|6:16909 7:16911 8:16907 9:16917 10:16919 11:16914
+Thanos Rising|1:17285 2:17288 3:17289 4:17287 5:17290
+Guardians of the Galaxy|0.1:17228 1:17232 2:17233 3:17234 4:17231
+Avengers|12:16916 13:16921
+Guardians of the Galaxy|5:17236 6:17237 7:17235
+New Avengers|7:17037
+Avengers|24.NOW:16942`,
+t3:`Avengers|14:16920 15:16929 16:16927 17:16930
+Infinity|1:17397
+Infinity: Against the Tide|1:17408 2:17409
+Thunderbolts|14:16931
+Nova|8:17208 9:17212
+Infinity: The Hunt|1:17413 2:17414
+New Avengers|8:17032 9:17034
+Thunderbolts|15:16934 16:16936
+Mighty Avengers|1:17416 2:36541 3:17419
+Avengers|18:16933
+Avengers Assemble|18:16402
+Captain Marvel|15:16532
+Infinity|2:17395
+New Avengers|10:17036
+Avengers|19:16935
+Infinity|3:17396
+Infinity: Heist|1:36543
+Infinity: The Hunt|3:17412
+Captain Marvel|16:16537
+Avengers Assemble|19:16404
+Avengers|20:16932
+Infinity|4:17400
+Avengers|21:16937
+New Avengers|11:17039
+Infinity: Heist|2:36542
+Superior Spider-Man Team-Up|3:17386 4:17392
+Fearless Defenders|10:17161
+Infinity|5:17402
+Avengers|22:16943
+Infinity: Heist|3:17423 4:17429
+Secret Avengers|10:17180 11:17183
+Avengers Assemble|20:16412
+Thunderbolts|17:16938 18:16939
+Infinity: The Hunt|4:17415
+Avengers|23:16940
+Guardians of the Galaxy|8:17239 9:17240
+Infinity|6:17404
+New Avengers|12:17042
+Wolverine and the X-Men Annual|1:17495`,
+t4:`New Avengers|13:17043 14:17048 15:17052
+Original Sin|3.1:11998 3.2:11999 3.3:12002 3.4:12007
+Avengers|25:16945 26:16948 27:16946 28:16953
+New Avengers|16.NOW:17046 17:17047
+Avengers|29:16956 30:16954 31:16955 32:16958 33:16962 34:16961
+New Avengers|18:17058 19:17056 20:17059 21:17060 22:17061 23:17065
+New Avengers Annual|1:17948
+Ultimate Thor|1:15210 2:15215 3:15216 4:15218
+Ultimate Fallout|1:15878 2:15887 3:15882 4:15886 5:15884 6:15889
+Ultimate Comics Ultimates|1:15983 2:15985
+Ultimate Hawkeye|1:6 2:7 3:8 4:9
+Ultimate Comics Ultimates|3:15989 4:15991 5:15987 6:15992 7:15993 8:15994 9:15997 10:15999 11:15995 12:15996
+Avengers|34.1:11827* 34.2:11828*
+Captain America|12:16848 13:16852 14:16850 15:16854 17:16855 18:16862 19:16863 20:16861 21:16869
+Inhuman|7:17803 8:17809
+Superior Iron Man|1:12149 2:12150 3:12155
+Thor|1:12091 2:12089 3:12090 4:12092`,
+t5:`Avengers|35:16967
+New Avengers|24:17067
+Avengers|36:16966
+New Avengers|25:11832
+Avengers|37:16971
+New Avengers|26:11833
+Avengers|38:16972
+New Avengers|27:11835
+Avengers|39:16968
+New Avengers|28:11836
+Avengers|40:16970
+New Avengers|29:11834
+Avengers|41:16974
+New Avengers|30:11837
+Avengers|42:16976
+New Avengers|31:11839 32:11840
+Avengers|43:16979
+Miles Morales: Ultimate Spider-Man|11:17931 12:17932
+New Avengers|33:11838
+Avengers|44:16975`,
+t6:`Black Widow|19:11938 20:11939
+Secret Wars|0:12467* 1:12474
+Loki: Agent of Asgard|14:36591 15:36590
+Captain America and the Mighty Avengers|9:12160
+Ms. Marvel|16:11953 17:11955 18:11956 19:11954
+Magneto|18:11971 19:11977 20:36607 21:11979
+Punisher|19:11960 20:11961
+Ant-Man: Last Days|1:12695
+Silk|7:12384
+Silver Surfer|13:11993 14:11994
+Loki: Agent of Asgard|16:11949 17:36592
+Secret Wars|2:12475
+Secret Wars: Battleworld|1:12506 2:12510 3:12511 4:12517
+Secret Wars Journal|1:12548 2:12549 3:27294 4:12697 5:36659
+Old Man Logan|1:12537
+Secret Wars|3:12472
+Master of Kung Fu|1:12493 2:12498 3:12495 4:12504
+A-Force|1:12484 2:12489 3:12490 4:12491
+Planet Hulk|1:12499 2:12500 3:12502 4:12505 5:12508
+Spider-Verse|1:12507 2:12516 3:12514 4:12698 5:12518
+M.O.D.O.K. Assassin|1:12530 2:12531 3:12532 4:12533 5:12536
+Infinity Gauntlet|1:12523 2:12519 3:12522 4:12526 5:12527
+Inferno|1:12515 2:12521 3:12524 4:12525 5:12520
+Secret Wars 2099|1:12538 2:12543 3:12545 4:12540 5:12550
+Where Monsters Dwell|1:12555 2:12557 3:12558 4:12562 5:12564
+X-Men '92|1:- 2:- 3:- 4:-
+Years of Future Past|1:12586 2:12591 3:12584 4:12590 5:12596
+X-Tinction Agenda|1:12574 2:12579 3:12581 4:12580
+Giant-Size Little Marvel: AVX|1:12588 2:12589 3:12585 4:12594
+Future Imperfect|1:12566 2:12570 3:12567 4:12575
+Amazing Spider-Man: Renew Your Vows|1:12573 2:12577 3:12583 4:12582 5:12587
+Armor Wars|1:12565 2:12569 3:12568 4:12571 5:12572
+Marvel Zombies|1:12605 2:12607 3:12604 4:12610
+Weirdworld|1:12620 2:12621 3:12626 4:12624
+1602 Witch Hunter Angela|1:12592 2:12593 3:12600 4:12603
+Captain Marvel and the Carol Corps|1:12599 2:12606 3:12608 4:12609
+Mrs. Deadpool and the Howling Commandos|1:12614 2:12613 3:12612 4:12619
+1872|1:12664 2:12665 3:12667 4:12661
+Runaways|1:12618 2:12627 3:12622 4:12625
+Old Man Logan|2:12541
+Squadron Sinister|1:12629 2:12632 3:36660 4:12631
+Age of Ultron vs. Marvel Zombies|1:12640 2:12636 3:12637 4:12638
+E Is For Extinction|1:12635 2:12639 3:12641 4:12642
+Korvac Saga|1:12646 2:12644 3:12648 4:12649
+Secret Wars|4:12480
+Star-Lord and Kitty Pryde|1:12685 2:12686 3:12689
+Inhumans: Attilan Rising|1:12529 2:12528 3:12535 4:12539 5:12534
+Future Imperfect|5:12578
+Secret Wars: Secret Love|1:12696
+Ghost Racers|1:12611 2:12615 3:12616 4:12617
+Thors|1:12623 2:12630 3:12633
+Red Skull|1:12647 2:12645 3:12652
+Spider-Island|1:12662 2:12666 3:12663 4:12668 5:12669
+Captain Britain and the Mighty Defenders|1:12670 2:12671
+Civil War|1:12654 2:12651 3:12658 4:12659 5:12660
+Age of Apocalypse|1:12653 2:12650 3:12655 4:12656 5:12657
+Guardians of Knowhere|1:12682 2:12683 3:12680 4:12681
+Hail Hydra|1:12673 2:12672 3:12674 4:12675
+Old Man Logan|3:12544
+Ultimate End|1:12501 2:12503 3:12512 4:12509
+House of M|1:12688 2:12692 3:12693 4:12694
+Howard the Human|1:12691
+Secret Wars|5:12482
+Siege|1:12676 2:12678 3:12679
+Old Man Logan|4:12542
+Hank Johnson, Agent of Hydra|1:12699
+Secret Wars|6:12483
+Siege|4:12677
+Secret Wars: Agents of Atlas|1:12897
+Thors|4:12634
+Secret Wars|7:12486 8:12488 9:12485
+Ultimate End|5:12513
+A-Force|5:12496
+Old Man Logan|5:12546
+Weirdworld|5:12628
+Silver Surfer|15:11992
+Secret Wars Too|1:27735`,
+t7:`Daredevil|158:3485 159:3486 160:3487 161:3488 163:3490 164:3491 165:3492 166:3493 167:3494 168:3495 169:3497 170:3496 171:3498 172:3502 173:3501 174:3499 175:3500 176:3503 177:3504 178:3505 179:3507 180:3509 181:3506 182:3508 183:3510 184:3512 185:3511 186:3514 187:3515 188:3513 189:3516 190:3517 191:3518 219:3546`,
+t8:`Daredevil|226:3552 227:3554 228:3556 229:3557 230:3555 231:3559 232:3560 233:3558`,
+t9:`Marvel Graphic Novel|24:19548
+Elektra: Assassin|1:- 2:- 3:- 4:- 5:- 6:- 7:- 8:-
+Elektra Lives Again|1:-
+Daredevil: The Man Without Fear|1:20651 2:20649 3:20650 4:20653 5:20652`,
+t10:`Silver Surfer|34:19887 35:19888 36:19889 37:19891 38:19892
+Thanos Quest|1:7709 2:7705
+Silver Surfer|40:19895 41:19894 42:19896 43:19897 44:19898 45:19899
+Mutant Misadventures of Cloak and Dagger|17:30969 18:26518
+Spider-Man|17:7684
+Silver Surfer|46:19900 47:19902 48:19901 49:19904 50:19905
+Infinity Gauntlet|1:7741
+Sleepwalker|6:-
+Quasar|26:20244 27:20245
+Doctor Strange, Sorcerer Supreme|31:20043
+Incredible Hulk|383:5493
+Silver Surfer|51:19903 52:19907
+Infinity Gauntlet|2:7742
+Doctor Strange, Sorcerer Supreme|32:20042
+Silver Surfer|53:19908 54:19906
+Infinity Gauntlet|3:7745
+Doctor Strange, Sorcerer Supreme|33:20044
+Silver Surfer|55:19909 56:19910
+Infinity Gauntlet|4:7746
+Doctor Strange, Sorcerer Supreme|34:20045
+Incredible Hulk|384:5494
+Doctor Strange, Sorcerer Supreme|35:20048
+Silver Surfer|57:19912 58:19911
+Infinity Gauntlet|5:7743
+Silver Surfer|59:19913
+Infinity Gauntlet|6:7744
+Incredible Hulk|385:5497
+Sleepwalker|7:26530
+Silver Surfer|60:19915
+Doctor Strange, Sorcerer Supreme|36:20046
+Warlock and the Infinity Watch|1:20542`,
+t11:`Excalibur|13:1411 14:1412
+House of M|1:1703 2:1701
+Civil War: House of M|1:22391 2:22393 3:22395 4:22398 5:22400
+House of M: Masters of Evil|1:22868 2:22869 3:22871 4:22872
+House of M: Avengers|1:21787 2:21788 3:21790 4:21794 5:21793
+Incredible Hulk|83:1083
+The Pulse House of M Special|1:-
+Fantastic Four: House of M|1:1757 2:1766 3:1762
+Spider-Man: House of M|1:1731 2:1732 3:1734 4:1735 5:1733
+Incredible Hulk|84:1084 85:1086 86:1085
+Iron Man: House of M|1:1755 2:1758 3:1759
+Mutopia X|1:1770 2:1767 3:1768
+New Thunderbolts|11:1515
+Uncanny X-Men|462:18555 463:996 464:999 465:1000
+House of M|3:1705
+New X-Men|16:27193 17:27197 18:27196 19:27198
+Wolverine|33:1239 34:1240 35:1238
+House of M|4:1706 5:1707
+The Pulse|10:1298
+Captain America|10:1467
+Black Panther|7:1552
+Exiles|69:1200 70:1203 71:1204
+Cable & Deadpool|17:1310
+House of M|6:9561 7:1708
+Mutopia X|4:1772
+House of M|8:1712
+Giant-Size Ms. Marvel|1:2136`,
+t12:`Drax the Destroyer|1:1822 2:1823 3:1826 4:1828
+Annihilation: Prologue|1:2161
+Annihilation: Nova|1:2189 2:2190 3:2191 4:2192
+Annihilation: Silver Surfer|1:2177 2:2178 3:2176 4:2179
+Annihilation: Super-Skrull|1:2181 2:2184 3:2182 4:2183
+Annihilation: Ronan|1:2195 2:2194 3:2196 4:2198
+Annihilation|1:21468 2:21469 3:21470 4:21471 5:21472 6:21473
+Annihilation: Heralds of Galactus|1:2458 2:2459
+What If: Annihilation Reached Earth?|1:21804
+Nova|1:21490 2:21491 3:21492`,
+t13:`Fantastic Four|533:1020 534:1021 535:1023
+New Avengers: Illuminati|1:27241
+Incredible Hulk|88:1088 89:1089 90:1092 91:1090 92:1091 93:1095 94:1093 95:1094
+Giant-Size Hulk|1:2246
+Incredible Hulk|96:1097 97:1099 98:1096 99:1098 100:1102 101:1100 102:1101 103:8546 104:1103 105:1104`,
+t14:`Amazing Spider-Man|529:1115 530:1117 531:1119
+New Avengers: Illuminati|1:27241
+Fantastic Four|536:1024 537:1025
+Civil War: Opening Shot|1:2197
+Civil War|1:2199
+Wolverine|42:1248 43:1247 44:1249 45:1250
+She-Hulk|8:1865
+X-Factor|8:1977
+New Avengers|21:1496 22:1497
+New X-Men|28:1928
+Civil War: Front Line|1:2227
+Civil War|2:2201
+Amazing Spider-Man|532:1118 533:1120
+Thunderbolts|103:21392
+Civil War: Front Line|2:2229
+Sensational Spider-Man|28:2122 29:2124 30:2126 31:2127
+She-Hulk|9:1861
+Fantastic Four|538:1028 539:1026
+Amazing Spider-Man|534:1122
+Civil War: Front Line|3:2230
+Invincible Iron Man|13:22118
+Ms. Marvel|6:2147 7:2148 8:2149 9:2151 10:2153
+Thunderbolts|104:21393 105:21395
+New X-Men|29:1923 30:1925 31:1932
+Black Panther|18:1572 19:1568 20:1570 21:1577 22:1573
+Civil War: X-Men|1:2268
+Heroes for Hire|1:35821
+Civil War|3:2202 4:2200
+Civil War: X-Men|2:2269 3:2272 4:2270
+Black Panther|23:1574
+Cable & Deadpool|30:1329 31:1330 32:1334
+Civil War: Young Avengers and Runaways|1:2274 2:2275 3:2273 4:2279
+Daily Bugle Special Edition: Civil War|1:-
+Civil War: Front Line|4:2228
+X-Factor|9:1984
+Civil War: Front Line|5:2232
+Heroes for Hire|2:2286 3:2288
+New Avengers|23:1499
+Iron Man/Captain America: Casualties of War|1:2429
+Civil War Files|1:2303
+Wolverine|46:1251 47:1253
+Captain America|22:1481 23:1479 24:1486
+Civil War: Front Line|6:2231 7:2233
+Civil War: Choosing Sides|1:21477
+New Avengers|24:1502
+Fantastic Four|540:1027
+Amazing Spider-Man|535:1123
+Civil War|5:2203
+Amazing Spider-Man|536:1121
+Punisher War Journal|1:2384
+Sensational Spider-Man|32:2125 33:2129 34:2128
+New Avengers|25:1500
+Civil War: Front Line|8:2234 9:2235 10:2236
+Wolverine|48:1252
+Civil War: War Crimes|1:2427
+Invincible Iron Man|14:22121
+Fantastic Four|541:1032 542:1029
+Thunderbolts|106:21396 107:21394 108:21397
+Winter Soldier: Winter Kills|1:2432
+Blade|5:2313
+Civil War: The Return|1:2446
+Black Panther|24:1580
+Moon Knight|7:2175 8:2173 9:2174 10:4447 11:9776 12:9775
+Amazing Spider-Man|537:1124
+Civil War|6:2204 7:2205
+Black Panther|25:1584
+Amazing Spider-Man|538:1125 539:1126
+Punisher War Journal|2:35824 3:2388 4:2386
+Civil War: Front Line|11:2237
+Captain America|25:1483
+Punisher War Journal|5:2387
+Civil War: The Confession|1:21480
+Civil War: The Initiative|1:2460
+Fallen Son: The Death of Captain America|1:2468 2:21488 3:9974 4:9978 5:9980
+Fantastic Four|543:1030
+Civil War: Battle Damage Report|1:2465`,
+t15:`Incredible Hulk|106:8548
+World War Hulk Prologue: World Breaker|1:21499
+World War Hulk|1:21571
+Invincible Iron Man|19:9418
+Heroes for Hire|11:9848 12:9849 13:9851
+Irredeemable Ant-Man|10:9861
+Ghost Rider|12:9825 13:9826
+World War Hulk: Front Line|1:21603
+World War Hulk: Gamma Corps|1:21660 2:21663 3:21661 4:21665
+Invincible Iron Man|20:9416
+World War Hulk: X-Men|1:21619 2:21623 3:21622
+World War Hulk|2:21578
+Incredible Hulk|107:8549 108:8552
+World War Hulk: Front Line|2:21608
+Punisher War Journal|12:9894
+Avengers: The Initiative|4:9987 5:9990
+World War Hulk: Front Line|3:21609
+World War Hulk|3:21577
+Incredible Hulk|109:8555 110:8551
+Heroes for Hire|14:9852 15:9853
+World War Hulk|4:21580
+World War Hulk: Front Line|4:21606 5:21610
+World War Hulk|5:21581
+Incredible Hulk|111:8560
+World War Hulk: Front Line|6:21613
+What If? Planet Hulk|1:21766
+World War Hulk: Aftersmash|1:21808
+Incredible Hulk|112:8559
+Incredible Hercules|113:21893 114:21895 115:21896
+World War Hulk Aftersmash: Damage Control|1:- 2:- 3:-
+World War Hulk Aftersmash: Warbound|1:21816 2:21818 3:21821 4:21827 5:21823`,
+};
+const LIB=[
+{id:"hickman",name:"Hickman's Marvel",years:"2009-2015",run:1,by:"Hickman",url:"https://comicbookreadingorders.com/guides/jonathan-hickmans-marvel-2009-2015/",
+ main:["Dark Reign: Fantastic Four", "Fantastic Four", "FF", "Avengers", "New Avengers", "Infinity", "Secret Wars"],side:["Secret Warriors", "Dark Reign: The List, Secret Warriors", "S.H.I.E.L.D.", "S.H.I.E.L.D. Vol. 2", "Siege: Secret Warriors", "Ultimate Thor", "Ultimate Comics Ultimates", "Ultimate Hawkeye"],
+ parts:[["Fantastic Four and FF",TEXT.t0,0],["Avengers vs. X-Men",TEXT.t1,1],["Avengers and New Avengers",TEXT.t2,2],["Infinity",TEXT.t3,3],["After Infinity",TEXT.t4,4],["Time Runs Out",TEXT.t5,5],["Secret Wars",TEXT.t6,6]]},
+{id:"daredevil",name:"Frank Miller's Daredevil",years:"1979-1993",run:1,by:"Miller",url:"https://comicbookreadingorders.com/guides/frank-millers-daredevil/",
+ main:["Daredevil", "Daredevil: The Man Without Fear"],side:["Marvel Graphic Novel", "Elektra: Assassin", "Elektra Lives Again"],
+ parts:[["The first run",TEXT.t7,14],["The return",TEXT.t8,14],["Elektra and origins",TEXT.t9,14]]},
+{id:"infinity-gauntlet",name:"Infinity Gauntlet",years:"1991",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/infinity-gauntlet-reading-order/",
+ main:["Thanos Quest", "Infinity Gauntlet"],side:[],
+ parts:[["Infinity Gauntlet",TEXT.t10,13]]},
+{id:"house-of-m",name:"House of M",years:"2005",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/house-of-m-reading-order/",
+ main:["House of M"],side:[],
+ parts:[["House of M",TEXT.t11,11]]},
+{id:"annihilation",name:"Annihilation",years:"2006",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/annihilation-reading-order/",
+ main:["Annihilation: Prologue", "Annihilation: Nova", "Annihilation: Silver Surfer", "Annihilation: Super-Skrull", "Annihilation: Ronan", "Annihilation"],side:[],
+ parts:[["Annihilation",TEXT.t12,12]]},
+{id:"planet-hulk",name:"Planet Hulk",years:"2006",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/planet-hulk-reading-order/",
+ main:["Incredible Hulk"],side:[],
+ parts:[["Planet Hulk",TEXT.t13,15]]},
+{id:"civil-war",name:"Civil War",years:"2006",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/civil-war-reading-order/",
+ main:["Civil War"],side:[],
+ parts:[["Civil War",TEXT.t14,10]]},
+{id:"world-war-hulk",name:"World War Hulk",years:"2007",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/world-war-hulk-reading-order/",
+ main:["World War Hulk Prologue: World Breaker", "World War Hulk", "Incredible Hulk"],side:[],
+ parts:[["World War Hulk",TEXT.t15,16]]},
+{id:"avengers-vs-x-men",name:"Avengers vs. X-Men",years:"2012",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/avengers-vs-x-men-reading-order/",
+ main:["Avengers vs. X-Men"],side:[],
+ parts:[["Avengers vs. X-Men",TEXT.t1,1]]},
+{id:"infinity",name:"Infinity",years:"2013",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/infinity-reading-order/",
+ main:["Avengers", "New Avengers", "Infinity"],side:[],
+ parts:[["Infinity",TEXT.t3,3]]},
+{id:"secret-wars",name:"Secret Wars",years:"2015",run:0,by:"",url:"https://comicbookreadingorders.com/marvel/events/secret-wars-2015-reading-order/",
+ main:["Secret Wars"],side:[],
+ parts:[["Secret Wars",TEXT.t6,6]]},
+];
+let uid=0;
+const rnd=s=>()=>(s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0,((s^s>>>13)>>>0)/4294967296);
+const C=(x,y,r,f,o="")=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${f}" ${o}/>`;
+const grad=(a,b)=>{const i="g"+ ++uid;return[`<linearGradient id="${i}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,`url(#${i})`]};
+const sky=(a,b)=>{const[g,f]=grad(a,b);return g+`<rect width="400" height="240" fill="${f}"/>`};
+const stars=(r,n,f="#fff")=>Array.from({length:n},()=>C(r()*400,r()*240,.5+r()*1.3,f,`opacity="${(.4+r()*.6).toFixed(2)}"`)).join("");
+// A lit world: base, land, shadow plane, light edge.
+const world=(x,y,R,sea,land,dark,r)=>{const i="c"+ ++uid;return`<clipPath id="${i}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath><g clip-path="url(#${i})">${C(x,y,R,sea)}${Array.from({length:7},()=>{const a=r()*6.3,d=R*Math.sqrt(r())*.9,w=R*(.16+r()*.3);return`<ellipse cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" rx="${w.toFixed(1)}" ry="${(w*(.4+r()*.4)).toFixed(1)}" fill="${land}" transform="rotate(${(r()*60-30).toFixed(0)} ${x} ${y})"/>`}).join("")}<path d="M${x-R*1.3} ${y-R*1.3}h${R*2.6}v${R*2.6}h${-R*2.6}zM${x-R*.32} ${y-R*.3}m${-R} 0a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0" fill="${dark}" fill-rule="evenodd" opacity=".55"/></g>`};
+const SCENE=[
+(t,r)=>{ // a gateway opening in a laboratory
+  const n=3+Math.round(t*6),a=t*300;let s=sky("#071848","#2a6fe0")+stars(r,60);
+  s+=C(200,112,96,"#0a1f5c")+C(200,112,88,"#9fe6ff")+C(200,112,82,"#0c2a78");
+  for(let i=n;i>0;i--)s+=C(200,112,i*78/n,i%2?"#2f86f0":"#bdf0ff",`opacity="${(.35+.6*(1-i/n)).toFixed(2)}"`);
+  s+=C(200,112,9+t*16,"#fff")+`<g transform="rotate(${a.toFixed(0)} 200 112)">${Array.from({length:12},(_,i)=>`<rect x="193" y="8" width="14" height="${i%3?10:18}" fill="${i%3?"#dfe9f5":"#fff"}" transform="rotate(${i*30} 200 112)"/>`).join("")}</g>`;
+  return s+`<path d="M0 240V212L120 196H280L400 212V240Z" fill="#061238"/><path d="M150 240L172 196H228L250 240Z" fill="#8fdcff"/><path d="M162 216H238M168 206H232M155 229H245" stroke="#0a1f5c" stroke-width="3"/><path d="M0 60H58L84 196H0ZM400 60H342L316 196H400Z" fill="#0a1c58"/><path d="M58 60L84 196M342 60L316 196" stroke="#5db4ff" stroke-width="3"/>`},
+(t,r)=>{ // a burning comet closing on a world
+  const x=70+t*170,y=44+t*84,k=.75+t*.75,f="M18 0C18-17 2-22-14-19C-66-12-120-34-230-10C-160-5-130 0-210 8C-150 8-140 14-190 26C-110 22-60 15-14 19C2 22 18 17 18 0Z";
+  return sky("#2a0610","#c23a12")+stars(r,60,"#ffe2b0")+world(330,214,96,"#1f6f9c","#e9b872","#1a0610",rnd(5))+`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(27) scale(${k.toFixed(2)})"><path d="${f}" fill="#ff5a1f" transform="scale(1.35 1.7)"/><path d="${f}" fill="#ffa01f" transform="scale(1.05 1.15)"/><path d="${f}" fill="#ffe27a" transform="scale(.7 .62)"/>${C(4,0,9,"#fff")}</g>`},
+(t,r)=>{ // another world filling the sky over a city
+  const R=70+t*80,q=rnd(11);let s=sky("#4a0718","#f0603c")+stars(r,30,"#ffd9c9")+world(250,20+t*40,R,"#d8283a","#7d0d20","#2a0410",rnd(3));
+  for(const[c,h,y]of[["#7d1428",70,0],["#3c0816",56,10]]){let x=-5;while(x<400){const w=16+q()*26,H=24+q()*h;s+=`<rect x="${x.toFixed(0)}" y="${(240-H+y).toFixed(0)}" width="${(w+1).toFixed(0)}" height="${H.toFixed(0)}" fill="${c}"/>`;if(y)for(let i=0;i<4;i++)if(r()>.4)s+=`<rect x="${(x+4+r()*(w-9)).toFixed(0)}" y="${(246-H+r()*(H-14)+4).toFixed(0)}" width="3" height="4" fill="#ffd08a"/>`;x+=w}}
+  return s},
+(t,r)=>{ // a fleet gathering at a ringed planet
+  const n=5+Math.round(t*34),q=rnd(21);let s=sky("#160a38","#6b35b8")+stars(r,80);
+  s+=`<g transform="rotate(-16 112 122)"><path d="M6 122A106 26 0 0 1 218 122" fill="none" stroke="#5fe0d0" stroke-width="9"/></g>`+world(112,122,62,"#e58fb8","#b4538f","#1b0b3c",rnd(8))+`<g transform="rotate(-16 112 122)"><path d="M6 122A106 26 0 0 0 218 122" fill="none" stroke="#9ff5e8" stroke-width="9"/></g>`;
+  return s+Array.from({length:n},(_,i)=>{const z=.35+i/39*1.1,x=215+q()*175-i*1.2,y=18+q()*200;return`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${z.toFixed(2)})"><path d="M-22 0L10-9L18 0L10 9Z" fill="#f2ecff"/><path d="M-22 0H18L10 9Z" fill="#9a7fd0"/><path d="M18-3L34 0L18 3Z" fill="#5fe0d0"/></g>`}).join("")},
+(t,r)=>{ // a line of parallel worlds, one lit at a time
+  const on=Math.min(4,Math.floor(t*5)),sea=["#e7c76a","#e2725b","#58b8c9","#d7e3df","#9a6fc0"],land=["#a9812a","#93352a","#1f6f86","#7f9d95","#59357e"];
+  let s=sky("#04282c","#17898a")+stars(r,70)+`<path d="M-10 226L410 14" stroke="#c9fff2" stroke-width="2" opacity=".7"/>`;
+  return s+[0,1,2,3,4].map(i=>{const x=30+i*86,y=206-i*43,R=25+i*8;return(i===on?C(x,y,R+9,"#c9fff2"):"")+world(x,y,R,sea[i],land[i],"#02181b",rnd(30+i+(i===on?Math.round(t*70):0)))}).join("")},
+(t,r)=>{ // two worlds about to touch inside a countdown ring
+  const g=70-t*64,R=52,left=Math.round((1-t)*60);
+  let s=sky("#0d0d10","#3a3a42")+stars(r,60);
+  s+=Array.from({length:60},(_,i)=>`<rect x="${i%5?199:198}" y="10" width="${i%5?2.4:4.5}" height="${i%5?9:15}" fill="${i<left?"#fff":"#e02434"}" transform="rotate(${i*6} 200 122)"/>`).join("");
+  return s+(t>.7?C(200,122,(t-.7)*70,"#fff"):"")+world(200-R-g/2,122,R,"#3f8fd0","#e9eef2","#07070a",rnd(4))+world(200+R+g/2,122,R,"#e02434","#7d0d18","#07070a",rnd(6))},
+(t,r)=>{ // a world patched together from pieces of others
+  const i="c"+ ++uid,q=rnd(77),pal=["#e8b04a","#3f8f7b","#c8402c","#efe3c6","#5a78b8","#7c4a86","#8a9a3c"],cell=[];
+  for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){const x=200+a*30,y=126+b*34+(a&1?17:0),d=Math.hypot(x-200,y-126);if(d<118)cell.push([x,y,d+q()*70,pal[Math.floor(q()*7)]])}
+  cell.sort((a,b)=>a[2]-b[2]);const n=Math.round(cell.length*(.3+.7*t));
+  const hex=(x,y,k)=>[0,1,2,3,4,5].map(j=>`${(x+Math.cos(j*Math.PI/3)*k).toFixed(1)},${(y+Math.sin(j*Math.PI/3)*k).toFixed(1)}`).join(" ");
+  return sky("#3a1206","#e07a2a")+stars(r,50,"#ffe9c9")+C(200,126,108,"#2a0d05")+`<clipPath id="${i}"><circle cx="200" cy="126" r="104"/></clipPath><g clip-path="url(#${i})">${cell.slice(0,n).map(c=>`<polygon points="${hex(c[0],c[1],18.6)}" fill="${c[3]}"/><path d="M${c[0]-9} ${c[1]+5}l7-11l5 6l4-5l5 10z" fill="#2a0d05" opacity=".35"/>`).join("")}<path d="M60 0H340V260H60ZM64 92a104 104 0 1 0 208 0a104 104 0 1 0-208 0" fill-rule="evenodd" fill="#2a0d05" opacity=".45"/></g>`+cell.slice(n,n+7).map(c=>{const k=1.75;return`<polygon points="${hex(200+(c[0]-200)*k,126+(c[1]-126)*k*.8,9)}" fill="${c[3]}"/>`}).join("")}];
+
+const line=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const skyline=(q,c,h0,h,y=240)=>{let x=-6,s="";while(x<400){const w=18+q()*26,H=h0+q()*h;s+=`<rect x="${x.toFixed(0)}" y="${(y-H).toFixed(0)}" width="${(w+1).toFixed(0)}" height="${H.toFixed(0)}" fill="${c}"/>`;x+=w}return s};
+SCENE.push(
+(t,r)=>{ // searchlights sweeping a hidden base
+  let s=sky("#03191f","#1c6a78")+stars(r,40);for(let i=0;i<4;i++){const x=50+i*100,a=Math.sin(t*18+i*1.9)*.55;s+=`<path d="M${x} 196L${(x+Math.sin(a-.11)*260).toFixed(0)} ${(196-Math.cos(a-.11)*260).toFixed(0)}L${(x+Math.sin(a+.11)*260).toFixed(0)} ${(196-Math.cos(a+.11)*260).toFixed(0)}Z" fill="#d8fff4" opacity=".28"/>`}
+  const x=40+t*300;s+=`<path d="M${x} 62l46-8 20-16 6 1-8 17 30 6-30 7 8 16-6 1-20-15-46-5z" fill="#03191f"/>`;
+  return s+`<path d="M0 240V200L60 190L96 168H150L166 190H240L262 150H318L340 190L400 198V240Z" fill="#04222a"/>`+[50,150,250,350].map(x=>C(x,196,7,"#eafff9")).join("")+Array.from({length:14},()=>`<rect x="${(20+r()*360).toFixed(0)}" y="${(206+r()*24).toFixed(0)}" width="6" height="3" fill="#f2b33d"/>`).join("")},
+(t,r)=>{ // a bronze instrument measuring the sky
+  let s=sky("#241204","#a8752a")+stars(r,70,"#ffe9b8");[[96,0],[74,60],[50,-35]].forEach(([R,a],i)=>{const g=a+t*(i%2?-200:260);s+=`<g transform="rotate(${g.toFixed(0)} 200 112)"><ellipse cx="200" cy="112" rx="${R}" ry="${(R*(.45+i*.2)).toFixed(0)}" fill="none" stroke="${["#f0c469","#d99a3c","#fff0c4"][i]}" stroke-width="${8-i*2}"/>${C(200+R,112,8-i,"#fff6dc")}</g>`});
+  return s+C(200,112,20,"#ffdf8a")+C(204,116,14,"#f0b040")+`<path d="M0 240V214H140L170 186H230L260 214H400V240Z" fill="#1c0e03"/><path d="M194 186L186 140H214L206 186Z" fill="#5c3a12"/>`},
+(t,r)=>{ // a secret council around a lit table
+  let s=sky("#0c0d22","#31346e")+`<path d="M110 0H290L330 150H70Z" fill="#171a44"/>`+world(200,60,26+t*26,"#d8283a","#7d0d20","#12040c",rnd(3));
+  s+=`<ellipse cx="200" cy="196" rx="168" ry="42" fill="#05060f"/><ellipse cx="200" cy="188" rx="168" ry="42" fill="#5560b8"/><ellipse cx="200" cy="188" rx="${(40+t*100).toFixed(0)}" ry="${(10+t*25).toFixed(0)}" fill="#c8d0ff"/>`;
+  return s+[40,96,152,248,304,360].map((x,i)=>{const y=150+Math.abs(x-200)*.13;return`<path d="M${x-22} ${y+38}C${x-22} ${y+8} ${x-12} ${y+4} ${x} ${y+4}S${x+22} ${y+8} ${x+22} ${y+38}Z" fill="#07081a"/>`+C(x,y-6,11,"#07081a")}).join("")},
+(t,r)=>{ // a city block splitting in two
+  const A="h"+ ++uid,B="h"+ ++uid,g=4+t*54,q=rnd(51);let s=`<rect width="200" height="240" fill="#16489c"/><rect x="200" width="200" height="240" fill="#b81d2c"/>`+stars(r,40);
+  s+=`<g transform="translate(${-g/2} 0)">${skyline(q,"#0a2a63",60,90)}</g>`.replace("<g",'<g clip-path="url(#'+A+')"')+`<g clip-path="url(#${B})" transform="translate(${g/2} 0)">${skyline(q,"#680b16",60,90)}</g>`;
+  const z="M0 0L14 34L-10 70L12 112L-12 150L10 196L-4 240";
+  return`<clipPath id="${A}"><path d="M-40 0H200L214 34L190 70L212 112L188 150L210 196L196 240H-40Z"/></clipPath><clipPath id="${B}"><path d="M440 0H200L214 34L190 70L212 112L188 150L210 196L196 240H440Z"/></clipPath>`+s+`<path d="${z}" transform="translate(200 0)" fill="none" stroke="#fff3c9" stroke-width="${(3+g*.8).toFixed(1)}" stroke-linejoin="bevel"/>`},
+(t,r)=>{ // a dream kingdom coming apart into petals
+  let s=sky("#3d0630","#f0669a")+C(200,118,92,"#ffb3c8")+C(200,118,74,"#ffe0e2");
+  s+=`<path d="M120 240V150H134V132H148V150H160V108H170V84L182 64L194 84V96H206V70L218 44L230 70V108H242V150H254V126H268V150H282V240Z" fill="#6d0c46"/><path d="M188 240V196a12 14 0 0 1 24 0V240Z" fill="#ffd98a"/>`;
+  return s+Array.from({length:10+Math.round(t*70)},()=>{const x=r()*400,y=r()*230,k=3+r()*6;return`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${k.toFixed(1)}" ry="${(k*.5).toFixed(1)}" fill="${r()>.5?"#d8124f":"#fff"}" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}).join("")},
+(t,r)=>{ // a swarm pouring over a star
+  const q=rnd(61),n=30+Math.round(t*190);let s=sky("#0c1406","#5f7a18")+stars(r,50,"#f2ffc9")+C(300,120,62,"#ffe36b")+C(300,120,50,"#fff6b8");
+  return s+Array.from({length:n},()=>{const u=Math.pow(q(),1.3)*(.35+t*.75),x=u*400,y=120+(q()-.5)*(60+150*(1-u)),k=.5+q()*1.1;return`<path d="M-9 0L-2-5L8 0L-2 5ZM-3-3L-9-9M-3 3L-9 9" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})" fill="#0a1204" stroke="#a8d037" stroke-width="1.4"/>`}).join("")},
+(t,r)=>{ // half the stars going dark
+  const q=rnd(71);let s=sky("#0e0624","#5a2aa0")+`<path d="M0 240V196C80 170 140 214 220 190S350 172 400 190V240Z" fill="#150a33"/>`;
+  return s+Array.from({length:70},(_,i)=>{const x=q()*400,y=q()*180,k=2+q()*7,off=i%2&&i/70<t;return off?C(x,y,k*.7,"none",'stroke="#8d6cd0" stroke-width="1.2"'):`<path d="M0-${k*2}L${k*.5}-${k*.5}L${k*2} 0L${k*.5} ${k*.5}L0 ${k*2}L-${k*.5} ${k*.5}L-${k*2} 0L-${k*.5}-${k*.5}Z" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" fill="${["#fff","#ffd76b","#8fe3ff","#ff9ac2"][i%4]}"/>`}).join("")},
+(t,r)=>{ // rooftops in the rain under a red moon
+  const q=rnd(81),x=90+t*220,y=96-Math.sin(t*3.1)*36;let s=sky("#19040a","#9c1a1a")+C(x,y,50,"#ff5a3c")+C(x-8,y-6,40,"#ff7d55")+skyline(q,"#4d0b12",70,50)+skyline(q,"#14040a",34,44);
+  s+=`<g fill="#14040a"><path d="M286 150h44v-34l-22-16-22 16z"/><path d="M290 150l-4 40M326 150l4 40M308 150v40" stroke="#14040a" stroke-width="4"/></g><path d="M40 190h70v-6h-70zM52 184v-30M98 184v-46" stroke="#14040a" stroke-width="3" fill="#14040a"/>`;
+  return s+Array.from({length:60},()=>{const a=r()*420,b=r()*230;return line(`M${a.toFixed(0)} ${b.toFixed(0)}l-5 14`,"#ffc9b8",1)}).join("")},
+(t,r)=>{ // an arena under two suns
+  let s=sky("#7a2c08","#f6b04a")+C(90+t*40,70,30,"#fff0b8")+C(300-t*30,50+t*30,18,"#ffd36b")+`<path d="M0 150L60 110L120 146L190 100L260 148L330 104L400 150V240H0Z" fill="#b0561a"/><path d="M50 226V150C50 128 350 128 350 150V226Z" fill="#7a3510"/><ellipse cx="200" cy="148" rx="150" ry="24" fill="#4a1d08"/><ellipse cx="200" cy="152" rx="122" ry="16" fill="#e8a050"/>`;
+  for(let i=0;i<11;i++){const x=66+i*25;s+=`<path d="M${x} 226V196a8 10 0 0 1 16 0V226Z" fill="${i/11<=t?"#ffe08a":"#331205"}"/>`}
+  return s+`<path d="M0 240V222H400V240Z" fill="#4a1d08"/>`},
+(t,r)=>{ // a stone ship settling over a city
+  const y=10+t*72,q=rnd(91);let s=sky("#16241c","#8fa86a")+stars(r,20);
+  s+=`<path d="M170 ${y+60}L100 240H300L230 ${y+60}Z" fill="#e8ffb0" opacity="${(.15+t*.4).toFixed(2)}"/><path d="M70 ${y+30}L130 ${y}H270L336 ${y+26}L290 ${y+58}L240 ${y+72}H160L106 ${y+60}Z" fill="#59604e"/><path d="M70 ${y+30}L336 ${y+26}L290 ${y+58}L240 ${y+72}H160L106 ${y+60}Z" fill="#32382c"/><path d="M130 ${y}L150 ${y+28}M210 ${y}L200 ${y+29}M270 ${y}L262 ${y+27}" stroke="#2a3024" stroke-width="3"/>`+[130,170,210,250].map(x=>C(x,y+46,5,"#d8ff6a")).join("");
+  return s+skyline(q,"#233024",40,50)+skyline(q,"#0d140f",20,34)},
+(t,r)=>{ // a stacked school floating in a bright sky
+  const n=3+Math.round(t*7),y=14*Math.sin(t*9);let s=sky("#3aa0d8","#e9f7ff");for(let i=0;i<6;i++){const x=r()*400,v=30+r()*190,w=24+r()*34;s+=`<ellipse cx="${x.toFixed(0)}" cy="${v.toFixed(0)}" rx="${w.toFixed(0)}" ry="${(w*.26).toFixed(0)}" fill="#fff" opacity=".8"/>`}
+  s+=`<g transform="translate(0 ${y.toFixed(1)})"><path d="M96 176H304L262 206L214 234L150 208Z" fill="#2b3640"/><path d="M96 176H304L288 188H110Z" fill="#55b86a"/>`;const q=rnd(17);
+  for(let i=0;i<n;i++){const w=74-i*3,x=200-w/2+(q()-.5)*34,v=154-i*15;s+=`<rect x="${x.toFixed(0)}" y="${v}" width="${w}" height="22" fill="#fff"/><rect x="${(x+w*.64).toFixed(0)}" y="${v}" width="${(w*.36).toFixed(0)}" height="22" fill="#14181c"/><path d="M${(x+8).toFixed(0)} ${v+8}h${(w*.4).toFixed(0)}" stroke="#ffcf3f" stroke-width="5"/>`}
+  return s+`</g>`}
+);
+const FIELD=["#123a9c","#a3230f","#a80f2a","#4a2490","#0c5c60","#26262b","#a8430f","#15505c","#74470f","#31346e","#8a1a2b","#94164f","#4c5f12","#4a2490","#8f1a1a","#9a4a10","#3d4f2e","#1c2329"];
+const ALT=["A glowing gateway in a laboratory","A burning comet heading for a planet","A red planet looming over a city","A fleet of ships near a ringed planet","A line of parallel worlds","Two planets about to collide inside a countdown ring","A planet patched together from pieces","Searchlights sweeping over a hidden base","A bronze instrument measuring the sky","A secret council around a lit table","A city split in two by a jagged crack","A pink dream castle with falling petals","A swarm pouring over a star","A night sky with half its stars going dark","Rooftops in the rain under a red moon","An arena under two suns","A stone ship hovering over a city","A stacked school floating in a bright sky"];
+// Big series that get their own scene wherever they appear in a run.
+const OWN={"Secret Warriors":7,"Siege: Secret Warriors":7,"Dark Reign: The List, Secret Warriors":7,"S.H.I.E.L.D.":8,"S.H.I.E.L.D. Vol. 2":8};
+const OWNIN={hickman:{"New Avengers":9,FF:17},infinity:{"New Avengers":9,Avengers:2}};
+const ink=()=>{const a="d"+ ++uid,b="d"+ ++uid,c="d"+ ++uid;return`<defs><pattern id="${a}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2.5" cy="2.5" r="1.35"/></pattern><pattern id="${b}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="2.5" cy="2.5" r=".8" fill="#fff3d0"/></pattern><linearGradient id="${c}" x2="0" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${c}m"><rect width="400" height="240" fill="url(#${c})"/></mask></defs><rect width="400" height="240" fill="#f7dfa6" opacity=".09"/><rect width="400" height="240" fill="url(#${b})" opacity=".16"/><rect width="400" height="240" fill="url(#${a})" opacity=".34" mask="url(#${c}m)"/>`};
+const crop=h=>{const z=.7+(h%100)/100*.28,w=400*z,v=240*z;return`${((400-w)*((h>>7)%100)/100).toFixed(0)} ${((240-v)*((h>>14)%100)/100).toFixed(0)} ${w.toFixed(0)} ${v.toFixed(0)}`};
+const art=(k,t,seed,label,h)=>`<svg viewBox="${h?crop(h):"0 0 400 240"}" preserveAspectRatio="xMidYMid slice" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${SCENE[k](t,rnd(1+k*997+seed))}${ink()}</svg>`;
+
+/* ---- Library ---- */
+const MOOD=[[/new avengers|illuminati/i,9],[/civil war/i,10],[/hulk|hercules/i,15],[/house of m|siege|1602|weirdworld|britain|runaways|korvac/i,11],[/annihilation|zombies|monsters|inferno|drax/i,12],[/spider|daredevil|punisher|blade|moon knight|elektra|silk|ghost|heroes for hire|cloak|kung fu|sleepwalker|deadpool/i,14],[/x-|wolverine|logan|mutopia|magneto|exiles|apocalypse|excalibur|extinction|future past|avx/i,1],[/thor|loki|strange|witch|panther|iron man|armor|ant-man/i,8],[/secret av|secret war[^s]|agent|widow|hydra|captain|winter|thunderbolts|fallen son|skull|atlas|initiative/i,7],[/surfer|thanos|quasar|warlock|gauntlet/i,13],[/nova|guardians|star-lord|marvel and|against the tide|hunt|heist/i,3],[/avengers|a-force|defenders|squadron/i,2],[/fantastic|2099|ultron|inhuman|imperfect/i,0]];
+// [pitch, [a line per chapter], story before, story after]
+const ABOUT={
+"hickman":["Reed Richards sets out to solve everything. Years later, whole universes are dying.",["Reed tries to fix the universe, and his family pays for it.","The Phoenix is headed for Earth, and two teams can't agree what to do.","One team goes big. The other keeps a terrible secret.","The Avengers leave for a war in space. Thanos notices.","The secret gets harder to keep, and the choices get worse.","Eight months later, time is almost up.","Every universe is gone but one patchwork world."]],
+"daredevil":["Matt Murdock's life gets darker as Elektra, Bullseye and the Kingpin close in.",["Elektra walks in, and nothing stays simple.","The Kingpin learns who Daredevil really is.","Elektra's own stories, then how Matt got started."]],
+"infinity-gauntlet":["Thanos gets absolute power, and everyone left has to stop him."],
+"house-of-m":["The world wakes up changed, with mutants on top. Only a few people remember.",0,0,"civil-war"],
+"annihilation":["An army pours out of the Negative Zone, and a few cosmic heroes hold the line."],
+"planet-hulk":["Earth's heroes send the Hulk away. He lands on a world that makes him a gladiator.",0,0,"world-war-hulk"],
+"civil-war":["A new law makes every hero register. Friends end up on opposite sides.",0,"house-of-m","world-war-hulk"],
+"world-war-hulk":["The Hulk comes home, and he wants the people who sent him away.",0,"planet-hulk",0],
+"avengers-vs-x-men":["The Phoenix is headed for Earth, and two teams can't agree what to do.",0,0,"infinity"],
+"infinity":["The Avengers leave for a war in space. Thanos notices Earth is wide open.",0,"avengers-vs-x-men","secret-wars"],
+"secret-wars":["Every universe is gone but one patchwork world, and one man rules it.",0,"infinity",0]};
+const $=i=>document.getElementById(i),APP="https://www.marvelcomicsapp.com/";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const FRAMED=self!==top||!!window.claude; // Claude's viewer blocks links that open other apps
+function issue(o,p,k,scene,s,n,v){const none=!v||v==="-",id=none?"x"+(s+n).replace(/[^\w.]/g,""):"i"+v;
+  return{id,p,k,s,n,none,tier:!o.main?0:o.main.includes(s)?0:o.side.includes(s)?1:2,url:none?APP+"explore?q="+encodeURIComponent(s):APP+"viewer/"+v,app:none?APP+"explore?q="+encodeURIComponent(s):"marvelcomicsapp://viewer?issueId="+v,scene:OWNIN[o.id]?.[s]??OWN[s]??(o.main&&!o.main.includes(s)?MOOD.find(m=>m[0].test(s))?.[1]:undefined)??scene}}
+function build(o){if(o.list)return o.list;o.list=o.parts.flatMap(([p,text,scene],k)=>{const a=text.split("\n").flatMap(l=>{const[s,r]=l.split("|");return r.split(" ").map(x=>{const[n,v]=x.split(":"),star=v.endsWith("*"),y=issue(o,p,k,scene,s,n,v.replace("*",""));if(star)y.tier=2;return y})});a.forEach((x,i)=>x.t=a.length>1?i/(a.length-1):1);return a});return o.list}
+// Lookup for pasted lists: only titles that mean exactly one issue in the library get a direct link.
+const INDEX=new Map();LIB.forEach(o=>build(o).forEach(x=>{if(x.none)return;const k=(x.s+"|"+x.n).toLowerCase(),v=x.id.slice(1),h=INDEX.get(k);INDEX.set(k,h===undefined||h===v?v:null)}));
+function parse(text){const out=[];
+  for(let raw of text.split(/\n/)){let l=raw.trim().replace(/^\d+[.)]\s+/,"").replace(/^[-*•]\s+/,"");if(!l)continue;const v=l.match(/viewer\/(\d+)/)?.[1];l=l.replace(/https?:\S+/g,"").replace(/\|/g," ").trim();if(!l&&!v)continue;
+    for(const bit of l.split(/,\s*(?=[^,]*#)/)){const m=bit.match(/^(.*?)\s*#\s*([\d.]+)(?:\s*(?:-|–|to)\s*#?\s*(\d+))?/);
+      if(!m){out.push([bit.trim()||"Issue "+v,"",v]);continue}
+      const s=m[1].trim()||out[out.length-1]?.[0]||"Issue",a=+m[2],b=m[3]?+m[3]:a;if(b>a&&b-a<500&&Number.isInteger(a))for(let i=a;i<=b;i++)out.push([s,String(i),null]);else out.push([s,m[2],v])}
+  if(out.length>2000)break}
+  return out.slice(0,2000)}
+function mine(c){const o={id:c.id,name:c.name,years:"Your list",mine:1,text:c.text};const h=[...c.id].reduce((a,x)=>a*31+x.charCodeAt(0)|0,7)>>>0,sc=h%SCENE.length;
+  o.list=parse(c.text).map(([s,n,v])=>issue(o,c.name,0,sc,s,n,v||INDEX.get((s+"|"+n).toLowerCase())||"-"));o.list.forEach((x,i,a)=>x.t=a.length>1?i/(a.length-1):1);o.parts=[[c.name,"",sc]];return o}
+let customs=new Map();
+const orders=()=>[...LIB,...st.custom.map(c=>{const k=c.id+c.text+c.name;if(!customs.has(k))customs.set(k,mine(c));return customs.get(k)})];
+const nm=x=>x.s+(x.n?" #"+x.n:"");
+
+/* ---- State ---- */
+const blank=()=>({done:{},cur:{},mode:{},skip:{},custom:[],last:"",open:"",t:0});
+function clean(d){if(typeof d?.j==="string")try{d=JSON.parse(d.j)}catch{d={}}const s=blank();d=d||{};s.done={...(d.done||{})};s.t=+d.t||0;
+  if(typeof d.cur==="string"){if(d.cur){s.cur.hickman=d.cur;s.last="hickman"}if(d.main)s.mode.hickman="main"}else Object.assign(s.cur,d.cur||{});
+  Object.assign(s.mode,d.mode&&typeof d.mode==="object"?d.mode:{});for(const k in d.skip||{})s.skip[k]=[...d.skip[k]];
+  s.custom=(d.custom||[]).filter(c=>c&&/^my-[a-z0-9-]+$/.test(c.id)).map(c=>({id:c.id,name:String(c.name),text:String(c.text)}));s.last=d.last||s.last;s.open=d.open||"";return s}
+let st=blank(),hist=[],save=()=>{};
+try{const s=localStorage.getItem("longbox1")||localStorage.getItem("hickman1");if(s)st=clean(JSON.parse(s))}catch{}
+let inApp=!FRAMED;try{if(!FRAMED&&localStorage.getItem("longbox-open")==="web")inApp=false}catch{}
+const store=()=>{try{localStorage.setItem("longbox1",JSON.stringify(st))}catch{}};
+function change(f){hist.push(JSON.stringify(st));if(hist.length>50)hist.shift();f();st.t=Date.now();store();save();draw()}
+const link=x=>inApp?x.app:x.url;
+
+/* ---- Your own pictures, kept only on this device ---- */
+let pics=new Map(),pdb=null;
+const px=(m,f)=>new Promise((ok,no)=>{const q=f(pdb.transaction("pics",m).objectStore("pics"));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const openPics=new Promise(ok=>{try{const q=indexedDB.open("longbox",1);q.onupgradeneeded=()=>q.result.createObjectStore("pics");q.onsuccess=()=>{pdb=q.result;ok()};q.onerror=()=>ok()}catch{ok()}});
+openPics.then(async()=>{if(!pdb)return;try{const k=await px("readonly",t=>t.getAllKeys()),v=await px("readonly",t=>t.getAll());k.forEach((x,i)=>pics.set(x,URL.createObjectURL(v[i])));if(k.length){drawn="";draw()}}catch{}});
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image;im.src=u;await im.decode();const z=Math.min(1,700/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=im.naturalWidth*z;c.height=im.naturalHeight*z;c.getContext("2d").drawImage(im,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",.85))}finally{URL.revokeObjectURL(u)}}
+const hash=x=>[...x].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7)>>>0;
+// Each issue frames its scene differently, so neighbours never match.
+const sk=x=>"s|"+x.s,pic=x=>pics.get(x.id)||pics.get(sk(x)); // an issue's own picture wins over its series picture
+const putPic=async(k,b)=>{await openPics;if(!pdb)throw 0;await px("readwrite",t=>t.put(b,k));if(pics.has(k))URL.revokeObjectURL(pics.get(k));pics.set(k,URL.createObjectURL(b))};
+const dropPic=async k=>{try{await px("readwrite",t=>t.delete(k))}catch{}if(pics.has(k))URL.revokeObjectURL(pics.get(k));pics.delete(k)};
+const face=(x,big)=>pic(x)?`<img src="${pic(x)}" alt="">`:art(x.scene,x.t,hash(x.id)%9999,big?ALT[x.scene]:"",big?0:hash(x.id));
+
+/* ---- Reading logic ---- */
+let oid="",first=true;
+const ord=()=>orders().find(o=>o.id===oid);
+const okIn=o=>{const m={all:2,side:1,main:0}[st.mode[o.id]||"all"],sk=new Set(st.skip[o.id]||[]);return x=>x.tier<=m&&!sk.has(x.s)};
+const after=(o,i,no)=>{const a=build(o),ok=okIn(o);for(;i<a.length;i++)if(!st.done[a[i].id]&&a[i]!==no&&ok(a[i]))return a[i]};
+const curOf=o=>after(o,Math.max(0,build(o).findIndex(x=>x.id===st.cur[o.id])));
+const stat=o=>{const v=build(o).filter(okIn(o));return[v.filter(x=>st.done[x.id]).length,v.length,v]};
+function finish(go){const o=ord(),x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=1;st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:""})}
+
+/* ---- Shelf: every order is a book, thicker when it has more issues ---- */
+const G=(d,x="")=>`<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6">${d}</g>${x}</svg>`,dot=(x,y,q=3)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="currentColor"/>`,ci=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}"/>`;
+const GLYPH={hickman:G(ci(20,20,17)+ci(20,20,10),dot(20,20)),daredevil:G('<path d="M20 3V37M8 12L20 3L32 12"/>'+ci(20,24,8)),"infinity-gauntlet":G(ci(20,20,17),dot(20,8)+dot(30,14)+dot(30,26)+dot(20,32)+dot(10,26)+dot(10,14)),"house-of-m":G('<path d="M5 36V16L20 4L35 16V36Z"/>'+ci(20,24,6)),annihilation:G('<path d="M3 20H37M8 8L32 32M32 8L8 32M20 3V37"/>'),"planet-hulk":G(ci(20,20,12)+'<path d="M3 28C12 36 36 16 37 10"/>'),"civil-war":G(ci(14,20,11)+ci(26,20,11)),"world-war-hulk":G(ci(20,26,11)+'<path d="M20 2V15M13 8L20 15L27 8"/>'),"avengers-vs-x-men":G('<path d="M4 36L20 4L36 36M4 4L36 36M36 4L4 36"/>'),infinity:G(ci(11,20,8)+ci(29,20,8)),"secret-wars":G('<path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5ZM20 3V20M5 28.5L20 20L35 28.5"/>')};
+const glyph=o=>GLYPH[o.id]||G(ci(20,20,17)+'<path d="M3 20H37"/>');
+const FACE={hickman:"Jost",daredevil:"Alfa Slab One","infinity-gauntlet":"Bungee","house-of-m":"Limelight",annihilation:"Audiowide","planet-hulk":"Cinzel","civil-war":"Saira Stencil One","world-war-hulk":"Londrina Solid","avengers-vs-x-men":"Racing Sans One",infinity:"Michroma","secret-wars":"Germania One"};
+const face2=o=>FACE[o.id]?`font-family:'${FACE[o.id]}',Archivo,Arial,sans-serif;font-stretch:100%;font-weight:${{Jost:700,Cinzel:900,"Londrina Solid":900}[FACE[o.id]]||400}`:"";
+const cover=o=>pics.has("o|"+o.id)?`<img src="${pics.get("o|"+o.id)}" alt="">`:art(o.parts[0][2],.6,7);
+const coverScene=o=>o.parts[0][2],thick=n=>Math.round(52+Math.sqrt(n)*2.1);
+function spine(o,i){const[d,n]=stat(o),k=coverScene(o),N=build(o).length,size=34;
+  return`<button class="spine" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${d?`, ${d} read`:""}">${d?'<em class="rib"></em>':""}<span class="in"><span class="band">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></button>`}
+function shelf(){
+  const all=orders(),o=all.find(y=>y.id===st.last),x=o&&curOf(o),y=x||null,read=Object.keys(st.done).length;
+  const k=y?y.scene:5,[d,n]=o?stat(o):[0,0];
+  $("hero").style.setProperty("--f",FIELD[k]);$("hart").innerHTML=y?face(y,1):art(5,.55,3,ALT[5]);$("hart").className=y&&pic(y)?"mypic":"";
+  $("hsmall").textContent=y?`Keep reading ${o.name}`:"Pick a book off the shelf";$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hgo").hidden=!y;$("hgo").textContent="Continue";
+  $("tally").textContent=y?`${d} of ${n} read in this story${read>d?`, ${read} overall`:""}`:"It always knows what comes next.";
+  const put=(id,l,x="")=>{$(id).innerHTML=l.map(spine).join("")+x};put("events",LIB.filter(z=>!z.run));put("runs",[...LIB.filter(z=>z.run),...all.filter(z=>z.mine)],'<button class="spine blank" id="addbook" style="--w:64px;--h:-9px"><span class="in"><b style="font-size:24px">Add your own</b><span class="gl">+</span></span></button>');fit();
+}
+// Shrink any spine title that doesn't fit its book.
+function fit(){document.querySelectorAll(".shelfrow .spine b").forEach(b=>{let z=parseFloat(b.style.fontSize);while(z>11&&(b.scrollHeight>b.clientHeight+1||z*1.12>b.parentNode.clientWidth))b.style.fontSize=(z-=1)+"px"})}
+document.fonts?.ready.then(()=>{if(!ord())shelf()});
+/* ---- Pulling a book out ---- */
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;let held="",from=null,moving=false;
+const homePose=()=>{const a=from.getBoundingClientRect(),b=$("bk").getBoundingClientRect(),z=a.height/b.height;return`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${z.toFixed(4)}) translateZ(${(-b.width/2).toFixed(1)}px) rotateY(90deg)`};
+const REST="translate(0px,0px) scale(1) translateZ(0px) rotateY(26deg)";
+async function pull(id,btn){
+  const o=orders().find(y=>y.id===id);if(!o||moving)return;held=id;from=btn;const[d,n]=stat(o),k=coverScene(o),x=curOf(o),N=build(o).length,S=$("stage");
+  S.style.setProperty("--f",FIELD[k]);const th=document.documentElement.dataset.theme;S.style.setProperty("--pg",(th?th==="dark":matchMedia("(prefers-color-scheme:dark)").matches)?"#141414":"#fff");$("sart").innerHTML=cover(o);$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
+  const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>`;
+  $("sopen").textContent=!x?"Open":d?`Continue at ${nm(x)}`:"Start reading";
+  $("front").innerHTML=`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`;
+  S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=btn.offsetWidth*H/h0;$("bk3").style.setProperty("--d",D+"px");
+  $("side").innerHTML=`<div style="width:${btn.offsetWidth}px;height:${h0}px;transform:scale(${H/h0});transform-origin:0 0;--f:${FIELD[k]}" class="spine flat">${btn.querySelector(".in").outerHTML}</div>`;
+  $("bk3").getAnimations().forEach(a=>a.cancel());$("front").getAnimations().forEach(a=>a.cancel());
+  if(calm())return;moving=true;const p=homePose(),lift=p.replace(/,(-?[\d.]+)px\)/,(_,v)=>`,${(+v-btn.offsetHeight*.2).toFixed(1)}px)`);btn.style.visibility="hidden";
+  S.classList.add("in");$("bk3").animate([{transform:p,easing:"cubic-bezier(.3,0,.3,1)"},{transform:lift,offset:.28,easing:"cubic-bezier(.4,0,.1,1)"},{transform:REST}],{duration:900});
+  try{await Promise.all($("bk3").getAnimations().map(a=>a.finished))}catch{}S.classList.remove("in");moving=false}
+async function putBack(){if(moving)return;const S=$("stage");if(!calm()&&from?.isConnected){moving=true;S.classList.add("out");const p=homePose();try{await $("bk3").animate([{transform:REST,easing:"cubic-bezier(.5,0,.3,1)"},{transform:p}],{duration:520,fill:"forwards"}).finished}catch{}moving=false}
+  S.classList.remove("out");S.close();if(from){from.style.visibility="";from.focus({preventScroll:true})}}
+async function openBook(){if(moving)return;const S=$("stage"),id=held;if(!calm()){moving=true;S.classList.add("open");$("front").animate([{transform:"translateZ(calc(var(--d)/2)) rotateY(0deg)"},{transform:"translateZ(calc(var(--d)/2)) rotateY(-140deg)"}],{duration:620,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});try{await $("bk3").animate([{transform:REST},{transform:"translate(0px,0px) scale(1.5) translateZ(0px) rotateY(0deg)"}],{duration:640,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"}).finished}catch{}moving=false}
+  S.classList.remove("open");S.close();if(from)from.style.visibility="";go(id)}
+
+/* ---- One order ---- */
+const TIER=o=>["Main story","Also by "+o.by,"Tie-in"];
+function ring(d,n){const N=Math.min(n,120),on=n?Math.round(d/n*N):0;$("ring").innerHTML=`<svg viewBox="0 0 400 400" aria-hidden="true">${Array.from({length:N},(_,i)=>`<rect x="${200-Math.min(3,260/N)}" y="3" width="${Math.min(6,520/N).toFixed(2)}" height="${i<on?24:13}" class="${i<on?"on":""}" transform="rotate(${(i*360/N).toFixed(2)} 200 200)"/>`).join("")}</svg>`}
+function read(){
+  const o=ord(),a=build(o),[d,total,v]=stat(o),x=curOf(o),n=x&&after(o,a.indexOf(x),x),show=x||a[a.length-1];
+  $("title").textContent=o.name;$("count").textContent=`${d} of ${total}`;$("undo").hidden=!hist.length;
+  for(const i of["skip","series","web"])$(i).hidden=!x;$("again").hidden=true;$("go").hidden=!x;
+  $("read").style.setProperty("--f",FIELD[show.scene]);ring(d,total);$("tglyph").innerHTML=glyph(o);$("pic").innerHTML=face(show,1);$("pic").className=pic(show)?"own":"";
+  for(const i of["go","again"])inApp?$(i).removeAttribute("target"):$(i).target="_blank";
+  if(x){
+    $("part").textContent=o.parts.length>1?`Part ${x.k+1} of ${o.parts.length}\n${TIER(o)[x.tier]}`:o.mine?"":TIER(o)[x.tier];$("name").textContent=x.s;$("num").textContent=x.n?"#"+x.n:"";
+    $("sub").textContent=x.none?"No direct link for this one, so the button searches for the series.":n?"Then "+nm(n):"The last one";
+    $("series").textContent="Skip all "+x.s;$("web").hidden=!inApp||x.none;$("web").href=x.url;
+    if(st.open===x.id&&n){$("go").textContent=(n.none?"Done, find ":"Done, open ")+nm(n);$("go").href=link(n);$("go").dataset.a="next";$("again").hidden=false;$("again").textContent=x.n?"Reopen #"+x.n:"Reopen";$("again").href=link(x)}
+    else{$("go").textContent=(x.none?"Find ":"Read ")+nm(x);$("go").href=link(x);$("go").dataset.a="open"}
+  }else{const all=d>=total;$("part").textContent="";$("name").textContent=all?"You finished it":"That's the end of the list";$("num").textContent="End";$("sub").textContent=all?"":`${total-d} earlier ones are still unread. Tap one to go back.`}
+  const ab=ABOUT[o.id]||[];$("pitch").textContent=ab[0]||"";
+  const ti=new Set(a.map(y=>y.tier)),m=st.mode[o.id]||"all",opt=[["all","Everything"]];if(ti.has(1))opt.push(["side",ti.has(2)?"All "+o.by:"All "+o.by]);if(ti.size>1)opt.push(["main","Main story"]);
+  const use=ti.has(1)&&!ti.has(2)?opt.filter(y=>y[0]!=="side"):opt;$("mode").hidden=use.length<2;$("mode").innerHTML=use.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===m}">${esc(l)}</button>`).join("");
+  const sk=st.skip[o.id]||[];$("skipped").hidden=!sk.length;$("skipped").innerHTML="Skipping: "+sk.map(s=>`<button data-u="${esc(s)}" aria-label="Bring back ${esc(s)}">${esc(s)} <b aria-hidden="true">×</b></button>`).join("");
+  $("own").hidden=!o.mine;$("src").innerHTML=o.mine?"":`Order and links from <a href="${o.url}" target="_blank" rel="noopener">Comic Book Reading Orders</a>.`;
+  const many=o.parts.length>1;$("parts").hidden=!many;if(many)$("parts").innerHTML=`<p>One reading order in ${o.parts.length} parts. Tap to jump.</p><div>`+o.parts.map(([p],k)=>{const q=v.filter(y=>y.k===k),c=q.filter(y=>st.done[y.id]).length;return q.length?`<button data-k="${k}" ${x?.k===k?'aria-current="true"':""}><b>${k+1}</b>${esc(p)}<i style="width:${(c/q.length*100).toFixed(1)}%"></i></button>`:""}).join("")+"</div>";
+  const ts=new Set(v.map(y=>y.tier));$("key").hidden=ts.size<2||!ts.has(0);$("key").innerHTML=`<span><i></i>Main story</span><span><i class="o"></i>${ts.has(1)?ts.has(2)?`Tie-in or extra by ${esc(o.by)}`:`Extra by ${esc(o.by)}`:"Tie-in"}</span>`;
+  trail(o,a,v,x);
+}
+let drawn="",eye;
+const tile=y=>`<div class="cell"><u></u><button class="box${y.tier?" tie":""}" data-i="${esc(y.id)}" style="--f:${FIELD[y.scene]}"><div></div><span><i>${esc(y.s)}</i>${y.n?`<b>#${esc(y.n)}</b>`:""}</span></button></div>`;
+const gate=(id,l)=>{const o=LIB.find(y=>y.id===id);return o?`<div class="cell"><u></u><button class="box gate" data-o="${id}" style="--f:${FIELD[o.parts[0][2]]}"><div>${art(o.parts[0][2],.6,7)}</div><span>${l}<b>${esc(o.name)}</b></span></button></div>`:""};
+function trail(o,a,v,x){
+  const q=$("find").value.trim().toLowerCase().replace(/#/g,""),ab=ABOUT[o.id]||[],key=[o.id,st.mode[o.id],st.skip[o.id],q,a.length].join("~"),fresh=key!==drawn,L=$("list");
+  if(fresh){
+    drawn=key;
+    if(q){const w=q.split(/\s+/),hit=a.filter(y=>{const h=y.s.toLowerCase();return w.every(z=>/^[\d.]+$/.test(z)?y.n===z||y.s.split(" ").includes(z):h.includes(z))});
+      L.innerHTML=`<p class="hits">${hit.length?`${hit.length} ${hit.length===1?"match":"matches"}${hit.length>60?", showing the first 60":""}`:"No issue matches that."}</p><div class="trail loose">${hit.slice(0,60).map(tile).join("")}</div>`}
+    else{const many=o.parts.length>1;L.innerHTML=o.parts.map(([p],k)=>{const r=v.filter(y=>y.k===k);if(!r.length)return"";const t=`<div class="trail">${k===0&&ab[2]?gate(ab[2],"Read before"):""}${r.map(tile).join("")}${k===o.parts.length-1&&ab[3]?gate(ab[3],"Read after"):""}</div>`;
+      return many?`<section data-p="${k}"><h2 class="ch"><b>${k+1}</b><span>${esc(p)}<small>Part ${k+1} of ${o.parts.length}${ab[1]?.[k]?". "+esc(ab[1][k]):""}</small></span><em data-n="${k}"></em></h2>${t}</section>`:t}).join("")}
+    eye?.disconnect();eye=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target.firstElementChild;if(!e.isIntersecting)d.textContent="";else if(!d.firstChild)d.innerHTML=face(a.find(y=>y.id===e.target.dataset.i))}),{rootMargin:"300px"});
+    L.querySelectorAll("[data-i]").forEach(b=>eye.observe(b));lay();
+  }
+  L.querySelectorAll("[data-i]").forEach(b=>{const d=!!st.done[b.dataset.i],c=b.dataset.i===x?.id;b.classList.toggle("done",d);b.parentNode.classList.toggle("past",d);b.classList.toggle("cur",c);b.setAttribute("aria-label",b.lastElementChild.textContent.replace("#"," #")+(d?", read":c?", next up":""))});
+  L.querySelectorAll("[data-n]").forEach(e=>{const r=v.filter(y=>y.k===+e.dataset.n);e.textContent=r.filter(y=>st.done[y.id]).length+"/"+r.length});
+  if(x&&!q&&x.id!==seen&&innerWidth>=740){const b=L.querySelector(`[data-i="${CSS.escape(x.id)}"]`);b?.scrollIntoView({block:"center"})}seen=x?.id;
+}
+let seen="";
+// Lay boxes out as a path that snakes back and forth, so each one touches the next.
+function lay(){const w=$("list").clientWidth;if(!w)return;const c=w<560?3:w<800?4:5;
+  $("list").querySelectorAll(".trail").forEach(t=>{t.style.setProperty("--c",c);const k=[...t.children];k.forEach((b,i)=>{const row=i/c|0,p=i%c,back=row%2&&!t.classList.contains("loose");b.style.gridArea=`${row+1}/${(back?c-1-p:p)+1}`;const last=i===k.length-1,sec=t.closest("section");b.dataset.to=last?(sec?.nextElementSibling?"end":""):p===c-1?"down":back?"left":"right";b.classList.toggle("from",!i&&!!sec)})})}
+new ResizeObserver(lay).observe($("list"));
+function draw(){const o=ord();$("shelf").hidden=!!o;document.body.className=o?"":"dark";$("read").hidden=!o;document.title=o?o.name+" - Longbox":"Longbox";$("inapp").checked=inApp;$("appL").hidden=FRAMED;$("psave").hidden=FRAMED;o?read():shelf()}
+function route(){const h=decodeURIComponent(location.hash.slice(1)),was=oid;oid=orders().some(o=>o.id===h)?h:"";if(oid!==was){first=true;$("find").value="";drawn="";seen="";scrollTo(0,0)}draw()}
+const go=id=>{location.hash=id;route()};
+
+/* ---- Events ---- */
+$("shelf").addEventListener("click",e=>{if(e.target.closest("#addbook")){$("add").open=true;$("add").scrollIntoView({behavior:calm()?"auto":"smooth"});return}const b=e.target.closest("[data-o]");if(b)pull(b.dataset.o,b)});
+$("hgo").onclick=()=>go(st.last);$("sopen").onclick=openBook;$("bk").onclick=openBook;$("sback").onclick=putBack;$("stage").addEventListener("cancel",e=>{e.preventDefault();putBack()});$("stage").onclick=e=>{if(e.target===$("stage")||e.target===$("sgrid"))putBack()};
+$("back").onclick=()=>go("");addEventListener("hashchange",route);
+// Let the link open first, then move on, so the tap never opens the wrong issue.
+$("go").addEventListener("click",()=>{const a=$("go").dataset.a,o=ord(),x=curOf(o);setTimeout(()=>a==="next"?finish(true):change(()=>{st.open=x.id;st.cur[o.id]=x.id;st.last=o.id}),60)});
+$("skip").onclick=()=>finish(false);
+$("series").onclick=()=>{const o=ord(),x=curOf(o);change(()=>{const n=build(o).slice(build(o).indexOf(x)).find(y=>y.s!==x.s&&!st.done[y.id]&&okIn(o)(y));(st.skip[o.id]??=[]).push(x.s);if(n)st.cur[o.id]=n.id;st.last=o.id;st.open=""})};
+$("undo").onclick=()=>{const h=hist.pop();if(h){st=clean(JSON.parse(h));st.t=Date.now();store();save();route()}};
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(m)change(()=>st.mode[oid]=m)};
+$("skipped").onclick=e=>{const b=e.target.closest("[data-u]");if(b)change(()=>st.skip[oid]=st.skip[oid].filter(s=>s!==b.dataset.u))};
+$("find").oninput=()=>read();
+$("inapp").onchange=e=>{inApp=e.target.checked;try{localStorage.setItem("longbox-open",inApp?"app":"web")}catch{}draw()};
+function startAt(id){const o=ord(),y=build(o).find(z=>z.id===id);$("find").value="";change(()=>{delete st.done[id];st.cur[o.id]=id;st.last=o.id;st.open="";if(st.skip[o.id])st.skip[o.id]=st.skip[o.id].filter(s=>s!==y.s);if(!okIn(o)(y))st.mode[o.id]="all"});if(innerWidth<740)scrollTo({top:0})}
+/* tap a box */
+let pick="";
+function card(){const o=ord(),x=build(o).find(y=>y.id===pick);if(!x)return;const own=!!pic(x);$("cart").innerHTML=face(x,1);$("cart").style.setProperty("--f",FIELD[x.scene]);$("cart").className=own?"own":"";$("cname").textContent=nm(x);$("ctier").textContent=o.mine?"":TIER(o)[x.tier];
+  $("cread").textContent=x.none?"Find this series":"Read this";$("cread").href=link(x);inApp?$("cread").removeAttribute("target"):$("cread").target="_blank";$("cdone").textContent=st.done[x.id]?"Mark unread":"Mark read";$("cpic").textContent=pics.has(x.id)?"Change this picture":"Add a picture for this issue";$("cser").textContent=(pics.has(sk(x))?"Change the picture for all ":"One picture for all ")+x.s;$("cdel").textContent=pics.has(x.id)?"Remove this picture":"Remove the picture for all "+x.s;$("cdel").hidden=!own;$("cmsg").textContent=""}
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-i]"),g=e.target.closest("[data-o]");if(g)go(g.dataset.o);else if(b){pick=b.dataset.i;card();$("pop").showModal()}});
+$("pop").onclick=e=>{if(e.target===$("pop"))$("pop").close()};$("cx").onclick=()=>$("pop").close();
+$("cread").addEventListener("click",()=>{const id=pick;setTimeout(()=>{$("pop").close();startAt(id);st.open=id;store();save();draw()},60)});
+$("cstart").onclick=()=>{$("pop").close();startAt(pick)};
+$("cdone").onclick=()=>{$("pop").close();change(()=>{st.done[pick]?delete st.done[pick]:st.done[pick]=1})};
+$("cprev").onclick=()=>{const o=ord(),a=build(o),i=a.findIndex(y=>y.id===pick),ok=okIn(o);$("pop").close();change(()=>{a.slice(0,i).filter(ok).forEach(y=>st.done[y.id]=1);st.cur[o.id]=pick;st.last=o.id;st.open=""})};
+let want="one";const picked=()=>build(ord()).find(y=>y.id===pick),redo=()=>{drawn="";draw();card()};
+$("cpic").onclick=()=>{want="one";$("file").click()};$("cser").onclick=()=>{want="series";$("file").click()};$("cbatch").onclick=()=>$("files").click();
+$("file").onchange=async e=>{const f=e.target.files[0],x=picked(),k=want==="series"?sk(x):x.id;e.target.value="";if(!f)return;$("cmsg").textContent="Adding...";try{await putPic(k,await shrink(f));redo()}catch{$("cmsg").textContent="That picture couldn't be saved here. Try a JPEG or PNG."}};
+$("cdel").onclick=async()=>{const x=picked();await dropPic(pics.has(x.id)?x.id:sk(x));redo()};
+// A batch: files named like "Avengers 12.jpg" find their own issue, the rest fill the trail in order from the tapped box.
+const norm=t=>t.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9.]+/g," ").trim();
+function plan(files){const o=ord(),a=build(o),ok=okIn(o),by=new Map();a.forEach(y=>{const k=norm(y.s)+"|"+y.n.toLowerCase();if(!by.has(k))by.set(k,y)});const out=[],left=[];
+  for(const f of files){const m=norm(f.name.replace(/\.[a-z0-9]+$/i,"")).match(/^(.*?)\s+0*(\d+(?:\.\d+)?)$/),y=m&&by.get(m[1]+"|"+m[2]);y?out.push([f,y]):left.push(f)}
+  const used=new Set(out.map(z=>z[1].id)),rest=a.slice(a.findIndex(y=>y.id===pick)).filter(y=>ok(y)&&!used.has(y.id));left.forEach((f,i)=>{if(rest[i])out.push([f,rest[i]])});return out}
+$("files").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const p=plan(fs);let n=0,bad=0;
+  for(const[f,y]of p){$("cmsg").textContent=`Adding ${n+bad+1} of ${p.length}...`;try{await putPic(y.id,await shrink(f));n++}catch{bad++}}
+  redo();$("cmsg").textContent=`${n} ${n===1?"picture":"pictures"} added.${bad?` ${bad} couldn't be read.`:""}`};
+/* picture checklist: one row per series, biggest first */
+let gkey="";
+function gallery(msg=""){const o=ord(),v=stat(o)[2],m=new Map();v.forEach(y=>m.set(y.s,(m.get(y.s)||0)+1));const rows=[["o|"+o.id,"Book cover","On the shelf",coverScene(o)],...[...m].sort((a,b)=>b[1]-a[1]).map(([n,c])=>["s|"+n,n,`${c} ${c===1?"issue":"issues"}`,v.find(y=>y.s===n).scene])],got=rows.slice(1).filter(q=>pics.has(q[0])),hit=v.filter(y=>pic(y)).length;
+  $("gsum").textContent=`${got.length} of ${rows.length-1} series have a picture. That covers ${hit} of ${v.length} issues.`;$("gmsg").textContent=msg;
+  $("grows").innerHTML=rows.map(([k,n,c,sc])=>`<button data-g="${esc(k)}"><span class="th">${pics.has(k)?`<img src="${pics.get(k)}" alt="">`:art(sc,.6,7)}</span><span><b>${esc(n)}</b>${esc(c)}</span><em>${pics.has(k)?"Change":"Add"}</em></button>`).join("")}
+$("gopen").onclick=()=>{gallery();$("gal").showModal();$("gal").scrollTop=0};$("gx").onclick=()=>$("gal").close();$("gal").onclick=e=>{if(e.target===$("gal"))$("gal").close()};
+$("grows").onclick=e=>{const b=e.target.closest("[data-g]");if(b){gkey=b.dataset.g;$("gfile").click()}};
+// Pick several at once and they fill this row and the empty rows after it.
+$("gfile").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const all=[...$("grows").querySelectorAll("[data-g]")].map(b=>b.dataset.g),at=all.indexOf(gkey),slots=[gkey,...all.slice(at+1).filter(k=>!pics.has(k))];let n=0,bad=0;
+  for(const[i,f]of fs.entries()){if(!slots[i])break;$("gmsg").textContent=`Adding ${i+1} of ${Math.min(fs.length,slots.length)}...`;try{await putPic(slots[i],await shrink(f));n++}catch{bad++}}
+  drawn="";draw();gallery(`${n} ${n===1?"picture":"pictures"} added.${bad?` ${bad} couldn't be read.`:""}`)};
+$("parts").onclick=e=>{const b=e.target.closest("[data-k]");if(b)$("list").querySelector(`section[data-p="${b.dataset.k}"]`)?.scrollIntoView()};
+/* carry pictures to another device as one file */
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+$("psave").onclick=async()=>{await openPics;if(!pics.size){$("pmsg").textContent="You haven't added any pictures yet.";return}$("pmsg").textContent="Packing...";const k=await px("readonly",t=>t.getAllKeys()),v=await px("readonly",t=>t.getAll()),parts=['{"longbox":1,"pics":['];for(let i=0;i<k.length;i++)parts.push((i?",":"")+JSON.stringify([k[i],await b64(v[i])]));parts.push("]}");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(parts,{type:"application/json"}));a.download="longbox-pictures.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$("pmsg").textContent=`${k.length} pictures packed into longbox-pictures.json.`};
+$("pload").onclick=()=>$("pfile").click();
+$("pfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(d.longbox!==1)throw 0;let n=0;for(const[k,u]of d.pics){if(typeof k!=="string"||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u))continue;const i=u.indexOf(","),bin=atob(u.slice(i+1)),b=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)b[j]=bin.charCodeAt(j);await putPic(k,new Blob([b],{type:u.slice(5,u.indexOf(";"))}));n++}drawn="";draw();$("pmsg").textContent=`${n} pictures added.`}catch{$("pmsg").textContent="That isn't a Longbox picture file."}};
+/* your own lists */
+let editing="";
+const prev=()=>{const l=parse($("ltext").value),d=l.filter(([s,n,v])=>v||INDEX.get((s+"|"+n).toLowerCase())).length;$("lmsg").textContent=l.length?`${l.length} ${l.length===1?"issue":"issues"} found. ${d} open directly, the rest open a search.`:""};
+$("ltext").oninput=prev;
+$("form").onsubmit=e=>{e.preventDefault();const name=$("lname").value.trim(),text=$("ltext").value.trim();if(!name||!parse(text).length){$("lmsg").textContent="Add a name and at least one issue, like Daredevil #1-5.";return}
+  const id=editing||"my-"+(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)||"list")+"-"+Date.now().toString(36);
+  change(()=>{const c=st.custom.find(y=>y.id===id);c?Object.assign(c,{name,text}):st.custom.push({id,name,text})});editing="";e.target.reset();$("lmsg").textContent="";$("add").open=false;$("save").textContent="Add to my shelf";go(id)};
+$("edit").onclick=()=>{const c=st.custom.find(y=>y.id===oid);editing=c.id;go("");$("add").open=true;$("lname").value=c.name;$("ltext").value=c.text;$("save").textContent="Save changes";prev();$("add").scrollIntoView()};
+$("del").onclick=()=>{if($("del").dataset.sure){const id=oid;delete $("del").dataset.sure;$("del").textContent="Delete this list";change(()=>{st.custom=st.custom.filter(c=>c.id!==id);if(st.last===id)st.last=""});go("")}else{$("del").dataset.sure=1;$("del").textContent="Tap again to delete";setTimeout(()=>{delete $("del").dataset.sure;$("del").textContent="Delete this list"},4000)}};
+/* move progress */
+const packed=()=>{const n=[],o=[];for(const k in st.done)/^i\d+$/.test(k)?n.push(+k.slice(1)):o.push(k);n.sort((a,b)=>a-b);let p=0;return"LB1-"+btoa(unescape(encodeURIComponent(JSON.stringify({n:n.map(x=>{const d=x-p;p=x;return d.toString(36)}).join("."),o,c:st.cur,m:st.mode,s:st.skip,l:st.last,k:st.custom}))))};
+$("copy").onclick=async()=>{const c=packed();$("code").value=c;try{await navigator.clipboard.writeText(c);$("msg").textContent="Copied. Paste it on your other device."}catch{$("code").select();$("msg").textContent="Copy the code in the box."}};
+$("use").onclick=()=>{try{const c=$("code").value.trim();if(!c.startsWith("LB1-"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(c.slice(4))))),done={};let p=0;if(d.n)for(const x of d.n.split(".")){p+=parseInt(x,36);done["i"+p]=1}d.o.forEach(x=>done[x]=1);
+  change(()=>{st=clean({done,cur:d.c,mode:d.m,skip:d.s,last:d.l,custom:d.k})});$("code").value="";$("msg").textContent=`Done. ${Object.keys(st.done).length} issues marked read.`}catch{$("msg").textContent="That code doesn't look right. Copy it again from your other device."}};
+route();
+// Opening: the logo's books drop onto the shelf, once per visit.
+{const L=$("splash");let seen=1;try{seen=sessionStorage.getItem("lb");sessionStorage.setItem("lb",1)}catch{}if(seen||oid||calm())L.remove();else{const off=()=>{L.classList.add("bye");setTimeout(()=>L.remove(),500)};L.onclick=off;setTimeout(off,1500)}}
+// Private copy in this person's account, so phone and iPad match when the page runs inside Claude.
+(async()=>{try{
+  const[db,user]=await Promise.all([window.claude?.use("db"),window.claude?.use("user")]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  const ref=db.doc("data/users/"+id+"/progress");let busy=false,dirty=false,ready=false;const says=ok=>$("sync").textContent=ok?"Your progress is saved to your account.":"Your progress is saved on this device.";
+  const push=async()=>{if(!ready)return;if(busy){dirty=true;return}busy=true;try{await ref.set({j:JSON.stringify(st),t:st.t});says(1)}catch{says(0)}busy=false;if(dirty){dirty=false;push()}};
+  ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const was=ready;ready=true;const d=s.exists?clean(s.data()):null;
+    if(d&&d.t>st.t){st=d;hist=[];store();route()}else if(!was&&st.t&&(!d||st.t>d.t))push();says(1)},()=>{});
+  save=push;
+}catch{}})();
+
+}
+</script>
+</body></html>
