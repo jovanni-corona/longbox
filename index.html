@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0b0e">
 <title>Longbox</title>
 <meta name="claude:search" content="A hub of Marvel comic reading orders: Hickman's Marvel run, Frank Miller's Daredevil, Civil War, House of M, Annihilation, Planet Hulk, Infinity, Secret Wars and more. Pick a story and one big button opens the next issue in order. Track what's read, skip series or tie-ins, search, and paste in your own lists. The home screen is a dark bookshelf: tap a spine and the book slides out, turns and opens into a white page with a linked trail of issues. A comic tracker or reading order app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bowlby+One&family=Krona+One&family=Audiowide&family=Bungee&family=Cinzel:wght@900&family=Germania+One&family=Limelight&family=Londrina+Solid:wght@900&family=Michroma&family=Racing+Sans+One&family=Saira+Stencil+One&family=Share+Tech+Mono&family=Syncopate:wght@700&display=swap">
@@ -63,7 +64,7 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 <div id="splash"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></div>
 <div id="shelf">
 <header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.600a3.400 3.400 0 100 6.800 3.400 3.400 0 000-6.800zM10.300 3h3.400l.5 2.500 1.700.9 2.400-.9 1.700 2.900-1.900 1.700v1.800l1.900 1.700-1.700 2.900-2.400-.9-1.700.9-.5 2.500h-3.400l-.5-2.500-1.700-.9-2.400.9L4 13.600l1.900-1.700v-1.800L4 8.400l1.700-2.900 2.400.9 1.700-.9z" transform="translate(0 1)"/></svg></button><div id="hart"></div><div class="w"><button id="hcov" aria-label="Open this story" hidden></button><div id="hbody"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><div id="hrow" hidden><a id="hgo" rel="noopener"></a><button id="hstory">See the story</button><div class="pr"><i><u id="hbar"></u></i><span id="tally"></span></div></div></div></div></header>
-<div class="w case"><h2>Big runs</h2><div class="shelfrow" id="runs"></div><h2>Heroes</h2><div class="shelfrow" id="heroes"></div><h2>Events</h2><div class="shelfrow" id="events"></div><section id="journal"></section></div>
+<div class="w case"><button id="edopen">Edit shelves</button><div id="shelves"></div><section id="journal"></section></div>
 </div>
 <style>
 #stage{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#0b0b0e;color:#f4f4f1;overflow:hidden auto;color-scheme:dark}
@@ -88,8 +89,9 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}@keyframes dim{from{opacity:0}}@keyframes ground{from{background:#0b0b0e00}}@keyframes toPage{to{background:var(--pg,#fff)}}
 @media(min-width:740px){#sgrid{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center}#bk{--bh:min(60vh,520px)}}
 </style>
+<dialog id="edit1" aria-labelledby="edh"><header><h2 id="edh" tabindex="-1" autofocus>Edit shelves</h2><button id="eddone">Done</button></header><p class="edn">Hold a book and drag it, or tap it to move it with buttons. Tap a shelf name to change it.</p><div id="edl"></div><div class="edf"><button id="ednew">New shelf</button><button id="edlist">New reading list</button><button id="edreset">Reset shelves</button></div><div id="edbar" hidden></div></dialog>
 <dialog id="setd" aria-labelledby="seth"><header><h2 id="seth">Settings</h2><button id="setx" aria-label="Close">×</button></header><div class="w" id="tools">
-<details id="add"><summary>Add your own order</summary>
+<details id="add"><summary>Make your own reading list</summary>
 <form id="form"><label for="lname">Name<input id="lname" autocomplete="off" placeholder="Immortal Hulk"></label>
 <label for="ltext">Issues, in reading order<textarea id="ltext" rows="8" placeholder="Immortal Hulk #1-5&#10;Avengers #684&#10;Immortal Hulk #6-10"></textarea></label>
 <p class="note" style="margin:0">One per line. Ranges like #1-5 work. To make an issue open directly, paste its Marvel Comics app viewer link after the number.</p>
@@ -198,7 +200,7 @@ section[data-p]{scroll-margin-top:8px}
 </style>
 <div id="read" hidden>
 <main id="side2"><header class="top"><button id="mapx" aria-label="Bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M5 20V5h4v15M9 20V8h4v12M13.800 8.800l3.700-1L21 19.300"/></svg></button><div class="where"><b id="sttl"></b></div></header>
-<section id="next"><div id="rack" role="group" aria-label="Issues in order. Use the arrow keys to move."></div><div id="now"></div><p id="sub" role="status"></p><div id="finds" hidden><p id="findc">Find this cover on <a id="fmet" target="_blank" rel="noopener">Metron</a> or <a id="fgcd" target="_blank" rel="noopener">Comics.org</a>, copy it, then press Ctrl+V</p><label id="chainL" for="chain"><input type="checkbox" id="chain">After I paste, open the next one for me</label></div></section><button id="jump" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Jump to current issue</button>
+<section id="next"><div id="rack" role="group" aria-label="Issues in order. Use the arrow keys to move."></div><div id="sbar"><div id="smk" aria-hidden="true"></div><div id="sth" role="slider" aria-label="Scroll the shelf" aria-valuemin="1"></div></div><div id="now"></div><p id="sub" role="status"></p><div id="finds" hidden><p id="findc">Find this cover on <a id="fmet" target="_blank" rel="noopener">Metron</a> or <a id="fgcd" target="_blank" rel="noopener">Comics.org</a>, copy it, then press Ctrl+V</p><label id="chainL" for="chain"><input type="checkbox" id="chain">After I paste, open the next one for me</label></div></section><button id="jump" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Jump to current issue</button>
 <div class="bar"><div id="mode" role="group" aria-label="What to read"></div><input id="find" type="search" aria-label="Find an issue" placeholder="Find an issue, like Avengers 34" autocomplete="off"></div><div id="skipped" hidden></div>
 <div id="list"></div>
 <p class="note" style="margin-top:24px">Tap any comic to see it up close. <span id="src"></span></p>
@@ -416,6 +418,23 @@ section[data-p]{scroll-margin-top:8px}
 .late{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.late::-webkit-scrollbar{display:none}.late button{flex:none;width:104px;text-align:center}.lc{display:block;aspect-ratio:2/3;border-radius:4px;overflow:hidden}.lc img{width:100%;height:100%;object-fit:cover;display:block}.late em{display:block;font-style:normal;margin-top:6px;font-size:15px;color:var(--soft)}.late .strs{margin-top:8px;color:#ffcf3f}.late .strs svg{width:15px;height:15px}#journal .sum{margin:4px 0 14px}
 @media(max-width:600px){#hcov{width:36vw}#hero.going .w{gap:16px}#hgo{padding:4px 22px;font-size:17px}}
 </style>
+<style>
+:root{--st:env(safe-area-inset-top,0px)}#mark{top:calc(16px + var(--st))}#gear{top:calc(10px + var(--st))!important}#hero .w{padding-top:calc(84px + var(--st))}#side2{padding-top:calc(4px + var(--st))!important}#sback{top:calc(10px + var(--st))}#sgrid{padding-top:calc(64px + var(--st))}
+html{-webkit-tap-highlight-color:#0000;-webkit-text-size-adjust:100%}button,a{touch-action:manipulation}html{overscroll-behavior-y:none}.nxb>*{min-width:44px;justify-content:center}.stt em{color:color-mix(in oklab,var(--f),white 84%)}button:disabled{opacity:.5}
+</style>
+<style>
+.case{position:relative}#edopen{position:absolute;z-index:2;right:max(16px,4vw);top:16px;min-height:44px;font-size:16px;color:#c9c9ce;text-decoration:underline;text-decoration-color:#66666e;text-underline-offset:5px}
+#edit1{border:0;margin:0;padding:calc(10px + var(--st)) max(18px,4vw) 150px;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#101013;color:#f4f4f1;color-scheme:dark;overflow-y:auto;overscroll-behavior:contain}#edit1 header{position:sticky;top:calc(-1*var(--st) - 10px);z-index:3;display:flex;justify-content:space-between;align-items:center;background:#101013;padding:12px 0}#edh{margin:0;font-size:30px;font-weight:600}#edh:focus{outline:0}#eddone{min-height:46px;padding:0 26px;border-radius:23px;background:#fff;color:#0b0b0e;font-weight:600}
+.edn{margin:0 0 20px;color:#b4b4ba;font-size:17px;max-width:40em}.es{border-top:1px solid #34343b;padding:14px 0 22px}.eh{display:flex;align-items:center;gap:4px;margin-bottom:12px}.eh input{flex:1;max-width:420px;margin-right:auto;border:1.5px solid #45454e;border-radius:10px;background:#1b1b20;font-size:20px;font-weight:600;min-height:48px}.eh button{min-width:46px;height:46px;display:grid;place-items:center;border-radius:10px}.eh svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}.eh button:disabled{opacity:.25}.eh .sure{background:#e02434;padding:0 14px;font-size:15px;font-weight:600}
+.eb{display:flex;flex-wrap:wrap;gap:16px 14px;min-height:120px;border-radius:12px}.eb:empty{border:2px dashed #45454e}.eb:empty::after{content:"Drag books here";margin:auto;color:#a6a6ac}
+.et{width:104px;font-size:14.5px;line-height:1.2;text-align:center;color:#d5d5da;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.et>span{display:block;aspect-ratio:2/3;border-radius:4px;overflow:hidden;margin-bottom:7px;pointer-events:none}.et img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}.et.on>span{outline:4px solid #e02434;outline-offset:3px}.et.gap{opacity:.22}.fly{position:fixed;left:0;top:0;z-index:9;pointer-events:none;cursor:grabbing}.fly>span{box-shadow:0 20px 50px #000}
+.edf{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #34343b;padding-top:20px}.edf button{min-height:48px;padding:0 20px;border-radius:24px;border:1.5px solid #66666e;font-weight:500}#edreset{border:0!important;margin-left:auto;color:#b4b4ba}
+#edbar{position:fixed;z-index:4;left:0;right:0;bottom:0;background:#1f1f25;padding:12px max(18px,4vw) max(16px,env(safe-area-inset-bottom));box-shadow:0 -10px 34px #000a}#edbar b{font-weight:600;font-size:18px}#edbar div{display:flex;gap:10px;overflow-x:auto;padding-top:8px;scrollbar-width:none}#edbar button{flex:none;min-height:46px;padding:0 18px;border-radius:23px;background:#34343c;font-weight:500}
+#rack+#sbar{border-top:11px solid color-mix(in srgb,var(--ink) 13%,var(--bg));margin-inline:0}#sbar{position:relative;height:44px;touch-action:none;cursor:pointer;padding:0;box-sizing:content-box;margin-bottom:-6px}#sbar::before{content:"";position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}
+#sbar+#now{border:0!important;padding-top:8px!important}#sth{position:absolute;left:0;top:14px;height:16px;border-radius:8px;background:var(--ink);opacity:.8;z-index:1;transition:height .15s,top .15s}#sbar.on #sth{height:22px;top:11px;opacity:1}
+#smk i{position:absolute;top:15px;width:2px;height:14px;margin-left:-1px;background:var(--rail)}#smk u{position:absolute;z-index:2;top:9px;width:10px;height:26px;margin-left:-5px;border-radius:5px;background:#e02434;pointer-events:none;box-shadow:0 0 0 2px var(--bg)}
+</style>
+<style>.case{padding-top:1px}#edopen{top:18px}.eb{align-items:flex-start}</style>
 <script>
 {
 const TEXT={
@@ -1606,11 +1625,11 @@ const orders=()=>[...LIB,...st.custom.map(c=>{const k=c.id+c.text+c.name;if(!cus
 const nm=x=>x.s+(x.n?" #"+x.n:"");
 
 /* ---- State ---- */
-const blank=()=>({done:{},cur:{},mode:{},skip:{},custom:[],last:"",open:"",t:0,rate:{},note:{},seen:{}});
+const blank=()=>({done:{},cur:{},mode:{},skip:{},custom:[],last:"",open:"",t:0,rate:{},note:{},seen:{},shelves:null});
 function clean(d){if(typeof d?.j==="string")try{d=JSON.parse(d.j)}catch{d={}}const s=blank();d=d||{};s.done={...(d.done||{})};s.t=+d.t||0;
   if(typeof d.cur==="string"){if(d.cur){s.cur.hickman=d.cur;s.last="hickman"}if(d.main)s.mode.hickman="main"}else Object.assign(s.cur,d.cur||{});
   Object.assign(s.mode,d.mode&&typeof d.mode==="object"?d.mode:{});for(const k in d.skip||{})s.skip[k]=[...d.skip[k]];for(const k in d.rate||{})if(d.rate[k]>=1&&d.rate[k]<=5)s.rate[k]=Math.round(d.rate[k]);for(const k in d.note||{})s.note[k]=String(d.note[k]).slice(0,240);s.seen={...(d.seen||{})};
-  s.custom=(d.custom||[]).filter(c=>c&&/^my-[a-z0-9-]+$/.test(c.id)).map(c=>({id:c.id,name:String(c.name),text:String(c.text)}));s.last=d.last||s.last;s.open=d.open||"";return s}
+  s.custom=(d.custom||[]).filter(c=>c&&/^my-[a-z0-9-]+$/.test(c.id)).map(c=>({id:c.id,name:String(c.name),text:String(c.text)}));if(Array.isArray(d.shelves)&&d.shelves.length)s.shelves=d.shelves.filter(q=>q&&q.id&&Array.isArray(q.books)).slice(0,40).map(q=>({id:String(q.id),name:String(q.name||"Shelf").slice(0,40),books:q.books.map(String)}));s.last=d.last||s.last;s.open=d.open||"";return s}
 let st=blank(),hist=[],save=()=>{};
 try{const s=localStorage.getItem("longbox1")||localStorage.getItem("hickman1");if(s)st=clean(JSON.parse(s))}catch{}
 let inApp=!FRAMED;try{if(!FRAMED&&localStorage.getItem("longbox-open")==="web")inApp=false}catch{}
@@ -1622,7 +1641,9 @@ const link=x=>inApp?x.app:x.url;
 let pics=new Map(),pdb=null;
 const px=(m,f)=>new Promise((ok,no)=>{const q=f(pdb.transaction("pics",m).objectStore("pics"));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const openPics=new Promise(ok=>{try{const q=indexedDB.open("longbox",1);q.onupgradeneeded=()=>q.result.createObjectStore("pics");q.onsuccess=()=>{pdb=q.result;ok()};q.onerror=()=>ok()}catch{ok()}});
-openPics.then(async()=>{if(!pdb)return;try{const k=await px("readonly",t=>t.getAllKeys()),v=await px("readonly",t=>t.getAll());k.forEach((x,i)=>pics.set(x,URL.createObjectURL(v[i])));if(k.length){drawn="";draw()}}catch{}});
+const readPics=async()=>{const k=await px("readonly",t=>t.getAllKeys()),v=await px("readonly",t=>t.getAll());pics.forEach(u=>URL.revokeObjectURL(u));pics.clear();k.forEach((x,i)=>pics.set(x,URL.createObjectURL(v[i])));if(k.length){drawn="";draw()}return k.length};
+openPics.then(async()=>{if(!pdb)return;try{await readPics()}catch{}});
+const keepSafe=async()=>{try{return await navigator.storage?.persist?.()}catch{return false}};keepSafe();
 async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image;im.src=u;await im.decode();const z=Math.min(1,700/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=im.naturalWidth*z;c.height=im.naturalHeight*z;c.getContext("2d").drawImage(im,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,"image/jpeg",.85))}finally{URL.revokeObjectURL(u)}}
 const hash=x=>[...x].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7)>>>0;
 // Each issue frames its scene differently, so neighbours never match.
@@ -1677,10 +1698,13 @@ const spineLabel=o=>{const[d]=stat(o),N=build(o).length;return`${esc(o.name)}, $
 function spine(o,i,w,out,H){const k=coverScene(o),F=fin(o),[d,n]=stat(o);
   return out?`<button class="spine out${F?" fin":""}" data-o="${esc(o.id)}" data-sw="${w}" style="--f:${FIELD[k]};--w:${Math.round(H*.66)}px;--h:0px" aria-label="${spineLabel(o)}"><span class="tw"><span class="pk flat1 ${frontCls(o)}">${frontOf(o).replace(/<(\/?)div/g,"<$1span")}</span></span>${d&&!F?`<span class="og"><u style="width:${(d/n*100).toFixed(1)}%"></u></span>`:""}</button>`
   :`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" data-sw="${w}" style="--f:${FIELD[k]};--w:${w}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${spineLabel(o)}"><span class="tw">${spineIn(o,w)}</span></button>`}
+/* Which book goes where. Yours once you've arranged it, the built-in three until then. */
+const HOMES=[["runs","Big runs"],["heroes","Heroes"],["events","Events"]],homeOf=o=>o.mine||o.run===1?"runs":o.run===2?"heroes":"events";
+function shelvesNow(){const all=new Map(orders().map(o=>[o.id,o])),sh=(st.shelves||HOMES.map(([id,name])=>({id,name,books:[]}))).map(s=>({id:s.id,name:s.name,books:s.books.map(b=>{const o=all.get(b);all.delete(b);return o}).filter(Boolean)}));all.forEach(o=>(sh.find(s=>s.id===homeOf(o))||sh[sh.length-1]).books.push(o));return sh}
 /* Fill a shelf: books you've started face out first, then a few more where there's room, then the spines widen to the end. */
-function fill(id,l){const el=$(id),W=el.clientWidth-16;if(!W||!l.length){el.innerHTML="";return}
+function fill(el,l){const W=el.clientWidth-16;if(!W||!l.length){el.innerHTML="";return}
   const H=W<560?330:W<900?400:420,face=Math.round(H*.66),gap=3,last=o=>Math.max(0,...build(o).map(y=>st.done[y.id]||0)),started=o=>{const[d,n]=stat(o);return d&&d<n||st.last===o.id&&d<n};
-  const S=l.filter(started).sort((a,b)=>(b.id===st.last)-(a.id===st.last)||last(b)-last(a)),rest=l.filter(o=>!S.includes(o)),all=[...S,...rest],base=new Map(all.map(o=>[o,Math.round(64+Math.sqrt(build(o).length)*1.9)]));
+  const S=l.filter(started).sort((a,b)=>(b.id===st.last)-(a.id===st.last)||last(b)-last(a)),rest=l.filter(o=>!S.includes(o)),all=st.shelves?l:[...S,...rest],base=new Map(all.map(o=>[o,Math.round(64+Math.sqrt(build(o).length)*1.9)]));
   const out=new Set(),cap=W<560?1:Math.max(1,Math.ceil(l.length*.6)),sum=()=>all.reduce((n,o)=>n+(out.has(o)?face:base.get(o))+gap,0);
   const turn=[...S,...rest.filter((o,i)=>i===0),...rest.filter((o,i)=>i===rest.length-1),...rest.filter((o,i)=>i%3===1),...rest];for(const o of turn){if(out.size>=cap)break;if(out.has(o))continue;out.add(o);if(sum()>W)out.delete(o)}
   const sp=all.filter(o=>!out.has(o)).reduce((n,o)=>n+base.get(o),0),z=W<560?1:Math.max(.8,Math.min(1.75,(W-out.size*face-all.length*gap)/sp));
@@ -1694,12 +1718,12 @@ function shelf(){
   $("hero").classList.toggle("going",!!y);$("hcov").hidden=$("hrow").hidden=!y;$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hsmall").textContent=y?o.name:"";
   if(y){const hk=keyOf(o,y),nx=after(o,build(o).indexOf(y),y),open=st.open===y.id,t=open&&nx?nx:y;$("hcov").innerHTML=hk?`<img src="${pics.get(hk)}" alt="">`:face(y,1);$("hcov").style.background=FIELD[y.scene];
     $("hgo").textContent=open&&nx?(nx.none?"Done, find ":"Done, open ")+nm(nx):y.none?"Find this series":open?"Open again":"Read";$("hgo").href=link(t);inApp?$("hgo").removeAttribute("target"):$("hgo").target="_blank";$("hgo").dataset.a=open&&nx?"next":"open";$("hbar").style.width=(n?d/n*100:0)+"%";$("tally").textContent=`${d} of ${n} read`}
-  fill("events",LIB.filter(z=>!z.run));fill("heroes",LIB.filter(z=>z.run===2));fill("runs",[...LIB.filter(z=>z.run===1),...all.filter(z=>z.mine)]);journal();fit();
+  const sh=shelvesNow().filter(s=>s.books.length);$("shelves").innerHTML=sh.map((s,i)=>`<section><h2>${esc(s.name)}</h2><div class="shelfrow"></div></section>`).join("");sh.forEach((s,i)=>fill($("shelves").children[i].lastElementChild,s.books));journal();fit();
 }
 // Titles stay low, on the solid color: one line if it fits, two if it doesn't.
 function fit(root=document){root.querySelectorAll(".sp .stt").forEach(t=>{const b=t.firstElementChild,w=t.clientWidth,em=t.querySelector("em"),lim=t.clientHeight*.8,av=w-(em?30:14);if(!w)return;let z=Math.min(36,av*.8);const set=()=>b.style.fontSize=z+"px";b.style.whiteSpace="nowrap";b.style.maxHeight="none";set();while(z>25&&b.offsetHeight>lim){z--;set()}
   if(b.offsetHeight>lim&&/\s/.test(b.textContent)){b.style.whiteSpace="normal";b.style.maxHeight=lim*.86+"px";z=Math.min(31,av*.46);set();while(z>12&&(b.offsetWidth>av||b.scrollHeight>b.clientHeight+1)){z-=.5;set()}const bw=b.offsetWidth;let m=b.offsetHeight;while(m>60){b.style.maxHeight=m-4+"px";if(b.offsetWidth>bw||b.scrollHeight>b.clientHeight+1){b.style.maxHeight=m+"px";break}m-=4}}else while(z>12&&b.offsetHeight>lim){z--;set()}})}
-let shw=0;new ResizeObserver(()=>{const w=$("events").clientWidth;if(w&&w!==shw){const was=shw;shw=w;if(was&&!ord()&&!$("stage").open)shelf()}}).observe($("events"));
+let shw=0;new ResizeObserver(()=>{const w=$("shelves").clientWidth;if(w&&w!==shw){const was=shw;shw=w;if(was&&!ord()&&!$("stage").open)shelf()}}).observe($("shelves"));
 document.fonts?.ready.then(()=>{if(!ord())shelf()});
 /* ---- Pulling a book out ---- */
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;let held="",from=null,moving=false;
@@ -1761,7 +1785,7 @@ addEventListener("scroll",home,{passive:true});
 /* The shelf of issues: thin spines, with one pulled out. Only the ones in view exist. */
 const RK={pos:0,key:"",els:new Map(),raf:0,drag:null};
 function rack(o,v,i){const key=[o.id,st.mode[o.id],st.skip[o.id],v.length,pics.size,deckOf].join("~");
-  if(RK.key!==key){RK.key=key;RK.els.forEach(e=>e.remove());RK.els.clear();cancelAnimationFrame(RK.raf);RK.pos=i;paint()}else if(!RK.drag)scrollY>innerHeight*.35&&!calm()?soonSlide(i):slide(i);RK.els.forEach((e,k)=>e.classList.toggle("rd",!!st.done[v[k]?.id]))}
+  if(RK.key!==key){RK.key=key;RK.els.forEach(e=>e.remove());RK.els.clear();cancelAnimationFrame(RK.raf);RK.pos=i;paint()}else if(!RK.drag)scrollY>innerHeight*.35&&!calm()?soonSlide(i):slide(i);RK.els.forEach((e,k)=>e.classList.toggle("rd",!!st.done[v[k]?.id]));marks(o,v,curOf(o))}
 // Wait for the page to get back up to the shelf, so the slide is something you see.
 let wait=0;function soonSlide(i){clearInterval(wait);const t0=Date.now();wait=setInterval(()=>{if(scrollY<60||Date.now()-t0>1600){clearInterval(wait);if(ord())slide(shown.findIndex(y=>y.id===at))}},40)}
 function slide(t){clearInterval(wait);if(t<0)return;cancelAnimationFrame(RK.raf);let from=RK.pos;const far=t-from;if(!far||calm()){RK.pos=t;paint();return}if(Math.abs(far)>16)from=t-Math.sign(far)*16;const t0=performance.now(),ms=Math.min(1100,340+Math.abs(t-from)*46);
@@ -1770,7 +1794,13 @@ function paint(){const B=$("rack"),W=B.clientWidth,H=B.clientHeight;if(!W||!show
   const open=i=>Math.max(0,1-Math.abs(i-p)),w=i=>sw+(cw-sw)*open(i),X=new Map();let x=0;for(let i=lo;i<=hi;i++){X.set(i,x+w(i)/2);x+=w(i)+g+gap*(open(i)+open(i+1))}const c0=X.get(Math.max(lo,Math.min(hi,i0))),c1=X.get(Math.min(hi,i0+1))??c0,shift=W/2-(c0+(c1-c0)*f);
   for(let i=lo;i<=hi;i++){const y=shown[i];let e=RK.els.get(i);if(!e){e=document.createElement("div");e.className="ri"+(st.done[y.id]?" rd":"");e.dataset.i=i;e.style.setProperty("--f",FIELD[y.scene]);e.innerHTML=`${pic(y)?face(y):face(y,1).replace(/ role="img"| aria-label="[^"]*"/g,"")}<b>${esc(y.n)}</b>`;B.append(e);RK.els.set(i,e)}
     const q=open(i),k=(cw-w(i))/2,top=(1-q)*H*(.1+(i*7%5)*.008);e.style.transform=`translateX(${(X.get(i)+shift-cw/2).toFixed(2)}px)`;e.style.clipPath=`inset(${top.toFixed(1)}px ${k.toFixed(2)}px 0 ${k.toFixed(2)}px round ${q>.5?5:2}px ${q>.5?5:2}px 0 0)`;e.style.setProperty("--q",q.toFixed(3))}
-  for(const[i,e]of RK.els)if(i<lo||i>hi){e.remove();RK.els.delete(i)}}
+  for(const[i,e]of RK.els)if(i<lo||i>hi){e.remove();RK.els.delete(i)}
+  const n=shown.length,tw=Math.max(54,Math.min(260,100*0+$("sbar").clientWidth*Math.min(1,W/(sw+g)/n)));$("sbar").hidden=n<2;$("sth").style.width=tw+"px";$("sth").style.transform=`translateX(${(Math.max(0,Math.min(1,p/(n-1)))*($("sbar").clientWidth-tw)).toFixed(1)}px)`;RK.tw=tw}
+// Where each part starts, and where you are.
+function marks(o,v,c){const n=v.length-1||1,at1=i=>`left:calc(${RK.tw/2||27}px + (100% - ${RK.tw||54}px)*${(i/n).toFixed(4)})`;$("smk").innerHTML=(o.parts.length>1?o.parts.map((_,k)=>v.findIndex(y=>y.k===k)).filter(i=>i>0).map(i=>`<i style="${at1(i)}"></i>`).join(""):"")+(c?`<u style="${at1(v.indexOf(c))}"></u>`:"");$("sth").setAttribute("aria-valuemax",v.length);$("sth").setAttribute("aria-valuenow",v.findIndex(y=>y.id===at)+1);const x=v.find(y=>y.id===at);$("sth").setAttribute("aria-valuetext",x?nm(x):"")}
+{const S=$("sbar");let g=null;const to=x=>{const b=S.getBoundingClientRect(),u=Math.max(0,Math.min(1,(x-b.left-g)/(b.width-RK.tw)));cancelAnimationFrame(RK.raf);RK.pos=u*(shown.length-1);paint();const y=shown[Math.round(RK.pos)];if(y&&y.id!==at){at=y.id;front(ord(),shown,curOf(ord()),y)}};
+S.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();clearInterval(wait);const b=$("sth").getBoundingClientRect();g=e.clientX>=b.left-12&&e.clientX<=b.right+12?e.clientX-b.left:RK.tw/2;try{S.setPointerCapture(e.pointerId)}catch{}S.classList.add("on");to(e.clientX)});
+S.addEventListener("pointermove",e=>{if(g!==null)to(e.clientX)});const end=()=>{if(g===null)return;g=null;S.classList.remove("on");slide(Math.round(RK.pos))};S.addEventListener("pointerup",end);S.addEventListener("pointercancel",end)}
 {const B=$("rack"),pull1=()=>{const i=Math.max(0,Math.min(shown.length-1,Math.round(RK.pos))),y=shown[i];if(y&&y.id!==at){at=y.id;front(ord(),shown,curOf(ord()),y)}},span=()=>B.clientHeight/3+46,settle=t=>{const i=Math.max(0,Math.min(shown.length-1,Math.round(t)));slide(i);at=shown[i].id;front(ord(),shown,curOf(ord()),shown[i])};
 B.addEventListener("pointerdown",e=>{if(e.button)return;cancelAnimationFrame(RK.raf);RK.drag={x:e.clientX,p:RK.pos,t:performance.now(),lx:e.clientX,v:0,on:false}});
 B.addEventListener("pointermove",e=>{const d=RK.drag;if(!d)return;const dx=e.clientX-d.x;if(!d.on){if(Math.abs(dx)<7)return;d.on=true;try{B.setPointerCapture(e.pointerId)}catch{}}const q=performance.now(),dt=Math.max(1,q-d.t);d.v=.7*(e.clientX-d.lx)/dt+.3*d.v;d.lx=e.clientX;d.t=q;RK.pos=Math.max(-.3,Math.min(shown.length-.7,d.p-dx/span()));paint();pull1()});
@@ -1836,6 +1866,34 @@ S.addEventListener("pointerdown",e=>{slid=false;d=e.pointerType!=="mouse"&&e.tar
 S.addEventListener("pointermove",e=>{if(!d||!slid&&Math.abs(e.clientX-d.x)<8)return;slid=true;const b=at2(e);if(b)peek(b)});
 const end=()=>{if(d&&slid)peek(null);d=null};S.addEventListener("pointerup",end);S.addEventListener("pointercancel",end);
 S.addEventListener("click",e=>{if(slid){slid=false;e.stopPropagation();e.preventDefault()}},true)}
+/* Edit shelves: drag a book anywhere, or tap it and use the buttons. Every change saves as you go. */
+let sel="";
+function edDraw(){const sh=shelvesNow();$("edl").innerHTML=sh.map((s,i)=>`<section class="es" data-s="${esc(s.id)}"><div class="eh"><input value="${esc(s.name)}" maxlength="40" aria-label="Shelf name"><button data-up="-1" aria-label="Move ${esc(s.name)} up" ${i?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button data-up="1" aria-label="Move ${esc(s.name)} down" ${i<sh.length-1?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button data-rm="1" aria-label="Delete ${esc(s.name)}" ${sh.length>1?"":"disabled"}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div><div class="eb">${s.books.map(o=>`<button class="et${o.id===sel?" on":""}" data-b="${esc(o.id)}" aria-pressed="${o.id===sel}"><span style="background:${FIELD[coverScene(o)]}">${cover(o)}</span>${esc(whole(o.name))}</button>`).join("")}</div></section>`).join("");edBar()}
+function edBar(){const o=sel&&orders().find(y=>y.id===sel),sh=shelvesNow(),at=sh.findIndex(s=>s.books.some(b=>b.id===sel));$("edbar").hidden=!o;if(!o)return;const i=sh[at].books.findIndex(b=>b.id===sel);
+  $("edbar").innerHTML=`<b>${esc(o.name)}</b><div><button data-mv="-1" ${i?"":"disabled"}>Move left</button><button data-mv="1" ${i<sh[at].books.length-1?"":"disabled"}>Move right</button>${sh.map((s,k)=>k===at?"":`<button data-to="${esc(s.id)}">To ${esc(s.name)}</button>`).join("")}</div>`}
+const edSave=f=>{const sh=shelvesNow().map(s=>({id:s.id,name:s.name,books:s.books.map(b=>b.id)})),q=f(sh)||sh;change(()=>{st.shelves=q})};
+const edRead=()=>edSave(sh=>[...$("edl").children].map(e=>({id:e.dataset.s,name:sh.find(s=>s.id===e.dataset.s).name,books:[...e.querySelectorAll(".et")].map(b=>b.dataset.b)})));
+const edKeep=f=>{const y=$("edit1").scrollTop;f();edDraw();$("edit1").scrollTop=y};
+$("edopen").onclick=()=>{sel="";edDraw();$("edit1").showModal();$("edit1").scrollTop=0};$("eddone").onclick=()=>$("edit1").close();$("edit1").addEventListener("close",()=>{sel="";if(!ord())shelf()});
+$("ednew").onclick=()=>{const id="s"+Date.now().toString(36);edKeep(()=>edSave(sh=>{sh.push({id,name:"New shelf",books:[]})}));const n=$("edl").lastElementChild.querySelector("input");n.scrollIntoView({block:"center"});n.focus();n.select()};
+$("edlist").onclick=()=>{$("edit1").close();$("setd").showModal();$("add").open=true;$("lname").focus()};
+$("edreset").onclick=()=>{const b=$("edreset");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to reset";setTimeout(()=>{delete b.dataset.sure;b.textContent="Reset shelves"},4000);return}delete b.dataset.sure;b.textContent="Reset shelves";sel="";change(()=>{st.shelves=null});edDraw()};
+$("edl").addEventListener("change",e=>{const s=e.target.closest(".es");if(s&&e.target.tagName==="INPUT"){const v=e.target.value.trim();if(!v){edDraw();return}edSave(sh=>{sh.find(q=>q.id===s.dataset.s).name=v});edBar()}});
+$("edl").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.target.blur()});
+$("edl").addEventListener("click",e=>{const s=e.target.closest(".es"),u=e.target.closest("[data-up]"),x=e.target.closest("[data-rm]"),t=e.target.closest(".et");if(!s)return;
+  if(u)edKeep(()=>edSave(sh=>{const i=sh.findIndex(q=>q.id===s.dataset.s),j=i+ +u.dataset.up;if(sh[j])[sh[i],sh[j]]=[sh[j],sh[i]]}));
+  else if(x){const n=s.querySelectorAll(".et").length;if(n&&!x.dataset.sure){x.dataset.sure=1;x.classList.add("sure");x.textContent="Delete? Books move to the next shelf";setTimeout(()=>{if(x.isConnected)edKeep(()=>{})},4000);return}edKeep(()=>edSave(sh=>{const i=sh.findIndex(q=>q.id===s.dataset.s),[d]=sh.splice(i,1);sh[Math.min(i,sh.length-1)].books.push(...d.books)}))}
+  else if(t&&!drag1.was){sel=sel===t.dataset.b?"":t.dataset.b;edKeep(()=>{})}});
+$("edbar").onclick=e=>{const m=e.target.dataset.mv,to=e.target.dataset.to;if(!m&&!to)return;edKeep(()=>edSave(sh=>{const s=sh.find(q=>q.books.includes(sel)),i=s.books.indexOf(sel);s.books.splice(i,1);if(m)s.books.splice(i+ +m,0,sel);else sh.find(q=>q.id===to).books.push(sel)}));$("edl").querySelector(".et.on")?.scrollIntoView({block:"nearest"})};
+const drag1={el:null,fly:null,was:false};
+{const L=$("edl"),D=drag1;let x0=0,y0=0,dx=0,dy=0,px1=0,py1=0,hold=0,raf=0;
+const lift=()=>{const b=D.el.getBoundingClientRect();dx=x0-b.left;dy=y0-b.top;D.fly=D.el.cloneNode(true);D.fly.className="et fly";D.fly.style.width=b.width+"px";$("edit1").append(D.fly);D.el.classList.add("gap");move(x0,y0);const edge=()=>{const S=$("edit1"),h=innerHeight;const v=py1<110?py1-110:py1>h-110?py1-h+110:0;if(v){S.scrollTop+=v*.16;over()}raf=requestAnimationFrame(edge)};raf=requestAnimationFrame(edge)};
+const over=()=>{const t=document.elementFromPoint(px1,py1),e=t?.closest(".et:not(.fly)"),box=t?.closest(".es")?.querySelector(".eb");if(e===D.el)return;if(e){const b=e.getBoundingClientRect();e.parentNode.insertBefore(D.el,px1<b.left+b.width/2?e:e.nextSibling)}else if(box&&!(box.contains(D.el)&&box.lastElementChild===D.el)){const l=box.lastElementChild?.getBoundingClientRect();if(!l||py1>l.bottom||(py1>l.top&&px1>l.right)||!box.contains(D.el))box.append(D.el)}};
+const move=(x,y)=>{px1=x;py1=y;D.fly.style.transform=`translate(${x-dx}px,${y-dy}px) rotate(3deg) scale(1.06)`;over()};
+const stop=keep=>{clearTimeout(hold);cancelAnimationFrame(raf);if(D.fly){D.fly.remove();D.fly=null;D.el.classList.remove("gap");D.was=true;setTimeout(()=>{D.was=false},60);if(keep)edRead();edKeep(()=>{})}D.el=null};
+L.addEventListener("pointerdown",e=>{const t=e.target.closest(".et");if(!t||e.button)return;D.el=t;x0=px1=e.clientX;y0=py1=e.clientY;if(e.pointerType!=="mouse")hold=setTimeout(lift,230)});
+addEventListener("pointermove",e=>{if(!D.el)return;if(D.fly){move(e.clientX,e.clientY);return}const far=Math.hypot(e.clientX-x0,e.clientY-y0);if(e.pointerType==="mouse"){if(far>6){lift();move(e.clientX,e.clientY)}}else if(far>10){clearTimeout(hold);D.el=null}});
+addEventListener("pointerup",()=>D.el&&stop(true));addEventListener("pointercancel",()=>D.el&&stop(false));L.addEventListener("touchmove",e=>{if(D.fly)e.preventDefault()},{passive:false});L.addEventListener("contextmenu",e=>{if(e.target.closest(".et"))e.preventDefault()});L.addEventListener("dragstart",e=>e.preventDefault())}
 $("gear").onclick=()=>$("setd").showModal();$("setx").onclick=()=>$("setd").close();$("setd").onclick=e=>{if(e.target===$("setd"))$("setd").close()};
 $("scov").onclick=()=>$("sfile").click();$("sfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)coverPic(f)};$("sdrop").onclick=()=>coverPic(null);
 addEventListener("paste",e=>{if(!$("stage").open||moving)return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile();e.preventDefault();if(f)coverPic(f);else $("smsg").textContent="That wasn't a picture. Right-click one, choose Copy image, then try again."});
@@ -1924,7 +1982,16 @@ const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.resu
 $("psave").onclick=async()=>{await openPics;if(!pics.size){$("pmsg").textContent="You haven't added any pictures yet.";return}$("pmsg").textContent="Packing...";const k=await px("readonly",t=>t.getAllKeys()),v=await px("readonly",t=>t.getAll()),parts=['{"longbox":1,"pics":['];for(let i=0;i<k.length;i++)parts.push((i?",":"")+JSON.stringify([k[i],await b64(v[i])]));parts.push("]}");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(parts,{type:"application/json"}));a.download="longbox-pictures.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$("pmsg").textContent=`${k.length} pictures packed into longbox-pictures.json.`};
 $("pload").onclick=()=>$("pfile").click();
-$("pfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(d.longbox!==1)throw 0;let n=0;for(const[k,u]of d.pics){if(typeof k!=="string"||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u))continue;const i=u.indexOf(","),bin=atob(u.slice(i+1)),b=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)b[j]=bin.charCodeAt(j);await putPic(k,new Blob([b],{type:u.slice(5,u.indexOf(";"))}));n++}drawn="";draw();$("pmsg").textContent=`${n} pictures added.`}catch{$("pmsg").textContent="That isn't a Longbox picture file."}};
+// The picture file is big, so read it a piece at a time and save each picture as it goes by. An iPad can't hold it all at once.
+$("pfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const M=$("pmsg"),busy=on=>{$("pload").disabled=$("psave").disabled=on};let n=0,full=false;busy(true);M.textContent="Opening the file...";
+  try{await openPics;if(!pdb)throw 0;keepSafe();if(!/^\s*\{\s*"longbox"\s*:\s*1/.test(await f.slice(0,200).text()))throw 0;
+    const STEP=4194304,D=new TextDecoder;let buf="",pos=0;while(pos<f.size){buf+=D.decode(await f.slice(pos,pos+STEP).arrayBuffer(),{stream:true});pos+=STEP;let from=0;
+      for(;;){const s=buf.indexOf('["',from);if(s<0)break;const z=buf.indexOf('"]',s+2);if(z<0)break;let q;try{q=JSON.parse(buf.slice(s,z+2))}catch{from=s+2;continue}from=z+2;const[k,u]=q;if(typeof k!=="string"||!/^data:image\/(jpeg|png|webp);base64,/.test(u||""))continue;
+        const bin=atob(u.slice(u.indexOf(",")+1)),b=new Uint8Array(bin.length);for(let x=0;x<bin.length;x++)b[x]=bin.charCodeAt(x);try{await px("readwrite",t=>t.put(new Blob([b],{type:u.slice(5,u.indexOf(";"))}),k))}catch{full=true;throw 1}tints.delete(k);n++}
+      buf=buf.slice(from);M.textContent=`Adding pictures, ${Math.min(99,Math.round(pos/f.size*100))}%. Keep this open.`;await new Promise(x=>setTimeout(x))}
+    if(!n||!/\]\s*\}\s*$/.test(buf))throw 0;await readPics();deckOf="";M.textContent=`Done. ${n} pictures added.`}
+  catch{if(n)try{await readPics()}catch{}M.textContent=full?`This device ran out of room after ${n} pictures. Free up some space, then load the file again.`:n?`This file looks cut off. ${n} pictures made it. Copy the file over again, then load it once more.`:"That isn't a Longbox picture file."}busy(false)};
+
 /* your own lists */
 let editing="";
 const prev=()=>{const l=parse($("ltext").value),d=l.filter(([s,n,v])=>v||INDEX.get((s+"|"+n).toLowerCase())).length;$("lmsg").textContent=l.length?`${l.length} ${l.length===1?"issue":"issues"} found. ${d} open directly, the rest open a search.`:""};
@@ -1935,10 +2002,10 @@ $("form").onsubmit=e=>{e.preventDefault();const name=$("lname").value.trim(),tex
 $("edit").onclick=()=>{const c=st.custom.find(y=>y.id===oid);editing=c.id;go("");$("setd").showModal();$("add").open=true;$("lname").value=c.name;$("ltext").value=c.text;$("save").textContent="Save changes";prev();$("add").scrollIntoView()};
 $("del").onclick=()=>{if($("del").dataset.sure){const id=oid;delete $("del").dataset.sure;$("del").textContent="Delete this list";change(()=>{st.custom=st.custom.filter(c=>c.id!==id);if(st.last===id)st.last=""});go("")}else{$("del").dataset.sure=1;$("del").textContent="Tap again to delete";setTimeout(()=>{delete $("del").dataset.sure;$("del").textContent="Delete this list"},4000)}};
 /* move progress */
-const packed=()=>{const n=[],o=[];for(const k in st.done)/^i\d+$/.test(k)?n.push(+k.slice(1)):o.push(k);n.sort((a,b)=>a-b);let p=0;return"LB1-"+btoa(unescape(encodeURIComponent(JSON.stringify({n:n.map(x=>{const d=x-p;p=x;return d.toString(36)}).join("."),o,c:st.cur,m:st.mode,s:st.skip,l:st.last,k:st.custom,w:Object.entries(st.done).filter(q=>q[1]>1e12).map(([k,v])=>[k,Math.round(v/6e4)]),r:st.rate,e:st.note}))))};
+const packed=()=>{const n=[],o=[];for(const k in st.done)/^i\d+$/.test(k)?n.push(+k.slice(1)):o.push(k);n.sort((a,b)=>a-b);let p=0;return"LB1-"+btoa(unescape(encodeURIComponent(JSON.stringify({n:n.map(x=>{const d=x-p;p=x;return d.toString(36)}).join("."),o,c:st.cur,m:st.mode,s:st.skip,l:st.last,k:st.custom,w:Object.entries(st.done).filter(q=>q[1]>1e12).map(([k,v])=>[k,Math.round(v/6e4)]),r:st.rate,e:st.note,h:st.shelves}))))};
 $("copy").onclick=async()=>{const c=packed();$("code").value=c;try{await navigator.clipboard.writeText(c);$("msg").textContent="Copied. Paste it on your other device."}catch{$("code").select();$("msg").textContent="Copy the code in the box."}};
 $("use").onclick=()=>{try{const c=$("code").value.trim();if(!c.startsWith("LB1-"))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(c.slice(4))))),done={};let p=0;if(d.n)for(const x of d.n.split(".")){p+=parseInt(x,36);done["i"+p]=1}d.o.forEach(x=>done[x]=1);(d.w||[]).forEach(([k,v])=>{if(done[k])done[k]=v*6e4});
-  change(()=>{st=clean({done,cur:d.c,mode:d.m,skip:d.s,last:d.l,custom:d.k,rate:d.r,note:d.e})});$("code").value="";$("msg").textContent=`Done. ${Object.keys(st.done).length} issues marked read.`}catch{$("msg").textContent="That code doesn't look right. Copy it again from your other device."}};
+  change(()=>{st=clean({done,cur:d.c,mode:d.m,skip:d.s,last:d.l,custom:d.k,rate:d.r,note:d.e,shelves:d.h})});$("code").value="";$("msg").textContent=`Done. ${Object.keys(st.done).length} issues marked read.`}catch{$("msg").textContent="That code doesn't look right. Copy it again from your other device."}};
 route();
 // Opening: the logo's books drop onto the shelf, once per visit.
 {const L=$("splash");let seen=1;try{seen=sessionStorage.getItem("lb");sessionStorage.setItem("lb",1)}catch{}if(seen||oid||calm())L.remove();else{const off=()=>{L.classList.add("bye");setTimeout(()=>L.remove(),500)};L.onclick=off;setTimeout(off,1500)}}
