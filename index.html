@@ -443,6 +443,17 @@ html{-webkit-tap-highlight-color:#0000;-webkit-text-size-adjust:100%}button,a{to
 .fin .in::after,.fin .pk::after{animation:none}
 #mark{cursor:pointer;-webkit-user-select:none;user-select:none}
 </style>
+<style>
+/* Solid issues: spine and cover meet at the hinge */
+#rack{perspective:none}.ri{left:0;top:0;width:0;height:calc(100% - 10px);margin-top:10px;aspect-ratio:auto;background:none;clip-path:none!important;transform-style:preserve-3d;transform-origin:0 55%;will-change:transform}.ri::after{content:none}
+.rs,.rf{position:absolute;top:0;height:100%;overflow:hidden;background:var(--f);backface-visibility:hidden}
+.rs{right:0;width:36px;transform-origin:100% 50%;border-radius:2px 0 0 2px}.rf{left:0;aspect-ratio:2/3;transform-origin:0 50%;border-radius:0 4px 4px 0;box-shadow:14px 10px 34px #0009}
+.rs>span{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:2/3;transform:translateX(-50%)}
+.rs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0008,#fff3 22%,#0000 48%,#0007),linear-gradient(#0000 60%,#000c 92%),linear-gradient(rgb(0 0 0/var(--dk)),rgb(0 0 0/var(--dk)))}
+.rf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0007,#ffffff2e 1.6%,#0003 3.4%,#0000 6%),linear-gradient(rgb(0 0 0/var(--sh)),rgb(0 0 0/var(--sh)))}
+.ri b{opacity:1}.ri.rd .rf img,#read .ri.rd .rf svg{filter:grayscale(1) brightness(.8)}.ri.rd .rs img,#read .ri.rd .rs svg{filter:grayscale(1) brightness(.62)}
+@media(max-width:559px){.rs{width:28px}}
+</style>
 <script>
 {
 const TEXT={
@@ -1802,10 +1813,18 @@ function rack(o,v,i){const key=[o.id,st.mode[o.id],st.skip[o.id],v.length,pics.s
 let wait=0;function soonSlide(i){clearInterval(wait);const t0=Date.now();wait=setInterval(()=>{if(scrollY<60||Date.now()-t0>1600){clearInterval(wait);if(ord())slide(shown.findIndex(y=>y.id===at))}},40)}
 function slide(t){clearInterval(wait);if(t<0)return;cancelAnimationFrame(RK.raf);let from=RK.pos;const far=t-from;if(!far||calm()){RK.pos=t;paint();return}if(Math.abs(far)>16)from=t-Math.sign(far)*16;const t0=performance.now(),ms=Math.min(1100,340+Math.abs(t-from)*46);
   const step=q=>{const u=Math.min(1,(q-t0)/ms),e=1-(1-u)**3;RK.pos=from+(t-from)*e;paint();if(u<1)RK.raf=requestAnimationFrame(step);else RK.pos=t};step(t0)}
-function paint(){const B=$("rack"),W=B.clientWidth,H=B.clientHeight;if(!W||!shown.length)return;const cw=H/1.5,sw=W<560?28:36,g=3,gap=W<560?14:26,p=RK.pos,i0=Math.floor(p),f=p-i0,half=Math.ceil(W/2/(sw+g))+2,lo=Math.max(0,i0-half),hi=Math.min(shown.length-1,i0+1+half),o=ord();
-  const open=i=>Math.max(0,1-Math.abs(i-p)),w=i=>sw+(cw-sw)*open(i),X=new Map();let x=0;for(let i=lo;i<=hi;i++){X.set(i,x+w(i)/2);x+=w(i)+g+gap*(open(i)+open(i+1))}const c0=X.get(Math.max(lo,Math.min(hi,i0))),c1=X.get(Math.min(hi,i0+1))??c0,shift=W/2-(c0+(c1-c0)*f);
-  for(let i=lo;i<=hi;i++){const y=shown[i];let e=RK.els.get(i);if(!e){e=document.createElement("div");e.className="ri"+(st.done[y.id]?" rd":"");e.dataset.i=i;e.style.setProperty("--f",FIELD[y.scene]);e.innerHTML=`${pic(y)?face(y):face(y,1).replace(/ role="img"| aria-label="[^"]*"/g,"")}<b>${esc(y.n)}</b>`;B.append(e);RK.els.set(i,e)}
-    const q=open(i),k=(cw-w(i))/2,top=(1-q)*H*(.1+(i*7%5)*.008);e.style.transform=`translateX(${(X.get(i)+shift-cw/2).toFixed(2)}px)`;e.style.clipPath=`inset(${top.toFixed(1)}px ${k.toFixed(2)}px 0 ${k.toFixed(2)}px round ${q>.5?5:2}px ${q>.5?5:2}px 0 0)`;e.style.setProperty("--q",q.toFixed(3))}
+/* Each issue is a solid thing with a spine and a cover, hinged where they meet. On the shelf you see the spine.
+   Coming to the middle it slides out, then turns to face you. Leaving, it turns back and goes in. */
+const REST1=15,ease3=x=>x*x*(3-2*x);
+function paint(){const B=$("rack"),W=B.clientWidth,H=B.clientHeight;if(!W||!shown.length)return;const CH=H-10,cw=CH/1.5,sw=W<560?28:36,g=3,gap=W<560?14:26,p=RK.pos,i0=Math.floor(p),f=p-i0,half=Math.ceil(W/2/(sw+g))+3,lo=Math.max(0,i0-half),hi=Math.min(shown.length-1,i0+1+half);
+  const open=i=>Math.max(0,1-Math.abs(i-p)),G=new Map();let x=0;
+  for(let i=lo;i<=hi;i++){const q=open(i),out=ease3(Math.min(1,q/.55)),t=ease3(Math.max(0,(q-.2)/.8)),a=(90-(90-REST1)*t)*Math.PI/180,s=.87+.13*out-(i*7%5)*.007*(1-out),ws=sw*Math.sin(a)*s,wc=cw*Math.cos(a)*s;G.set(i,{q,out,t,a,s,h:x+ws,c:x+(ws+wc)/2});x+=ws+wc+g+gap*(open(i)+open(i+1))}
+  const c0=G.get(Math.max(lo,Math.min(hi,i0))).c,c1=G.get(Math.min(hi,i0+1))?.c??c0,shift=W/2-(c0+(c1-c0)*f);
+  for(let i=lo;i<=hi;i++){const y=shown[i],z=G.get(i);let e=RK.els.get(i);const pict=()=>pic(y)?face(y):face(y,1).replace(/ role="img"| aria-label="[^"]*"/g,"");
+    if(!e){e=document.createElement("div");e.className="ri"+(st.done[y.id]?" rd":"");e.dataset.i=i;e.style.setProperty("--f",FIELD[y.scene]);e.innerHTML=`<div class="rs"><span>${pict()}</span><b>${esc(y.n)}</b></div>`;B.append(e);RK.els.set(i,e)}
+    let c=e.children[1];if(z.q>0&&!c){c=document.createElement("div");c.className="rf";c.innerHTML=pict();e.append(c)}
+    const d=z.a*180/Math.PI;e.style.zIndex=z.q>0?10+Math.round(z.q*20):1;e.style.transform=`translate3d(${(z.h+shift).toFixed(2)}px,${((1-z.s)*CH*.45).toFixed(2)}px,0) perspective(1500px) scale(${z.s.toFixed(4)})`;
+    e.children[0].style.transform=`rotateY(${(d-90).toFixed(2)}deg)`;e.style.setProperty("--dk",(.3*(1-z.out)+.42*z.t).toFixed(3));if(c){c.style.visibility=z.q>.2?"visible":"hidden";c.style.transform=`rotateY(${d.toFixed(2)}deg)`;e.style.setProperty("--sh",(.62*(1-z.t)).toFixed(3))}}
   for(const[i,e]of RK.els)if(i<lo||i>hi){e.remove();RK.els.delete(i)}
   const n=shown.length,tw=Math.max(54,Math.min(260,100*0+$("sbar").clientWidth*Math.min(1,W/(sw+g)/n)));$("sbar").hidden=n<2;$("sth").style.width=tw+"px";$("sth").style.transform=`translateX(${(Math.max(0,Math.min(1,p/(n-1)))*($("sbar").clientWidth-tw)).toFixed(1)}px)`;RK.tw=tw}
 // Where each part starts, and where you are.
