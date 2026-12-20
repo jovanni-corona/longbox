@@ -100,7 +100,7 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 @media(min-width:740px){#sgrid{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center}#bk{--bh:min(60vh,520px)}}
 </style>
 <dialog id="stage" aria-labelledby="sname"><div id="sart"></div><button id="sback"><svg viewBox="0 0 20 20" style="width:18px" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Put it back</button>
-<div id="sgrid"><div id="bk"><div id="bk3"><div id="side"></div><div id="page"></div><div id="front"></div></div></div><div id="sinfo"><p id="sname"></p><p id="spitch"></p><div id="sfacts"></div><button id="sopen"></button></div></div></dialog>
+<div id="sgrid"><div id="bk"><div id="bk3"><div id="side"></div><div id="page"></div><div id="front"></div></div></div><div id="sinfo"><p id="sname"></p><p id="spitch"></p><div id="sfacts"></div><button id="sopen"></button><div id="scb"><button id="scov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/></svg><span id="scovL"></span></button><button id="sdrop" hidden>Take mine off</button></div><p id="stip">Or copy a picture from anywhere and press <b>Ctrl+V</b> here.</p><p id="smsg" role="status"></p><input type="file" id="sfile" accept="image/*" hidden></div></div></dialog>
 <style>
 #read{animation:fade .4s;color:var(--ink);background:var(--pat) var(--bg)}
 #read,[class*=th-]{--rail:color-mix(in srgb,var(--ink) 34%,var(--bg))}:where(#read){--a:light-dark(var(--f),color-mix(in oklab,var(--f),white 48%))}
@@ -314,6 +314,18 @@ section[data-p]{scroll-margin-top:8px}
 #hart.wall{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-content:start;inset:-70px -50px auto;transform:rotate(-5deg)}#hart.wall img{aspect-ratio:2/3;height:auto;border-radius:4px}#hart.wall img:nth-child(n+17){display:none}
 #hero:has(.wall)::after{background:linear-gradient(#0b0b0e40,#0b0b0e00 24%,#0b0b0ed0 66%,#0b0b0e 90%)}
 @media(max-width:900px){#hart.wall{grid-template-columns:repeat(6,1fr)}}@media(max-width:600px){#hart.wall{grid-template-columns:repeat(4,1fr)}}
+</style>
+<style>
+.shelfrow{touch-action:pan-y}.spine{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.spine img{-webkit-user-drag:none;pointer-events:none}
+.spine[data-o]:hover,.spine[data-o]:active{transform:none}
+.tw{position:absolute;inset:0;transform-style:preserve-3d;transform:perspective(1200px) translateY(0px) translateZ(0px) rotateY(0deg);transition:transform .34s cubic-bezier(.3,.7,.25,1)}
+.pk{position:absolute;left:100%;top:0;height:100%;aspect-ratio:.66;transform-origin:0 50%;transform:rotateY(90deg);background:var(--f);display:flex;flex-direction:column;overflow:hidden;pointer-events:none;backface-visibility:hidden;visibility:hidden;transition:visibility 0s .34s;border-radius:0 3px 3px 0}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0007,#0000 9%,#0000 70%,#0003)}
+.peek{z-index:5}.peek .tw{transform:perspective(1200px) translateY(-20px) translateZ(70px) rotateY(-40deg)}.peek .pk{visibility:visible;transition:none}.peek .rib{visibility:hidden}
+.pk .cv{display:block}.pk .ct{padding:9px 10px 11px;border-top-width:4px;gap:6px}.pk .ct b{writing-mode:horizontal-tb;flex:1;display:block;padding:0;white-space:normal;font-size:19px;line-height:1.04;overflow:visible;font-stretch:100%}.pk .ct span{width:22px}.pk .ct span svg{height:22px}.pk.real .ct{display:none}
+.cv img{object-position:50% 20%}.band.mine img{object-position:50% 18%}
+#scb{display:flex;gap:8px;margin-top:10px}#scb button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid #5a5a62;padding:0 16px;font-weight:500}#scov{flex:1}#scb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+#stip{display:none;margin:10px 0 0;color:#b4b4ba;font-size:16px}#stip b{color:#fff;font-weight:600}#smsg{margin:8px 0 0;font-size:16px}#smsg:empty{display:none}@media(hover:hover) and (pointer:fine){#stip{display:block}}
 </style>
 <script>
 {
@@ -1566,7 +1578,7 @@ const face2=o=>FACE[o.id]?`font-family:'${FACE[o.id]}',Archivo,Arial,sans-serif;
 const cover=o=>keyPic(o)?`<img src="${keyPic(o)}" alt="">`:art(o.parts[0][2],.6,7);
 const coverScene=o=>o.parts[0][2],thick=n=>Math.round(52+Math.sqrt(n)*2.1);
 function spine(o,i){const[d,n]=stat(o),k=coverScene(o),N=build(o).length,size=34;
-  const F=fin(o);return`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${F?", finished":d?`, ${d} read`:""}">${d&&!F?'<em class="rib"></em>':""}<span class="in"><span class="band">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></button>`}
+  const F=fin(o);return`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${F?", finished":d?`, ${d} read`:""}"><span class="tw">${d&&!F?'<em class="rib"></em>':""}<span class="in"><span class="band${pics.has("o|"+o.id)?" mine":""}">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></span></button>`}
 function shelf(){
   const all=orders(),o=all.find(y=>y.id===st.last),x=o&&curOf(o),y=x||null,read=Object.keys(st.done).length;
   const k=y?y.scene:5,[d,n]=o?stat(o):[0,0];
@@ -1581,18 +1593,24 @@ function fit(){document.querySelectorAll(".shelfrow .spine b").forEach(b=>{let z
 document.fonts?.ready.then(()=>{if(!ord())shelf()});
 /* ---- Pulling a book out ---- */
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;let held="",from=null,moving=false;
-const homePose=()=>{const a=from.getBoundingClientRect(),b=$("bk").getBoundingClientRect(),z=a.height/b.height;return`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${z.toFixed(4)}) translateZ(${(-b.width/2).toFixed(1)}px) rotateY(90deg)`};
+const homePose=(turn=90)=>{const a=from.getBoundingClientRect(),b=$("bk").getBoundingClientRect(),z=a.height/b.height;return`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${z.toFixed(4)}) translateZ(${(-b.width/2).toFixed(1)}px) rotateY(${turn}deg)`};
 const REST="translate(0px,0px) scale(1) translateZ(0px) rotateY(26deg)";
+const frontOf=o=>`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`,frontCls=o=>pics.has("o|"+o.id)?"mine":keyPic(o)?"real":"";
+function dress(o){$("front").className=frontCls(o);$("front").innerHTML=frontOf(o);$("sart").className=keyPic(o)?"blur":"";$("sart").innerHTML=cover(o);const own=pics.has("o|"+o.id);$("scovL").textContent=own||keyPic(o)?"Change the cover":"Add a cover picture";$("sdrop").hidden=!own;$("smsg").textContent=""}
+const sideOf=(o,btn)=>{const H=$("bk").clientHeight,h0=btn.offsetHeight;$("side").innerHTML=`<div style="width:${btn.offsetWidth}px;height:${h0}px;transform:scale(${H/h0});transform-origin:0 0;--f:${FIELD[coverScene(o)]}" class="spine flat">${btn.querySelector(".in").outerHTML}</div>`};
+// Your own picture on the front of a book.
+async function coverPic(f){const o=orders().find(y=>y.id===held);if(!o)return;try{f?await putPic("o|"+o.id,await shrink(f)):await dropPic("o|"+o.id);shelf();from=$("shelf").querySelector(`[data-o="${CSS.escape(o.id)}"]`);from.style.visibility="hidden";dress(o);sideOf(o,from);$("smsg").textContent=f?"That's the new cover.":"Your picture is off."}catch{$("smsg").textContent="That picture couldn't be added. Try another one."}}
+/* Tip a book halfway out to see its cover: hover with a mouse, or slide a finger along the shelf. */
+let peeked=null;const peek=b=>{if(b===peeked)return;peeked?.classList.remove("peek");peeked=b;if(!b)return;const o=orders().find(y=>y.id===b.dataset.o);if(!o){peeked=null;return}const t=b.querySelector(".tw");if(!t.querySelector(".pk")){const s=document.createElement("span");s.className="pk "+frontCls(o);s.innerHTML=frontOf(o).replace(/<(\/?)div/g,"<$1span");t.append(s);void s.offsetWidth}b.classList.add("peek")};
 async function pull(id,btn){
-  const o=orders().find(y=>y.id===id);if(!o||moving)return;held=id;from=btn;const[d,n]=stat(o),k=coverScene(o),x=curOf(o),N=build(o).length,S=$("stage");
-  S.style.setProperty("--f",FIELD[k]);{const q=document.createElement("i");q.className=look(o,x?x.k:0);q.style.cssText="position:absolute;visibility:hidden";if(!q.className)q.style.background="light-dark(#fff,#141414)";document.documentElement.append(q);S.style.setProperty("--pg",getComputedStyle(q).backgroundColor);q.remove()}$("sart").innerHTML=cover(o);$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
+  const o=orders().find(y=>y.id===id);if(!o||moving)return;const was=btn.classList.contains("peek");peek(null);btn.querySelector(".pk")?.remove();held=id;from=btn;const[d,n]=stat(o),k=coverScene(o),x=curOf(o),N=build(o).length,S=$("stage");
+  S.style.setProperty("--f",FIELD[k]);{const q=document.createElement("i");q.className=look(o,x?x.k:0);q.style.cssText="position:absolute;visibility:hidden";if(!q.className)q.style.background="light-dark(#fff,#141414)";document.documentElement.append(q);S.style.setProperty("--pg",getComputedStyle(q).backgroundColor);q.remove()}$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
   const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>${fin(o)>1e12?`<div><b>${day(fin(o))}</b>finished</div>`:""}`;
   $("sopen").textContent=!x?"Open":d?`Continue at ${nm(x)}`:"Start reading";
-  $("front").className=keyPic(o)?"real":"";$("sart").className=keyPic(o)?"blur":"";$("front").innerHTML=`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`;
-  S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=btn.offsetWidth*H/h0;$("bk3").style.setProperty("--d",D+"px");
-  $("side").innerHTML=`<div style="width:${btn.offsetWidth}px;height:${h0}px;transform:scale(${H/h0});transform-origin:0 0;--f:${FIELD[k]}" class="spine flat">${btn.querySelector(".in").outerHTML}</div>`;
+  dress(o);
+  S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=btn.offsetWidth*H/h0;$("bk3").style.setProperty("--d",D+"px");sideOf(o,btn);
   $("bk3").getAnimations().forEach(a=>a.cancel());$("front").getAnimations().forEach(a=>a.cancel());
-  if(calm())return;moving=true;const p=homePose(),lift=p.replace(/,(-?[\d.]+)px\)/,(_,v)=>`,${(+v-btn.offsetHeight*.2).toFixed(1)}px)`);btn.style.visibility="hidden";
+  if(calm())return;moving=true;const p=homePose(was?52:90),lift=p.replace(/,(-?[\d.]+)px\)/,(_,v)=>`,${(+v-btn.offsetHeight*.2).toFixed(1)}px)`);btn.style.visibility="hidden";
   S.classList.add("in");$("bk3").animate([{transform:p,easing:"cubic-bezier(.3,0,.3,1)"},{transform:lift,offset:.28,easing:"cubic-bezier(.4,0,.1,1)"},{transform:REST}],{duration:900});
   try{await Promise.all($("bk3").getAnimations().map(a=>a.finished))}catch{}S.classList.remove("in");moving=false}
 async function putBack(){if(moving)return;const S=$("stage");if(!calm()&&from?.isConnected){moving=true;S.classList.add("out");const p=homePose();try{await $("bk3").animate([{transform:REST,easing:"cubic-bezier(.5,0,.3,1)"},{transform:p}],{duration:520,fill:"forwards"}).finished}catch{}moving=false}
@@ -1716,6 +1734,15 @@ const go=id=>{location.hash=id;route()};
 
 /* ---- Events ---- */
 $("shelf").addEventListener("click",e=>{if(e.target.closest("#addbook")){$("add").open=true;$("add").scrollIntoView({behavior:calm()?"auto":"smooth"});return}const b=e.target.closest("[data-o]");if(b)pull(b.dataset.o,b)});
+{const S=$("shelf"),at2=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest(".shelfrow .spine[data-o]")||null;let d=null,slid=false;
+S.addEventListener("pointerover",e=>{if(e.pointerType==="mouse"&&!calm()&&!moving)peek(e.target.closest(".shelfrow .spine[data-o]"))});S.addEventListener("pointerleave",()=>peek(null));
+S.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")&&!calm())peek(e.target.closest(".shelfrow .spine[data-o]"))});S.addEventListener("focusout",()=>peek(null));
+S.addEventListener("pointerdown",e=>{slid=false;d=e.pointerType!=="mouse"&&e.target.closest(".shelfrow")?{x:e.clientX}:null});
+S.addEventListener("pointermove",e=>{if(!d||!slid&&Math.abs(e.clientX-d.x)<8)return;slid=true;const b=at2(e);if(b)peek(b)});
+const end=()=>{if(d&&slid)peek(null);d=null};S.addEventListener("pointerup",end);S.addEventListener("pointercancel",end);
+S.addEventListener("click",e=>{if(slid){slid=false;e.stopPropagation();e.preventDefault()}},true)}
+$("scov").onclick=()=>$("sfile").click();$("sfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)coverPic(f)};$("sdrop").onclick=()=>coverPic(null);
+addEventListener("paste",e=>{if(!$("stage").open||moving)return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile();e.preventDefault();if(f)coverPic(f);else $("smsg").textContent="That wasn't a picture. Right-click one, choose Copy image, then try again."});
 $("hgo").onclick=()=>go(st.last);$("sopen").onclick=openBook;$("bk").onclick=openBook;$("sback").onclick=putBack;$("stage").addEventListener("cancel",e=>{e.preventDefault();putBack()});$("stage").onclick=e=>{if(e.target===$("stage")||e.target===$("sgrid"))putBack()};
 let closed=0;$("iback").onclick=()=>go("");$("back").onclick=()=>{if(Date.now()-closed>700)go("")}; // a double-click on Browse's arrow must not also go home
 const closeIntro=id=>{const o=ord();st.seen[o.id+":"+intro]=1;store();save();intro=-1;at=id||"";read();scrollTo(0,0)};
