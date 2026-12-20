@@ -454,6 +454,14 @@ html{-webkit-tap-highlight-color:#0000;-webkit-text-size-adjust:100%}button,a{to
 .ri b{opacity:1}.ri.rd .rf img,#read .ri.rd .rf svg{filter:grayscale(1) brightness(.8)}.ri.rd .rs img,#read .ri.rd .rs svg{filter:grayscale(1) brightness(.62)}
 @media(max-width:559px){.rs{width:28px}}
 </style>
+<style>.mr .rs{right:auto;left:0;transform-origin:0 50%;border-radius:0 2px 2px 0}.mr .rf{left:auto;right:0;transform-origin:100% 50%;border-radius:4px 0 0 4px;box-shadow:-14px 10px 34px #0009}.mr .rf::after{background:linear-gradient(rgb(0 0 0/var(--sh)),rgb(0 0 0/var(--sh)))}</style>
+<style>
+.mr .rs{right:0;left:auto;transform-origin:100% 50%}
+.rp{position:absolute;top:0;left:0;width:36px;height:100%;overflow:hidden;backface-visibility:hidden;transform-origin:0 50%;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--e) 0 3px,#0006 3px 4.5px,#0000 4.5px calc(100% - 4.5px),#0006 calc(100% - 4.5px) calc(100% - 3px),var(--e) calc(100% - 3px)),repeating-linear-gradient(90deg,#e6dfd0 0 1.6px,#cfc7b5 1.6px 2.4px,#ddd5c4 2.4px 4.1px,#bfb6a3 4.1px 4.8px)}
+.rp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,#0000 30% 62%,#0006),linear-gradient(#0000 62%,#000b 93%),linear-gradient(rgb(0 0 0/calc(var(--dk) + .16)),rgb(0 0 0/calc(var(--dk) + .16)))}.ri.rd .rp{filter:grayscale(.85) brightness(.62)}
+.rp b{z-index:1}@media(max-width:559px){.rp{width:28px}}
+</style>
+<style>.rp::after{background:linear-gradient(90deg,#0006,#0000 30% 60%,#0007),linear-gradient(#0000 66%,#000b 94%),linear-gradient(rgb(0 0 0/calc(var(--dk)*.55)),rgb(0 0 0/calc(var(--dk)*.55)))}.ri.rd .rp{filter:saturate(.75) brightness(.66)}</style>
 <script>
 {
 const TEXT={
@@ -1794,7 +1802,7 @@ const rateStars=()=>{$("rstars").innerHTML=[1,2,3,4,5].map(n=>`<button data-n="$
 /* The words and buttons under the shelf, for whichever issue is pulled out. The page wears that cover's colors. */
 let openK=null,early=false;
 let lastPr=["",""];
-function front(o,v,c,x){const R=$("read"),hk=x?keyOf(o,x):"",tt=tints.get(hk);R.className=look(o,x?.k||0);R.style.setProperty("--f",FIELD[x?x.scene:0]);if(!hk||tt||!R.style.getPropertyValue("--bg"))wear(R,tt);if(hk&&!tt)measure(hk).then(()=>{keepTints();if(oid===o.id&&at===x.id)front(o,shown,curOf(o),x)},()=>{});document.body.style.background=R.style.getPropertyValue("--bg");R.classList.toggle("lit",!!hk||v.some(pic));
+function front(o,v,c,x){const R=$("read"),hk=x?keyOf(o,x):"",tt=tints.get(hk);R.className=look(o,x?.k||0);R.style.setProperty("--f",FIELD[x?x.scene:0]);if(!RK.busy&&(!hk||tt||!R.style.getPropertyValue("--bg")))wear(R,tt);if(hk&&!tt&&!RK.busy)measure(hk).then(()=>{keepTints();if(oid===o.id&&at===x.id)front(o,shown,curOf(o),x)},()=>{});document.body.style.background=R.style.getPropertyValue("--bg");R.classList.toggle("lit",!!hk||v.some(pic));
   $("next").hidden=!x;home();if(!x)return;
   const d=v.filter(y=>st.done[y.id]).length,now=x===c,done=!!st.done[x.id],n=now&&after(o,build(o).indexOf(c),c),opened=now&&st.open===c.id,t=opened&&n?n:x,lbl=opened&&n?(n.none?"Done, find ":"Done, open ")+nm(n):x.none?"Find this series":done?"Read again":opened?"Open again":"Read",web=inApp?"":'target="_blank"',rt=st.rate[x.id],nt=st.note[x.id],over=!c&&d>=v.length;
   $("now").innerHTML=`<h1 tabindex="-1">${x.s.split(" ").map(z=>z.includes("-")?`<span>${esc(z)}</span>`:esc(z)).join(" ")} <span>${x.n?"#"+esc(x.n):""}</span></h1><p class="yy">${over?"You finished this story":done?`${rt?rated(rt):"You've read this"}${nt?" "+esc(nt):""}`:x.tier?esc(skipTag(o,x)):""}</p>
@@ -1811,31 +1819,35 @@ function rack(o,v,i){const key=[o.id,st.mode[o.id],st.skip[o.id],v.length,pics.s
   if(RK.key!==key){RK.key=key;RK.els.forEach(e=>e.remove());RK.els.clear();cancelAnimationFrame(RK.raf);RK.pos=i;paint()}else if(!RK.drag&&!RK.hold)scrollY>innerHeight*.35&&!calm()?soonSlide(i):slide(i);RK.els.forEach((e,k)=>e.classList.toggle("rd",!!st.done[v[k]?.id]));marks(o,v,curOf(o))}
 // Wait for the page to get back up to the shelf, so the slide is something you see.
 let wait=0;function soonSlide(i){clearInterval(wait);const t0=Date.now();wait=setInterval(()=>{if(scrollY<60||Date.now()-t0>1600){clearInterval(wait);if(ord())slide(shown.findIndex(y=>y.id===at))}},40)}
-function slide(t){clearInterval(wait);if(t<0)return;cancelAnimationFrame(RK.raf);let from=RK.pos;const far=t-from;if(!far||calm()){RK.pos=t;paint();return}if(Math.abs(far)>16)from=t-Math.sign(far)*16;const t0=performance.now(),ms=Math.min(1100,340+Math.abs(t-from)*46);
+function slide(t){clearInterval(wait);if(t<0)return;cancelAnimationFrame(RK.raf);let from=RK.pos;const far=t-from;if(!far||calm()){RK.pos=t;paint();return}if(Math.abs(far)>4)from=t-Math.sign(far)*4;const t0=performance.now(),ms=Math.min(900,420+Math.abs(t-from)*110);
   const step=q=>{const u=Math.min(1,(q-t0)/ms),e=1-(1-u)**3;RK.pos=from+(t-from)*e;paint();if(u<1)RK.raf=requestAnimationFrame(step);else RK.pos=t};step(t0)}
 /* Each issue is a solid thing with a spine and a cover, hinged where they meet. On the shelf you see the spine.
    Coming to the middle it slides out, then turns to face you. Leaving, it turns back and goes in. */
-const REST1=15,ease3=x=>x*x*(3-2*x);
+// Every book keeps turning one way: spine on the right, cover in the middle, then on round until its pages face you on the left.
+// The stacks on both sides glide evenly, so nothing squeezes in and out.
+const REST1=15,ease3=x=>x*x*(3-2*x),rad=Math.PI/180;
 function paint(){const B=$("rack"),W=B.clientWidth,H=B.clientHeight;if(!W||!shown.length)return;const CH=H-10,cw=CH/1.5,sw=W<560?28:36,g=3,gap=W<560?14:26,p=RK.pos,i0=Math.floor(p),f=p-i0,half=Math.ceil(W/2/(sw+g))+3,lo=Math.max(0,i0-half),hi=Math.min(shown.length-1,i0+1+half);
-  const open=i=>Math.max(0,1-Math.abs(i-p)),G=new Map();let x=0;
-  for(let i=lo;i<=hi;i++){const q=open(i),out=ease3(Math.min(1,q/.55)),t=ease3(Math.max(0,(q-.2)/.8)),a=(90-(90-REST1)*t)*Math.PI/180,s=.87+.13*out-(i*7%5)*.007*(1-out),ws=sw*Math.sin(a)*s,wc=cw*Math.cos(a)*s;G.set(i,{q,out,t,a,s,h:x+ws,c:x+(ws+wc)/2});x+=ws+wc+g+gap*(open(i)+open(i+1))}
-  const c0=G.get(Math.max(lo,Math.min(hi,i0))).c,c1=G.get(Math.min(hi,i0+1))?.c??c0,shift=W/2-(c0+(c1-c0)*f);
+  const open=i=>Math.max(0,1-Math.abs(i-p)),small=i=>.87-(i*7%5)*.007,at3=(i,q,past=i<p)=>{const out=ease3(Math.min(1,q/.55)),t=ease3(Math.max(0,(q-.2)/.8)),d=past?-90+(90+REST1)*t:90-(90-REST1)*t,s=small(i)+(1-small(i))*out,ws=sw*Math.abs(Math.sin(d*rad))*s,wc=cw*Math.cos(d*rad)*s;return{q,out,t,d,s,ws,wc,w:ws+wc}};
+  const G=new Map(),w1=at3(0,1,false).w,put=(i,x)=>{const z=at3(i,open(i));z.h=x+(z.d<0?z.wc:z.ws);G.set(i,z);return z.w},w0=i=>sw*small(i);
+  let x=W/2-w1/2-g-gap-f*(w0(i0)+g);for(let i=i0-1,e=x;i>=lo;i--){e-=w0(i);put(i,e);e-=g}
+  const spare=f?w1+w0(i0+1)*(1-f)+w0(i0)*f-at3(i0,1-f,true).w-at3(i0+1,f,false).w:0;x+=g+gap*(1-f)+spare/4;
+  for(let i=i0;i<=hi;i++){if(i>=0)x+=put(i,x);else x+=at3(i,open(i)).w;x+=g+(i===i0?gap+spare/2:i===i0+1?gap*f+spare/4:0);if(i===i0&&!f)x+=0}
   for(let i=lo;i<=hi;i++){const y=shown[i],z=G.get(i);let e=RK.els.get(i);const pict=()=>pic(y)?face(y):face(y,1).replace(/ role="img"| aria-label="[^"]*"/g,"");
-    if(!e){e=document.createElement("div");e.className="ri"+(st.done[y.id]?" rd":"");e.dataset.i=i;e.style.setProperty("--f",FIELD[y.scene]);e.innerHTML=`<div class="rs"><span>${pict()}</span><b>${esc(y.n)}</b></div>`;B.append(e);RK.els.set(i,e)}
-    let c=e.children[1];if(z.q>0&&!c){c=document.createElement("div");c.className="rf";c.innerHTML=pict();e.append(c)}
-    const d=z.a*180/Math.PI;e.style.zIndex=z.q>0?10+Math.round(z.q*20):1;e.style.transform=`translate3d(${(z.h+shift).toFixed(2)}px,${((1-z.s)*CH*.45).toFixed(2)}px,0) perspective(1500px) scale(${z.s.toFixed(4)})`;
-    e.children[0].style.transform=`rotateY(${(d-90).toFixed(2)}deg)`;e.style.setProperty("--dk",(.3*(1-z.out)+.42*z.t).toFixed(3));if(c){c.style.visibility=z.q>.2?"visible":"hidden";c.style.transform=`rotateY(${d.toFixed(2)}deg)`;e.style.setProperty("--sh",(.62*(1-z.t)).toFixed(3))}}
+    if(!e){e=document.createElement("div");e.className="ri"+(st.done[y.id]?" rd":"");e.dataset.i=i;e.style.setProperty("--f",FIELD[y.scene]);e.style.setProperty("--e",edge(y));e.innerHTML=`<div class="rp"><b>${esc(y.n)}</b></div>`;B.append(e);RK.els.set(i,e)}
+    let k=e.querySelector(".rs"),c=e.querySelector(".rf");if(!k&&(z.d>0||z.q>0)){k=document.createElement("div");k.className="rs";k.innerHTML=`<span>${pict()}</span><b>${esc(y.n)}</b>`;e.append(k)}if(z.q>0&&!c){c=document.createElement("div");c.className="rf";c.innerHTML=pict();e.append(c)}
+    const m=z.d<0;e.classList.toggle("mr",m);e.style.zIndex=z.q>0?10+Math.round(z.q*20):1;e.style.transform=`translate3d(${z.h.toFixed(2)}px,${((1-z.s)*CH*.45).toFixed(2)}px,0) perspective(2200px) scale(${z.s.toFixed(4)})`;
+    e.children[0].style.transform=`rotateY(${(z.d+90).toFixed(2)}deg)`;e.children[0].style.visibility=m?"visible":"hidden";if(k){k.style.transform=`rotateY(${(z.d-90).toFixed(2)}deg)`;k.style.visibility=m?"hidden":"visible"}e.style.setProperty("--dk",(.3*(1-z.out)+.42*z.t).toFixed(3));if(c){c.style.visibility=z.q>.2?"visible":"hidden";c.style.transform=`rotateY(${z.d.toFixed(2)}deg)`;e.style.setProperty("--sh",(.62*(1-z.t)).toFixed(3))}}
   for(const[i,e]of RK.els)if(i<lo||i>hi){e.remove();RK.els.delete(i)}
   const n=shown.length,tw=Math.max(54,Math.min(260,100*0+$("sbar").clientWidth*Math.min(1,W/(sw+g)/n)));$("sbar").hidden=n<2;$("sth").style.width=tw+"px";$("sth").style.transform=`translateX(${(Math.max(0,Math.min(1,p/(n-1)))*($("sbar").clientWidth-tw)).toFixed(1)}px)`;RK.tw=tw}
 // Where each part starts, and where you are.
 function marks(o,v,c){const n=v.length-1||1,at1=i=>`left:calc(${RK.tw/2||27}px + (100% - ${RK.tw||54}px)*${(i/n).toFixed(4)})`;$("smk").innerHTML=(o.parts.length>1?o.parts.map((_,k)=>v.findIndex(y=>y.k===k)).filter(i=>i>0).map(i=>`<i style="${at1(i)}"></i>`).join(""):"")+(c?`<u style="${at1(v.indexOf(c))}"></u>`:"");$("sth").setAttribute("aria-valuemax",v.length);$("sth").setAttribute("aria-valuenow",v.findIndex(y=>y.id===at)+1);const x=v.find(y=>y.id===at);$("sth").setAttribute("aria-valuetext",x?nm(x):"")}
 {const S=$("sbar");let g=null;const to=x=>{const b=S.getBoundingClientRect(),u=Math.max(0,Math.min(1,(x-b.left-g)/(b.width-RK.tw)));cancelAnimationFrame(RK.raf);RK.pos=u*(shown.length-1);paint();const y=shown[Math.round(RK.pos)];if(y&&y.id!==at){at=y.id;front(ord(),shown,curOf(ord()),y)}};
-S.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();clearInterval(wait);const b=$("sth").getBoundingClientRect();g=e.clientX>=b.left-12&&e.clientX<=b.right+12?e.clientX-b.left:RK.tw/2;try{S.setPointerCapture(e.pointerId)}catch{}S.classList.add("on");to(e.clientX)});
-S.addEventListener("pointermove",e=>{if(g!==null)to(e.clientX)});const end=()=>{if(g===null)return;g=null;S.classList.remove("on");slide(Math.round(RK.pos))};S.addEventListener("pointerup",end);S.addEventListener("pointercancel",end)}
+S.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();clearInterval(wait);const b=$("sth").getBoundingClientRect();g=e.clientX>=b.left-12&&e.clientX<=b.right+12?e.clientX-b.left:RK.tw/2;try{S.setPointerCapture(e.pointerId)}catch{}S.classList.add("on");RK.busy=true;to(e.clientX)});
+S.addEventListener("pointermove",e=>{if(g!==null)to(e.clientX)});const end=()=>{if(g===null)return;g=null;S.classList.remove("on");RK.busy=false;front(ord(),shown,curOf(ord()),shown.find(y=>y.id===at));slide(Math.round(RK.pos))};S.addEventListener("pointerup",end);S.addEventListener("pointercancel",end)}
 {const B=$("rack"),pull1=()=>{const i=Math.max(0,Math.min(shown.length-1,Math.round(RK.pos))),y=shown[i];if(y&&y.id!==at){at=y.id;front(ord(),shown,curOf(ord()),y)}},span=()=>B.clientHeight/3+46,settle=t=>{const i=Math.max(0,Math.min(shown.length-1,Math.round(t)));slide(i);at=shown[i].id;front(ord(),shown,curOf(ord()),shown[i])};
 B.addEventListener("pointerdown",e=>{if(e.button)return;cancelAnimationFrame(RK.raf);RK.drag={x:e.clientX,p:RK.pos,t:performance.now(),lx:e.clientX,v:0,on:false}});
-B.addEventListener("pointermove",e=>{const d=RK.drag;if(!d)return;const dx=e.clientX-d.x;if(!d.on){if(Math.abs(dx)<7)return;d.on=true;try{B.setPointerCapture(e.pointerId)}catch{}}const q=performance.now(),dt=Math.max(1,q-d.t);d.v=.7*(e.clientX-d.lx)/dt+.3*d.v;d.lx=e.clientX;d.t=q;RK.pos=Math.max(-.3,Math.min(shown.length-.7,d.p-dx/span()));paint();pull1()});
-const end=e=>{const d=RK.drag;RK.drag=null;if(!d)return;if(d.on){const still=performance.now()-d.t>90;settle(RK.pos-(still?0:Math.max(-14,Math.min(14,d.v*420/span()))))}else if(e.type==="pointerup"){const r=e.target.closest(".ri");settle(r?+r.dataset.i:RK.pos)}else settle(RK.pos)};B.addEventListener("pointerup",end);B.addEventListener("pointercancel",end);
+B.addEventListener("pointermove",e=>{const d=RK.drag;if(!d)return;const dx=e.clientX-d.x;if(!d.on){if(Math.abs(dx)<7)return;d.on=true;RK.busy=true;try{B.setPointerCapture(e.pointerId)}catch{}}const q=performance.now(),dt=Math.max(1,q-d.t);d.v=.7*(e.clientX-d.lx)/dt+.3*d.v;d.lx=e.clientX;d.t=q;RK.pos=Math.max(-.3,Math.min(shown.length-.7,d.p-dx/span()));paint();pull1()});
+const end=e=>{const d=RK.drag;RK.drag=null;RK.busy=false;if(!d)return;if(d.on){const still=performance.now()-d.t>90;settle(RK.pos-(still?0:Math.max(-14,Math.min(14,d.v*420/span()))))}else if(e.type==="pointerup"){const r=e.target.closest(".ri");settle(r?+r.dataset.i:RK.pos)}else settle(RK.pos)};B.addEventListener("pointerup",end);B.addEventListener("pointercancel",end);
 let wt;B.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancelAnimationFrame(RK.raf);RK.pos=Math.max(0,Math.min(shown.length-1,RK.pos+e.deltaX/span()));paint();pull1();clearTimeout(wt);wt=setTimeout(()=>settle(RK.pos),140)},{passive:false});
 new ResizeObserver(()=>{if(ord())paint()}).observe(B)}
 const skipTag=(o,x)=>o.mine?"":x.tier===2?(o.opt?"Optional":"Tie-in")+", safe to skip":x.tier===1?"Also by "+o.by+", safe to skip":"Main story";
