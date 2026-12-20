@@ -74,7 +74,7 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 <div><button class="solid" id="copy">Copy my code</button><input id="code" aria-label="Progress code" placeholder="Paste a code" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="solid" id="use">Use code</button></div><p class="msg" id="msg" role="status"></p>
 <p class="note">Pictures travel separately, as one file.</p><div><button class="solid" id="psave">Save my pictures to a file</button><button class="solid" id="pload">Load a picture file</button><input type="file" id="pfile" accept=".json,application/json" hidden></div><p class="msg" id="pmsg" role="status"></p></details>
 <label id="appL" for="inapp" style="margin-top:14px"><input type="checkbox" id="inapp">Open issues in the Marvel app</label>
-<p class="note"><span id="sync">Your progress is saved on this device.</span> Reading needs a Marvel Comics subscription. The art is original to this page. Pictures you add stay on this device.</p>
+<p class="note"><span id="sync">Your progress is saved on this device.</span> Reading needs a Marvel Comics subscription. The drawn art is original to this page. Pictures you add stay on this device.</p>
 </div></div>
 <style>
 #stage{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#0b0b0e;color:#f4f4f1;overflow:hidden auto;color-scheme:dark}
@@ -237,7 +237,7 @@ section[data-p]{scroll-margin-top:8px}
 .jn{padding-top:20px}.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;border-bottom:0}.wk div{display:flex;flex-direction:column;align-items:center;font-size:14px;color:var(--soft)}.wk{height:132px}.wk div{justify-content:flex-end}.wk i{display:flex;flex-direction:column-reverse;gap:2px;width:100%;padding-bottom:2px;border-bottom:3px solid #3a3a42}.wk u{display:block;height:5px;filter:brightness(1.7);border-radius:1px;flex:none}.wk u:nth-child(odd){margin-inline:2px 0}.wk u:nth-child(even){margin-inline:0 3px}.wk span{height:20px;line-height:20px;color:var(--ink)}.wk b{font-weight:400;margin-top:5px}
 .sum{margin:14px 0 6px;font-size:17px;color:var(--soft)}.sum b{color:var(--ink);font-weight:600}
 .rec button{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:6px 0;border-top:1px solid var(--line);line-height:1.25}.rec .th{width:36px;height:52px;border-radius:3px}.rec span:nth-child(2){flex:1;color:var(--soft);font-size:16px}.rec b{display:block;color:var(--ink);font-weight:500;font-size:17px}.rec q{quotes:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rec em{font-style:normal;color:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:3px 14px}.rec .strs{color:#ffcf3f;flex:none}
-@media(min-width:740px){.duo{display:grid;grid-template-columns:auto minmax(340px,1fr);gap:clamp(24px,5vw,90px);align-items:start}.duo>div .shelfrow{padding-right:40px}}
+@media(min-width:1000px){.duo:has(#journal:not([hidden])){display:grid;grid-template-columns:auto minmax(340px,1fr);gap:clamp(24px,5vw,90px);align-items:start}}
 .fin .in{box-shadow:inset 0 0 0 3px #f0c14b}.fin .in::before{content:"";position:absolute;inset:6px;border:1px solid #f0c14b99;z-index:1;pointer-events:none}.spine.fin b,.fin .gl{color:#ffe08a}
 </style>
 <style>
@@ -294,6 +294,27 @@ section[data-p]{scroll-margin-top:8px}
 <div id="cmain" class="tiles"><button id="cstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.5L18 13H6"/></svg><span>Start here</span></button><button id="cdone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span id="cdoneL"></span></button><button id="cprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 13l4.5 4.5L15 8M10.5 16l1.5 1.5L22.5 7"/></svg><span>Read up to here</span></button></div><div id="clinks"><button id="rateb">Rate it or add a note</button><button id="series"></button><a id="web" target="_blank" rel="noopener">Open in browser instead</a></div>
 <div id="cpics" hidden><p style="margin:2px 0 4px;color:var(--soft)">Use a picture for</p><button id="cpic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18"/></svg><span id="cpicL"></span></button><button id="cser"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="10" height="15"/><path d="M7 6V3h13v15h-7"/></svg><span id="cserL"></span></button><button id="cbatch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="8" height="12"/><path d="M13 12h8M17.5 8l4 4-4 4"/></svg><span>A whole batch, starting here<small>They go on in the order you saved them.</small></span></button><button id="cdel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg><span id="cdelL"></span></button><button id="cback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg><span>Back</span></button></div>
 <p class="msg" id="cmsg" role="status" style="margin-bottom:0"></p><input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden></div></dialog>
+<style>
+/* With real covers, the cover is the design: nothing drawn on it, nothing busy around it */
+#read,#hero{transition:background-color .45s}
+#read.lit.lit,#read.lit.lit section[data-p]{--pat:none}
+.cm.pic{border-radius:4px;background:#000!important;box-shadow:0 0 0 1px #0008,0 10px 34px #0008}.cm.pic .foot{display:none}.cm.pic .ca{background:#000}
+.covers .trail{--g:20px;row-gap:26px}.covers .cell{aspect-ratio:auto;align-items:flex-start}.covers .cell>u,.covers .cell.from::before{display:none}
+.covers .box:not(.tie){border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;outline:0!important;height:auto;overflow:visible;transform:none!important;color:var(--ink)!important}
+.covers .box:not(.tie)>div{aspect-ratio:2/3;flex:none;border-radius:4px!important;box-shadow:0 6px 18px #0006}.covers .box>span{padding:8px 0 0!important}.covers .box>span i{color:var(--soft)}
+.covers .box.cur>div{outline:4px solid var(--a);outline-offset:3px}.covers .box.cur>span b{color:var(--a)}.covers .box.gate b{font-size:16px}
+#iart.real{display:flex;gap:4px;background:#000}#iart.real img{flex:1;min-width:0;height:100%}@media(min-width:900px){#iart.real img:nth-child(n+2){display:none}}
+#front.real{border-radius:0 4px 4px 0}#front.real .ct{display:none}#sart.blur{inset:-60px;filter:blur(46px) saturate(1.2);opacity:.55}
+.shelfrow{--H:336px}.band{height:46px}.band:has(img){height:84px}.band img{object-position:50% 58%}
+#hero:has(.mypic){background:var(--bg)}#hero:has(.mypic)::after{background:linear-gradient(#0000 55%,#0b0b0e)}#hero:has(.mypic) #hgo{background:#fff}
+#hart.mypic{inset:26px max(16px,4vw) 26px auto;width:auto;left:auto;z-index:1}#hart.mypic img{width:auto;height:100%;aspect-ratio:2/3;border-radius:4px;box-shadow:0 14px 50px #000a}
+#hero:has(.mypic) .w{padding-right:calc(min(62vh,560px)*.62 + 20px)}
+@media(max-width:739px){#hart.mypic{inset:0}#hart.mypic img{width:100%;aspect-ratio:auto;border-radius:0}#hero:has(.mypic) .w{padding-right:16px}#hero:has(.mypic)::after{background:linear-gradient(#0b0b0e99,#0b0b0e00 30%,#0b0b0ee0 78%,#0b0b0e)}}
+@media(min-width:1200px){#hart.mypic{right:calc(50vw - 560px + 4vw)}}
+#hart.wall{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-content:start;inset:-70px -50px auto;transform:rotate(-5deg)}#hart.wall img{aspect-ratio:2/3;height:auto;border-radius:4px}#hart.wall img:nth-child(n+17){display:none}
+#hero:has(.wall)::after{background:linear-gradient(#0b0b0e40,#0b0b0e00 24%,#0b0b0ed0 66%,#0b0b0e 90%)}
+@media(max-width:900px){#hart.wall{grid-template-columns:repeat(6,1fr)}}@media(max-width:600px){#hart.wall{grid-template-columns:repeat(4,1fr)}}
+</style>
 <script>
 {
 const TEXT={
@@ -1505,9 +1526,27 @@ async function shrink(file){const u=URL.createObjectURL(file);try{const im=new I
 const hash=x=>[...x].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7)>>>0;
 // Each issue frames its scene differently, so neighbours never match.
 const sk=x=>"s|"+x.s,pic=x=>pics.get(x.id)||pics.get(sk(x)); // an issue's own picture wins over its series picture
-const putPic=async(k,b)=>{await openPics;if(!pdb)throw 0;await px("readwrite",t=>t.put(b,k));if(pics.has(k))URL.revokeObjectURL(pics.get(k));pics.set(k,URL.createObjectURL(b))};
-const dropPic=async k=>{try{await px("readwrite",t=>t.delete(k))}catch{}if(pics.has(k))URL.revokeObjectURL(pics.get(k));pics.delete(k)};
+const putPic=async(k,b)=>{await openPics;if(!pdb)throw 0;await px("readwrite",t=>t.put(b,k));tints.delete(k);if(pics.has(k))URL.revokeObjectURL(pics.get(k));pics.set(k,URL.createObjectURL(b))};
+const dropPic=async k=>{try{await px("readwrite",t=>t.delete(k))}catch{}tints.delete(k);if(pics.has(k))URL.revokeObjectURL(pics.get(k));pics.delete(k)};
 const face=(x,big)=>pic(x)?`<img src="${pic(x)}" alt="">`:art(x.scene,x.t,hash(x.id)%9999,big?ALT[x.scene]:"",big?0:hash(x.id));
+
+/* ---- A cover's own colors: they tint the page and the edges in the box ---- */
+let tints=new Map();try{tints=new Map(JSON.parse(localStorage.getItem("longbox-tint")||"[]"))}catch{}
+const tkey=x=>pics.has(x.id)?x.id:pics.has(sk(x))?sk(x):"",tint=x=>tints.get(tkey(x));
+const hex=(L,C,h)=>{const A=C*Math.cos(h*Math.PI/180),B=C*Math.sin(h*Math.PI/180),l=(L+.3963*A+.2158*B)**3,m=(L-.1056*A-.0639*B)**3,s=(L-.0895*A-1.2915*B)**3;return"#"+[4.0767*l-3.3077*m+.2310*s,-1.2685*l+2.6098*m-.3413*s,-.0042*l-.7034*m+1.7076*s].map(v=>Math.round(255*Math.max(0,Math.min(1,v<=.0031308?12.92*v:1.055*Math.max(0,v)**(1/2.4)-.055))).toString(16).padStart(2,"0")).join("")};
+async function measure(k){if(tints.has(k))return;const im=new Image;im.src=pics.get(k);await im.decode();const c=document.createElement("canvas");c.width=24;c.height=36;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,24,36);const d=g.getImageData(0,0,24,36).data,H=new Array(24).fill(0);let tot=0;
+  const f=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;for(let i=0;i<d.length;i+=4){const R=f(d[i]),G=f(d[i+1]),B=f(d[i+2]),l=Math.cbrt(.4122*R+.5363*G+.0515*B),m=Math.cbrt(.2119*R+.6807*G+.1074*B),s=Math.cbrt(.0883*R+.2817*G+.63*B),A=1.978*l-2.4286*m+.4506*s,b=.0259*l+.7828*m-.8087*s,C=Math.hypot(A,b);if(C<.045)continue;tot+=C;H[((Math.atan2(b,A)*180/Math.PI+360)%360)/15|0]+=C}
+  const S=H.map((v,i)=>v+.6*(H[(i+1)%24]+H[(i+23)%24])),W=S.map((v,q)=>v*(q>=3&&q<=7?.3:1)),i=W.indexOf(Math.max(...W)),far=S.map((v,j)=>Math.min((i-j+24)%24,(j-i+24)%24)>=4?v:0),j=far.indexOf(Math.max(...far));
+  tints.set(k,[i*15+7,far[j]>S[i]*.22?j*15+7:i*15+7,Math.round(Math.min(1,tot/864/.07)*100)])}
+const keepTints=()=>{try{localStorage.setItem("longbox-tint",JSON.stringify([...tints]))}catch{}};
+// Measure the rest of this story's covers a few at a time, so the box fills with their real colors.
+let tinting=0;async function tintAll(o){const my=++tinting,l=build(o).map(tkey).filter(k=>k&&!tints.has(k));if(!l.length)return;for(let i=0;i<l.length;i++){if(my!==tinting)return;try{await measure(l[i])}catch{tints.set(l[i],[0,0,0])}if(i%12===11){await new Promise(k=>setTimeout(k,30));if(my===tinting&&!browse&&intro<0)box(o,shown,shown.findIndex(y=>y.id===at),curOf(o))}}keepTints();if(my===tinting&&!browse&&intro<0)box(o,shown,shown.findIndex(y=>y.id===at),curOf(o))}
+const edge=x=>{const t=tint(x);return t?hex(.56,.02+.13*t[2]/100,t[0]):FIELD[x.scene]};
+const VARS=["--bg","--ink","--a","--pat","color-scheme"];
+function wear(el,x){VARS.forEach(v=>el.style.removeProperty(v));const t=x&&tint(x);if(!t)return;const c=t[2]/100;el.style.setProperty("--bg",hex(.24,.015+.06*c,t[0]));el.style.setProperty("--ink",hex(.97,.012,t[0]));el.style.setProperty("--a",hex(.84,.03+.11*c,t[1]));el.style.setProperty("--pat","none");el.style.setProperty("color-scheme","dark")}
+// The cover that stands for a whole story.
+const STAR1={hickman:"Fantastic Four #570",daredevil:"Daredevil #168","infinity-gauntlet":"Infinity Gauntlet #1","house-of-m":"House of M #1",annihilation:"Annihilation #6","planet-hulk":"Incredible Hulk #100","civil-war":"Civil War #1","world-war-hulk":"World War Hulk #1","avengers-vs-x-men":"Avengers vs. X-Men #1",infinity:"Infinity #1","secret-wars":"Secret Wars #1"};
+const keyPic=o=>{if(pics.has("o|"+o.id))return pics.get("o|"+o.id);if(!pics.size)return"";const a=build(o),x=a.find(y=>nm(y)===STAR1[o.id]&&pic(y))||(o.mine||STAR1[o.id]?a.find(y=>y.tier===0&&pic(y)):[a.find(y=>y.tier===0)].find(y=>y&&pic(y)));return x?pic(x):""};
 
 /* ---- Reading logic ---- */
 let oid="",first=true;
@@ -1524,14 +1563,15 @@ const GLYPH={"ultimate-spider-man":G('<path d="M20 3V37M3 20H37M8 8L32 32M32 8L8
 const glyph=o=>GLYPH[o.id]||G(ci(20,20,17)+'<path d="M3 20H37"/>');
 const FACE={"ultimate-spider-man":"Bungee","ultimate-spider-man-2024":"Racing Sans One","kravens-last-hunt":"Alfa Slab One","waid-fantastic-four":"Jost","doctor-doom":"Cinzel","brubaker-captain-america":"Saira Stencil One","aaron-thor":"Germania One","immortal-hulk":"Londrina Solid",sentry:"Limelight","x-men":"Bowlby One","x-men-side":"Londrina Solid",hickman:"Jost",daredevil:"Alfa Slab One","infinity-gauntlet":"Bungee","house-of-m":"Limelight",annihilation:"Audiowide","planet-hulk":"Cinzel","civil-war":"Saira Stencil One","world-war-hulk":"Londrina Solid","avengers-vs-x-men":"Racing Sans One",infinity:"Michroma","secret-wars":"Germania One"};
 const face2=o=>FACE[o.id]?`font-family:'${FACE[o.id]}',Archivo,Arial,sans-serif;font-stretch:100%;font-weight:${{Jost:700,Cinzel:900,"Londrina Solid":900}[FACE[o.id]]||400}`:"";
-const cover=o=>pics.has("o|"+o.id)?`<img src="${pics.get("o|"+o.id)}" alt="">`:art(o.parts[0][2],.6,7);
+const cover=o=>keyPic(o)?`<img src="${keyPic(o)}" alt="">`:art(o.parts[0][2],.6,7);
 const coverScene=o=>o.parts[0][2],thick=n=>Math.round(52+Math.sqrt(n)*2.1);
 function spine(o,i){const[d,n]=stat(o),k=coverScene(o),N=build(o).length,size=34;
   const F=fin(o);return`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${F?", finished":d?`, ${d} read`:""}">${d&&!F?'<em class="rib"></em>':""}<span class="in"><span class="band">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></button>`}
 function shelf(){
   const all=orders(),o=all.find(y=>y.id===st.last),x=o&&curOf(o),y=x||null,read=Object.keys(st.done).length;
   const k=y?y.scene:5,[d,n]=o?stat(o):[0,0];
-  $("hero").style.setProperty("--f",FIELD[k]);$("hart").innerHTML=y?face(y,1):art(5,.55,3,ALT[5]);$("hart").className=y&&pic(y)?"mypic":"";
+  const own=y&&pic(y),W=own||y?[]:[...new Set([...all.map(keyPic),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length*.6|0]):""}),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length-1]):""})])].filter(Boolean);$("hero").style.setProperty("--f",FIELD[k]);$("hart").className=own?"mypic":W.length>5?"wall":"";wear($("hero"),own?y:0);if(own&&!tint(y))measure(tkey(y)).then(()=>{keepTints();if(!oid)wear($("hero"),y)},()=>{});
+  $("hart").innerHTML=own?`<img src="${own}" alt="">`:y?face(y,1):W.length>5?W.slice(0,24).map(u=>`<img src="${u}" alt="">`).join(""):art(5,.55,3,ALT[5]);
   $("hsmall").textContent=y?`Keep reading ${o.name}`:"Pick a book off the shelf";$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hgo").hidden=!y;$("hgo").textContent="Continue";
   $("tally").textContent=y?`${d} of ${n} read in this story${read>d?`, ${read} overall`:""}`:"It always knows what comes next.";
   const put=(id,l,x="")=>{$(id).innerHTML=l.map(spine).join("")+x};put("events",LIB.filter(z=>!z.run));put("heroes",LIB.filter(z=>z.run===2));put("runs",[...LIB.filter(z=>z.run===1),...all.filter(z=>z.mine)],'<button class="spine blank" id="addbook" style="--w:64px;--h:-9px"><span class="in"><b style="font-size:24px">Add your own</b><span class="gl">+</span></span></button>');journal();fit();
@@ -1548,7 +1588,7 @@ async function pull(id,btn){
   S.style.setProperty("--f",FIELD[k]);{const q=document.createElement("i");q.className=look(o,x?x.k:0);q.style.cssText="position:absolute;visibility:hidden";if(!q.className)q.style.background="light-dark(#fff,#141414)";document.documentElement.append(q);S.style.setProperty("--pg",getComputedStyle(q).backgroundColor);q.remove()}$("sart").innerHTML=cover(o);$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
   const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>${fin(o)>1e12?`<div><b>${day(fin(o))}</b>finished</div>`:""}`;
   $("sopen").textContent=!x?"Open":d?`Continue at ${nm(x)}`:"Start reading";
-  $("front").innerHTML=`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`;
+  $("front").className=keyPic(o)?"real":"";$("sart").className=keyPic(o)?"blur":"";$("front").innerHTML=`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`;
   S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=btn.offsetWidth*H/h0;$("bk3").style.setProperty("--d",D+"px");
   $("side").innerHTML=`<div style="width:${btn.offsetWidth}px;height:${h0}px;transform:scale(${H/h0});transform-origin:0 0;--f:${FIELD[k]}" class="spine flat">${btn.querySelector(".in").outerHTML}</div>`;
   $("bk3").getAnimations().forEach(a=>a.cancel());$("front").getAnimations().forEach(a=>a.cancel());
@@ -1571,9 +1611,9 @@ const day=v=>new Date(v).toLocaleDateString(undefined,{month:"short",day:"numeri
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.5l-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg>',rated=n=>n?`<span class="strs" role="img" aria-label="${n} of 5 stars">${STAR.repeat(n)}</span>`:"";
 /* The opening page of a part, like the first pages of a collected edition. */
 function opening(o,v){const k=intro,g=pageOf(o,k),many=o.parts.length>1,L=v.filter(y=>y.k===k),d=L.filter(y=>st.done[y.id]).length,c=curOf(o),here=c&&c.k===k,f=here?c:L.find(y=>!st.done[y.id])||L[0];
-  $("iart").style.setProperty("--f",FIELD[o.parts[k][2]]);$("iart").innerHTML=many?art(o.parts[k][2],.6,7,ALT[o.parts[k][2]]):cover(o);
-  const S=new Map();L.forEach(y=>{const e=S.get(y.s)||{n:0,d:0,t:y.tier,x:y};e.n++;if(st.done[y.id])e.d++;e.t=Math.min(e.t,y.tier);S.set(y.s,e)});
-  const row=([n,e])=>`<button data-i="${esc(e.x.id)}"><span class="th" style="background:${FIELD[e.x.scene]}">${pics.has("s|"+n)?`<img src="${pics.get("s|"+n)}" alt="">`:art(e.x.scene,.6,hash(n)%999,"",hash(n))}</span><span><b>${esc(n)}</b>${esc(about(o.parts[k][2],n))}</span><em>${e.d?e.d+" of "+e.n:e.n}</em></button>`,A=[...S],main=A.filter(q=>q[1].t<2).sort((a,b)=>a[1].t-b[1].t),ties=A.filter(q=>q[1].t===2);
+  $("iart").style.setProperty("--f",FIELD[o.parts[k][2]]);{const P=[...new Set([...L.filter(y=>y.tier===0),...L].map(pic).filter(Boolean))],st4=[0,.33,.66,.95].map(q=>P[Math.floor(q*P.length)]).filter((u,q,z)=>u&&z.indexOf(u)===q);$("iart").className=P.length?"real":"";if(P.length)$("iart").innerHTML=(many?st4:[keyPic(o),...st4.filter(u=>u!==keyPic(o))].slice(0,4)).map(u=>`<img src="${u}" alt="">`).join("");else $("iart").innerHTML=many?art(o.parts[k][2],.6,7,ALT[o.parts[k][2]]):cover(o)}
+  const S=new Map();L.forEach(y=>{const e=S.get(y.s)||{n:0,d:0,t:y.tier,x:y};e.n++;e.u||=pic(y);if(st.done[y.id])e.d++;e.t=Math.min(e.t,y.tier);S.set(y.s,e)});
+  const row=([n,e])=>`<button data-i="${esc(e.x.id)}"><span class="th" style="background:${FIELD[e.x.scene]}">${e.u?`<img src="${e.u}" alt="">`:art(e.x.scene,.6,hash(n)%999,"",hash(n))}</span><span><b>${esc(n)}</b>${esc(about(o.parts[k][2],n))}</span><em>${e.d?e.d+" of "+e.n:e.n}</em></button>`,A=[...S],main=A.filter(q=>q[1].t<2).sort((a,b)=>a[1].t-b[1].t),ties=A.filter(q=>q[1].t===2);
   const h=Math.round(L.length/4);
   $("ibody").innerHTML=`<p class="ino">${many?`Part ${k+1} of ${o.parts.length} in ${esc(o.name)}`:esc(o.years)}</p><h1 class="ttl" tabindex="-1">${esc(o.parts[k][0])}</h1><p class="lead">${esc(g.t)}</p><p>${esc(g.b)}</p>
 <button class="solid igo" data-f="${esc(f?.id||"")}">${f?(d?"Continue with ":"Start with ")+esc(nm(f)):"Open the box"}</button>
@@ -1584,7 +1624,7 @@ ${many?`<h2>The whole run</h2><div class="toc">${o.parts.map(([q],j)=>{const w=v
 /* Reading history */
 const byId=id=>{for(const o of orders()){const x=build(o).find(y=>y.id===id);if(x)return[o,x]}return null};
 const fin=o=>{const[d,n,v]=stat(o);return n&&d===n?Math.max(...v.map(y=>st.done[y.id])):0};
-function journal(){const e=Object.entries(st.done).filter(q=>q[1]>1e12).sort((a,b)=>b[1]-a[1]),J=$("journal"),total=Object.keys(st.done).length;
+function journal(){const e=Object.entries(st.done).filter(q=>q[1]>1e12).sort((a,b)=>b[1]-a[1]),J=$("journal"),total=Object.keys(st.done).length;J.hidden=!total;
   const t0=new Date;t0.setHours(0,0,0,0);const days=[...Array(7)].map((_,i)=>{const a=new Date(t0);a.setDate(a.getDate()-6+i);const b=new Date(a);b.setDate(b.getDate()+1);return{a,l:e.filter(q=>q[1]>=+a&&q[1]<+b)}}),wk=days.reduce((n,q)=>n+q.l.length,0);
   const f=LIB.concat(orders().filter(o=>o.mine)).map(o=>[o,fin(o)]).filter(q=>q[1]);
   J.innerHTML=`<h2>Your reading</h2><div class="jn"><div class="wk" ${e.length?"":"hidden"} role="img" aria-label="${wk} read in the last 7 days">${days.map(({a,l},i)=>`<div><span>${l.length||""}</span><i>${l.slice(0,11).reverse().map(q=>`<u style="background:${FIELD[byId(q[0])?.[1].scene??0]}"></u>`).join("")}</i><b>${i===6?"Today":a.toLocaleDateString(undefined,{weekday:"short"})}</b></div>`).join("")}</div>
@@ -1598,7 +1638,7 @@ function read(){
   const o=ord(),a=build(o),[d,total,v]=stat(o),c=curOf(o);shown=v;
   let i=v.findIndex(y=>y.id===at);if(i<0){i=c?v.indexOf(c):v.length-1;at=v[i]?.id||""}
   const x=v[i],n=c&&after(o,a.indexOf(c),c),mineNow=x===c,done=x&&!!st.done[x.id],many=o.parts.length>1;
-  $("read").className=browse?(oneLook(o)?look(o):""):look(o,x?.k||0);$("read").style.setProperty("--f",FIELD[x?x.scene:0]);const op=intro>=0&&!!pageOf(o,intro);if(op)$("read").className=look(o,intro);$("deckv").hidden=browse||op;$("side2").hidden=!browse||op;$("intro").hidden=!op;$("aboutb").hidden=!pageOf(o,0);if(op){opening(o,v);return}
+  $("read").className=browse?(oneLook(o)?look(o):""):look(o,x?.k||0);$("read").style.setProperty("--f",FIELD[x?x.scene:0]);const op=intro>=0&&!!pageOf(o,intro),px1=!browse&&!op&&x&&pic(x);if(!px1||tint(x)||!$("read").style.getPropertyValue("--bg"))wear($("read"),px1?x:0);if(px1&&!tint(x))measure(tkey(x)).then(()=>{if(at===x.id&&!browse&&intro<0&&oid===o.id)read()},()=>{});if(!browse&&!op&&tintOf!==o.id+pics.size&&pics.size){tintOf=o.id+pics.size;setTimeout(()=>tintAll(o),700)}if(op)$("read").className=look(o,intro);$("read").classList.toggle("lit",px1||(browse||op)&&a.some(pic));$("deckv").hidden=browse||op;$("side2").hidden=!browse||op;$("intro").hidden=!op;$("aboutb").hidden=!pageOf(o,0);if(op){opening(o,v);return}
   $("title").textContent=o.name;$("part").textContent=x&&many?`Part ${x.k+1} of ${o.parts.length}, ${x.p}`:o.mine?"Your list":o.years;
   for(const e of document.querySelectorAll(".cnt"))e.textContent=`${d} of ${total} read`;
   $("undo").hidden=!hist.length;
@@ -1640,20 +1680,20 @@ function place(e,d){const q=Math.max(0,Math.min(d,5));e.style.zIndex=d<0?60:50-d
 /* The slider is the box itself: one edge per issue, a numbered tab where each part starts. */
 function box(o,v,i,c){const C=$("cv"),W=C.clientWidth,H=C.clientHeight;if(!W)return;const R=Math.min(2,devicePixelRatio||1);if(C.width!==W*R){C.width=W*R;C.height=H*R}const g=C.getContext("2d");g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
   const cs=getComputedStyle($("read")),ink=cs.color,N=v.length,w=(W-16)/N,X=k=>8+k*w,top=24,bot=H-19;
-  v.forEach((x,k)=>{g.globalAlpha=st.done[x.id]?.34:1;g.fillStyle=FIELD[x.scene];const h=((k*7)%5)*1.1;g.fillRect(X(k),top+6+h,Math.max(.7,w-(w>3?1:0)),bot-top)});
+  v.forEach((x,k)=>{g.globalAlpha=st.done[x.id]?.34:1;g.fillStyle=edge(x);const h=((k*7)%5)*1.1;g.fillRect(X(k),top+6+h,Math.max(.7,w-(w>3?1:0)),bot-top)});
   g.globalAlpha=1;g.strokeStyle="#ffffff55";g.lineWidth=1;if(w>3)v.forEach((x,k)=>{g.beginPath();g.moveTo(X(k)+.5,top+7+((k*7)%5)*1.1);g.lineTo(X(k)+.5,bot);g.stroke()});
   if(o.parts.length>1){let last=-99;g.font="600 13px Jost,Arial,sans-serif";g.textAlign="center";o.parts.forEach((q,k)=>{const f=v.findIndex(y=>y.k===k);if(f<0)return;const tx=Math.max(X(f),last+17);last=tx;const on=v[i]?.k===k;g.fillStyle=on?ink:"#e9dcc0";g.beginPath();g.roundRect(tx,5,16,24,[4,4,0,0]);g.fill();g.fillStyle=on?cs.backgroundColor:"#3a2c14";g.fillText(k+1,tx+8,20)})}
   const y0=bot-12;g.fillStyle="#efe7d6";g.beginPath();g.roundRect(0,y0,W,H-y0,[2,2,8,8]);g.fill();g.fillStyle="#0000001c";g.fillRect(0,y0,W,2);
   if(c){const k=v.indexOf(c);g.fillStyle="#d22336";g.beginPath();g.moveTo(X(k)+w/2-5,y0);g.lineTo(X(k)+w/2+5,y0);g.lineTo(X(k)+w/2+5,y0+15);g.lineTo(X(k)+w/2,y0+10);g.lineTo(X(k)+w/2-5,y0+15);g.fill()}
-  if(i>=0){const m=X(i)+w/2,q=Math.max(9,w);g.fillStyle=cs.backgroundColor;g.fillRect(m-q/2-2.5,top-10,q+5,y0-top+10);g.fillStyle=FIELD[v[i].scene];g.fillRect(m-q/2,top-8,q,y0-top+8);g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(m-q/2,top-8,q,y0-top+8)}
+  if(i>=0){const m=X(i)+w/2,q=Math.max(9,w);g.fillStyle=cs.backgroundColor;g.fillRect(m-q/2-2.5,top-10,q+5,y0-top+10);g.fillStyle=edge(v[i]);g.fillRect(m-q/2,top-8,q,y0-top+8);g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(m-q/2,top-8,q,y0-top+8)}
   $("rng").max=N-1;$("rng").value=i;$("rng").setAttribute("aria-valuetext",v[i]?nm(v[i]):"")}
-let drawn="",eye;
+let drawn="",eye;let tintOf="";
 const tile=y=>`<div class="cell"><u></u><button class="box" data-i="${esc(y.id)}" style="--f:${FIELD[y.scene]}"><div></div><span><i>${esc(y.s)}</i>${y.n?`<b>#${esc(y.n)}${y.tier?`<em>${y.tier===1?"Extra":ord()?.opt?"Optional":"Tie-in"}</em>`:""}</b>`:""}</span></button></div>`;
 const gate=(id,l)=>{const o=LIB.find(y=>y.id===id);return o?`<div class="cell"><u></u><button class="box gate" data-o="${id}" style="--f:${FIELD[o.parts[0][2]]}"><div>${art(o.parts[0][2],.6,7)}</div><span>${l}<b>${esc(o.name)}</b></span></button></div>`:""};
 function trail(o,a,v,x){
   const q=$("find").value.trim().toLowerCase().replace(/#/g,""),ab=ABOUT[o.id]||[],key=[o.id,st.mode[o.id],st.skip[o.id],q,a.length].join("~"),fresh=key!==drawn,L=$("list");
   if(fresh){
-    drawn=key;
+    drawn=key;L.classList.toggle("covers",a.some(pic));
     if(q){const w=q.split(/\s+/),hit=a.filter(y=>{const h=y.s.toLowerCase();return w.every(z=>/^[\d.]+$/.test(z)?y.n===z||y.s.split(" ").includes(z):h.includes(z))});
       L.innerHTML=`<p class="hits">${hit.length?`${hit.length} ${hit.length===1?"match":"matches"}${hit.length>60?", showing the first 60":""}`:"No issue matches that."}</p><div class="trail loose">${hit.slice(0,60).map(tile).join("")}</div>`}
     else{const many=o.parts.length>1;L.innerHTML=o.parts.map(([p],k)=>{const r=v.filter(y=>y.k===k);if(!r.length)return"";const t=`<div class="trail">${k===0&&ab[2]?gate(ab[2],"Read before"):""}${r.map(tile).join("")}${k===o.parts.length-1&&ab[3]?gate(ab[3],"Read after"):""}</div>`;
