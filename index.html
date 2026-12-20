@@ -62,20 +62,9 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 </style>
 <div id="splash"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></div>
 <div id="shelf">
-<header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><div id="hart"></div><div class="w"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><p id="tally"></p><button id="hgo">Continue</button></div></header>
-<div class="w case"><div class="duo"><div><h2>Big runs and your own lists</h2><div class="shelfrow" id="runs"></div></div><section id="journal"></section></div><h2>Favorite heroes</h2><div class="shelfrow" id="heroes"></div><h2>Events, oldest first</h2><div class="shelfrow" id="events"></div></div>
-<div class="w" id="tools">
-<details id="add"><summary>Add your own order</summary>
-<form id="form"><label for="lname">Name<input id="lname" autocomplete="off" placeholder="Immortal Hulk"></label>
-<label for="ltext">Issues, in reading order<textarea id="ltext" rows="8" placeholder="Immortal Hulk #1-5&#10;Avengers #684&#10;Immortal Hulk #6-10"></textarea></label>
-<p class="note" style="margin:0">One per line. Ranges like #1-5 work. To make an issue open directly, paste its Marvel Comics app viewer link after the number.</p>
-<p class="msg" id="lmsg" role="status"></p><div><button class="solid" id="save">Add to my shelf</button></div></form></details>
-<details id="move"><summary>Move to another device</summary><p class="note">Copy the code here, then paste it on the other device and tap Use code. That replaces the progress saved there.</p>
-<div><button class="solid" id="copy">Copy my code</button><input id="code" aria-label="Progress code" placeholder="Paste a code" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="solid" id="use">Use code</button></div><p class="msg" id="msg" role="status"></p>
-<p class="note">Pictures travel separately, as one file.</p><div><button class="solid" id="psave">Save my pictures to a file</button><button class="solid" id="pload">Load a picture file</button><input type="file" id="pfile" accept=".json,application/json" hidden></div><p class="msg" id="pmsg" role="status"></p></details>
-<label id="appL" for="inapp" style="margin-top:14px"><input type="checkbox" id="inapp">Open issues in the Marvel app</label>
-<p class="note"><span id="sync">Your progress is saved on this device.</span> Reading needs a Marvel Comics subscription. The drawn art is original to this page. Pictures you add stay on this device.</p>
-</div></div>
+<header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.600a3.400 3.400 0 100 6.800 3.400 3.400 0 000-6.800zM10.300 3h3.400l.5 2.500 1.700.9 2.400-.9 1.700 2.900-1.900 1.700v1.800l1.900 1.700-1.700 2.900-2.400-.9-1.700.9-.5 2.500h-3.400l-.5-2.500-1.700-.9-2.400.9L4 13.600l1.900-1.700v-1.800L4 8.400l1.700-2.900 2.400.9 1.700-.9z" transform="translate(0 1)"/></svg></button><div id="hart"></div><div class="w"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><p id="tally"></p><button id="hgo">Continue</button></div></header>
+<div class="w case"><h2>Big runs</h2><div class="shelfrow" id="runs"></div><h2>Heroes</h2><div class="shelfrow" id="heroes"></div><h2>Events</h2><div class="shelfrow" id="events"></div><section id="journal"></section></div>
+</div>
 <style>
 #stage{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#0b0b0e;color:#f4f4f1;overflow:hidden auto;color-scheme:dark}
 #stage::backdrop{background:#0b0b0e00}
@@ -99,8 +88,20 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}@keyframes dim{from{opacity:0}}@keyframes ground{from{background:#0b0b0e00}}@keyframes toPage{to{background:var(--pg,#fff)}}
 @media(min-width:740px){#sgrid{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center}#bk{--bh:min(60vh,520px)}}
 </style>
+<dialog id="setd" aria-labelledby="seth"><header><h2 id="seth">Settings</h2><button id="setx" aria-label="Close">×</button></header><div class="w" id="tools">
+<details id="add"><summary>Add your own order</summary>
+<form id="form"><label for="lname">Name<input id="lname" autocomplete="off" placeholder="Immortal Hulk"></label>
+<label for="ltext">Issues, in reading order<textarea id="ltext" rows="8" placeholder="Immortal Hulk #1-5&#10;Avengers #684&#10;Immortal Hulk #6-10"></textarea></label>
+<p class="note" style="margin:0">One per line. Ranges like #1-5 work. To make an issue open directly, paste its Marvel Comics app viewer link after the number.</p>
+<p class="msg" id="lmsg" role="status"></p><div><button class="solid" id="save">Add to my shelf</button></div></form></details>
+<details id="move"><summary>Move to another device</summary><p class="note">Copy the code here, then paste it on the other device and tap Use code. That replaces the progress saved there.</p>
+<div><button class="solid" id="copy">Copy my code</button><input id="code" aria-label="Progress code" placeholder="Paste a code" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="solid" id="use">Use code</button></div><p class="msg" id="msg" role="status"></p>
+<p class="note">Pictures travel separately, as one file.</p><div><button class="solid" id="psave">Save my pictures to a file</button><button class="solid" id="pload">Load a picture file</button><input type="file" id="pfile" accept=".json,application/json" hidden></div><p class="msg" id="pmsg" role="status"></p></details>
+<label id="appL" for="inapp" style="margin-top:14px"><input type="checkbox" id="inapp">Open issues in the Marvel app</label>
+<p class="note"><span id="sync">Your progress is saved on this device.</span> Reading needs a Marvel Comics subscription. The drawn art is original to this page. Pictures you add stay on this device.</p>
+</div></dialog>
 <dialog id="stage" aria-labelledby="sname"><div id="sart"></div><button id="sback"><svg viewBox="0 0 20 20" style="width:18px" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Put it back</button>
-<div id="sgrid"><div id="bk"><div id="bk3"><div id="side"></div><div id="page"></div><div id="front"></div></div></div><div id="sinfo"><p id="sname"></p><p id="spitch"></p><div id="sfacts"></div><button id="sopen"></button><div id="scb"><button id="scov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/></svg><span id="scovL"></span></button><button id="sdrop" hidden>Take mine off</button></div><p id="stip">Or copy a picture from anywhere and press <b>Ctrl+V</b> here.</p><p id="smsg" role="status"></p><input type="file" id="sfile" accept="image/*" hidden></div></div></dialog>
+<div id="sgrid"><div id="bk"><div id="bk3"><div id="side"></div><div id="page"></div><div id="front"></div></div></div><div id="sinfo"><p id="sname"></p><p id="spitch"></p><div id="sfacts"></div><button id="sopen"></button><div id="sabout"></div><div id="scb"><button id="scov"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/></svg><span id="scovL"></span></button><button id="sdrop" hidden>Take mine off</button></div><p id="stip">Or copy a picture from anywhere and press <b>Ctrl+V</b> here.</p><p id="smsg" role="status"></p><input type="file" id="sfile" accept="image/*" hidden></div></div></dialog>
 <style>
 #read{animation:fade .4s;color:var(--ink);background:var(--pat) var(--bg)}
 #read,[class*=th-]{--rail:color-mix(in srgb,var(--ink) 34%,var(--bg))}:where(#read){--a:light-dark(var(--f),color-mix(in oklab,var(--f),white 48%))}
@@ -196,23 +197,12 @@ section[data-p]{scroll-margin-top:8px}
 @media(min-width:740px){#side2{--sp:30px}}
 </style>
 <div id="read" hidden>
-<div id="deckv">
-<header class="top"><button id="back" aria-label="Bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M5 20V5h4v15M9 20V8h4v12M13.800 8.800l3.700-1L21 19.300"/></svg></button><div class="where"><b id="title"></b><span id="part"></span></div><button id="aboutb" aria-label="About this story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 6.5 4.3 3 4.8v13.6c3.5-.5 7 0 9 1.7 2-1.7 5.500-2.200 9-1.700V4.800c-3.500-.5-7 0-9 1.700zM12 6.500V20"/></svg></button><button id="mapb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Browse</button></header>
-<div id="deck"></div>
-<div id="info"><p id="line"><span id="name"></span> <span id="num"></span></p><p id="why"></p><p id="sub" role="status"></p>
-<button id="spot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2"/></svg><span id="spotL"></span></button>
-<div class="ctl"><button id="pv" aria-label="Previous issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><a id="go" rel="noopener"></a><button id="nx" aria-label="Next issue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
-<div class="acts3"><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span id="skipL"></span></button><button id="picb" aria-label="Change the picture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/></svg><span>Picture</span></button><button id="moreb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></button><button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2"/></svg><span>Undo</span></button></div><p id="findc" hidden>Find this cover on <a id="fmet" target="_blank" rel="noopener">Metron</a> or <a id="fgcd" target="_blank" rel="noopener">Comics.org</a></p><label id="chainL" for="chain" hidden><input type="checkbox" id="chain">After I paste, open the next one for me</label><div id="soon"></div></div>
-<div id="scrub"><div id="bub" hidden></div><canvas id="cv"></canvas><input id="rng" type="range" min="0" step="1" aria-label="Jump through the box" class="vh"><p class="cnt"></p></div>
-</div>
-<main id="intro" hidden><div id="iart"></div><header class="top"><button id="iback" aria-label="Bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M5 20V5h4v15M9 20V8h4v12M13.800 8.800l3.700-1L21 19.300"/></svg></button><i style="flex:1"></i><button id="iclose">Go to the box</button></header><div id="ibody"></div></main>
-<main id="side2" hidden><header class="top"><button id="mapx" aria-label="Back to the box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="where"><b>Browse</b><span class="cnt"></span></div><button id="gopen">Add pictures</button></header>
-<p id="pitch"></p>
-<div id="mode" role="group" aria-label="What to read"></div><div id="skipped" hidden></div>
-<input id="find" type="search" aria-label="Find an issue" placeholder="Find an issue, like Avengers 34" autocomplete="off">
-<div id="parts" hidden></div>
+<main id="side2"><header class="top"><button id="mapx" aria-label="Bookshelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500h18M5 20V5h4v15M9 20V8h4v12M13.800 8.800l3.700-1L21 19.300"/></svg></button><div class="where"><b id="sttl"></b></div></header>
+<section id="next"><div id="rack" role="group" aria-label="Issues in order. Use the arrow keys to move."></div><div id="now"></div><p id="sub" role="status"></p><div id="finds" hidden><p id="findc">Find this cover on <a id="fmet" target="_blank" rel="noopener">Metron</a> or <a id="fgcd" target="_blank" rel="noopener">Comics.org</a>, copy it, then press Ctrl+V</p><label id="chainL" for="chain"><input type="checkbox" id="chain">After I paste, open the next one for me</label></div></section><button id="jump" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Jump to current issue</button>
+<div class="bar"><div id="mode" role="group" aria-label="What to read"></div><input id="find" type="search" aria-label="Find an issue" placeholder="Find an issue, like Avengers 34" autocomplete="off"></div><div id="skipped" hidden></div>
 <div id="list"></div>
-<p class="note" style="margin-top:24px">Tap any comic to flip to it. <span id="src"></span></p>
+<p class="note" style="margin-top:24px">Tap any comic to see it up close. <span id="src"></span></p>
+<div class="minor"><button id="gopen">Add pictures</button></div>
 <div class="minor" id="own" hidden><button id="edit">Edit this list</button><button id="del">Delete this list</button></div>
 </main></div>
 <style>
@@ -291,7 +281,7 @@ section[data-p]{scroll-margin-top:8px}
 <dialog id="ratebox" aria-labelledby="rname"><h2 id="rname" tabindex="-1" autofocus></h2><p id="rwhen"></p><div id="rstars" role="group" aria-label="Your rating"></div><label for="rnote">A note to yourself</label><textarea id="rnote" rows="2" maxlength="240" placeholder="What stuck with you?"></textarea><button class="solid" id="rdone">Done</button></dialog>
 <dialog id="gal" aria-labelledby="gh"><header><h2 id="gh" tabindex="-1" autofocus>Add pictures</h2><p id="gsum"></p><p class="pst">Copy a cover from anywhere, then press <b>Ctrl+V</b> here. It goes on the highlighted series and moves to the next one. Click a different series to switch.</p><p class="tch">One picture covers a whole series. Tap one to add its picture.</p><details class="many"><summary>Add a folder of covers</summary><p>Name each file after its series, like Avengers.jpg. Avengers 12.jpg goes on just that issue.</p><div class="gb"><button id="gall">Add them all</button><button id="gnames">Copy the names</button></div></details><p id="gmsg" role="status"></p><button id="gx" aria-label="Close">×</button></header><div id="grows"></div><input type="file" id="gfile" accept="image/*" multiple hidden></dialog>
 <dialog id="pop" aria-labelledby="cname"><button id="cx" aria-label="Close">×</button><div id="cart"></div><button id="cedit" aria-label="Change the picture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16"/><path d="M2.5 17l6-6 5 5 3-3 5 5"/><circle cx="16" cy="8.5" r="1.6"/></svg></button><div class="in"><p id="cname" tabindex="-1" autofocus></p><p id="ctier"></p><a id="cread" rel="noopener"></a>
-<div id="cmain" class="tiles"><button id="cstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.5L18 13H6"/></svg><span>Start here</span></button><button id="cdone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span id="cdoneL"></span></button><button id="cprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 13l4.5 4.5L15 8M10.5 16l1.5 1.5L22.5 7"/></svg><span>Read up to here</span></button></div><div id="clinks"><button id="rateb">Rate it or add a note</button><button id="series"></button><a id="web" target="_blank" rel="noopener">Open in browser instead</a></div>
+<div id="cmain" class="tiles"><button id="cstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4.5L18 13H6"/></svg><span>Start here</span></button><button id="cdone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg><span id="cdoneL"></span></button><button id="cprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 13l4.5 4.5L15 8M10.5 16l1.5 1.5L22.5 7"/></svg><span>Read up to here</span></button></div><div id="clinks"><button id="rateb">Rate it or add a note</button><button id="picl">Change the cover</button><button id="series"></button><a id="web" target="_blank" rel="noopener">Open in browser instead</a></div>
 <div id="cpics" hidden><p style="margin:2px 0 4px;color:var(--soft)">Use a picture for</p><button id="cpic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18"/></svg><span id="cpicL"></span></button><button id="cser"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="10" height="15"/><path d="M7 6V3h13v15h-7"/></svg><span id="cserL"></span></button><button id="cbatch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="8" height="12"/><path d="M13 12h8M17.5 8l4 4-4 4"/></svg><span>A whole batch, starting here<small>They go on in the order you saved them.</small></span></button><button id="cdel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg><span id="cdelL"></span></button><button id="cback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg><span>Back</span></button></div>
 <p class="msg" id="cmsg" role="status" style="margin-bottom:0"></p><input type="file" id="file" accept="image/*" hidden><input type="file" id="files" accept="image/*" multiple hidden></div></dialog>
 <style>
@@ -326,6 +316,84 @@ section[data-p]{scroll-margin-top:8px}
 .cv img{object-position:50% 20%}.band.mine img{object-position:50% 18%}
 #scb{display:flex;gap:8px;margin-top:10px}#scb button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid #5a5a62;padding:0 16px;font-weight:500}#scov{flex:1}#scb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 #stip{display:none;margin:10px 0 0;color:#b4b4ba;font-size:16px}#stip b{color:#fff;font-weight:600}#smsg{margin:8px 0 0;font-size:16px}#smsg:empty{display:none}@media(hover:hover) and (pointer:fine){#stip{display:block}}
+</style>
+<style>
+/* One page per story */
+#side2{display:block!important;max-width:1120px!important;--sp:max(16px,4vw)!important}#side2[hidden]{display:none!important}#side2 .where b{font-size:18px}
+#next{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;padding:14px 0 34px}
+.nxc{display:block;aspect-ratio:2/3;width:100%;border-radius:5px;overflow:hidden;box-shadow:0 16px 50px #0009;position:relative}.nxc img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}#read .nxc svg,#read .ths svg{width:100%;height:100%;fill:#000;stroke:none;stroke-width:initial}
+.eb{margin:0;color:var(--a);font-size:17px;font-weight:500}.nxt h1{font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(clamp(32px,5.4vw,58px)*var(--fs));line-height:1.04;margin:6px 0 10px;text-wrap:balance;overflow-wrap:break-word}.nxt h1:focus{outline:0}.nxt h1 span{white-space:nowrap}
+.yy:empty{display:none}.yy:empty+#ngo{margin-top:18px}.yy{margin:0 0 20px;font-size:18px;line-height:1.4;color:var(--soft);max-width:34em}.yy b{color:var(--ink);font-weight:600}
+#ngo{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:60px;border-radius:14px;font-size:20px;font-weight:600;line-height:1.15;padding:8px 18px;max-width:460px}
+.nxb{display:flex;gap:26px;min-height:48px;margin-top:4px}.nxb>*{min-height:48px;display:flex;align-items:center;font-size:17px;font-weight:500;color:inherit;text-decoration:underline;text-decoration-color:var(--rail);text-underline-offset:5px}
+.pr{display:flex;align-items:center;gap:14px;margin-top:12px;max-width:460px;font-size:16px;color:var(--soft)}.pr i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.pr u{display:block;height:100%;background:var(--a)}
+#gist{border-top:1px solid var(--line);padding:26px 0 8px}.ld{margin:4px 0 22px;font-size:clamp(22px,3vw,28px);line-height:1.3;max-width:28em;text-wrap:pretty}
+#gist dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 30px}#gist dt{font-size:16px;color:var(--soft)}#gist dd{font-size:17px;line-height:1.4}
+#gist summary{min-height:56px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rail);text-underline-offset:5px;list-style:none}#gist summary::-webkit-details-marker{display:none}#gist details p{margin:0 0 18px;font-size:18px;max-width:38em;text-wrap:pretty}#gist details dl{padding-bottom:22px}
+.bar{display:flex;gap:12px;margin:22px 0 6px;align-items:stretch}#side2 #mode{flex:1;margin:0!important;min-height:48px}#side2 #find{flex:1;min-height:48px}
+#list section[data-p]{margin:0;padding:0;background:none;border-top:1px solid var(--line)}#list section:last-child{border-bottom:1px solid var(--line)}#list h2{margin:0;font:inherit}
+.ph{display:flex;align-items:center;gap:16px;width:100%;min-height:92px;padding:12px 0}.ph>b{font-family:var(--face);font-weight:var(--fw);font-size:calc(34px*var(--fs));line-height:1;width:34px;flex:none;color:var(--a)}.ph>span:nth-child(2){flex:1;font-size:21px;font-weight:600;line-height:1.2}.ph small{font-weight:400;font-size:16.5px;line-height:1.35;color:var(--soft);margin-top:3px}
+.ph em{font-style:normal;font-size:16px;color:var(--soft);flex:none;min-width:84px;text-align:right}#list .ph>svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;flex:none;transition:transform .25s}.ph[aria-expanded=true]>svg{transform:rotate(180deg)}
+.ths{display:flex;flex:none}.ths i{width:44px;height:66px;border-radius:3px;overflow:hidden;margin-left:-14px;box-shadow:-2px 0 6px #0007}.ths img{width:100%;height:100%;object-fit:cover;display:block}
+.ear{min-height:48px;font-size:17px;font-weight:500;text-decoration:underline;text-decoration-color:var(--rail);text-underline-offset:5px;margin-top:6px}
+#list .trail{padding:14px 0 30px}
+@media(max-width:600px){#next{grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start}.nxt h1{font-size:calc(25px*var(--fs))}.yy{font-size:16px;margin-bottom:12px}#ngo{font-size:17px;min-height:54px}#gist dl{grid-template-columns:1fr}.bar{flex-direction:column}.ths{display:none}.ph em{min-width:0}}
+/* One issue up close: the cover and what to do with it */
+#scrub,#soon,#spot{display:none!important}
+</style>
+<style>
+/* Issues page: just the issues */
+#next{grid-template-columns:150px minmax(0,1fr);gap:26px;padding:8px 0 22px}.nxt h1{font-size:calc(clamp(26px,4vw,38px)*var(--fs));margin:0 0 4px}.yy{margin:0 0 14px;font-size:17px}.yy:empty+.nxb{margin-top:14px}
+.nxb{flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0}#ngo{display:inline-flex;min-height:46px;padding:4px 26px;font-size:17.5px;border-radius:23px;text-decoration:none;color:var(--bg);margin:0}
+.bar{margin:0 0 10px}.ph{min-height:78px}#side2 #gopen{border:0;padding:0}
+@media(max-width:600px){#next{grid-template-columns:104px minmax(0,1fr);gap:16px}}
+/* Book off the shelf: everything about the story */
+#sabout .sp{margin:20px 0 0;font-size:17px;line-height:1.4;color:#c9c9ce}#sabout .sp b{display:block;color:#fff;font-weight:600}#sabout dl{margin:18px 0 0;border-top:1px solid #ffffff2e}#sabout dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid #ffffff2e}#sabout dt{color:#b4b4ba;font-size:16px}#sabout dd{margin:0;font-size:16.5px;line-height:1.38}
+#scb{margin-top:6px;gap:24px}#scb button{border:0;padding:0;font-size:16px;color:#c9c9ce;min-height:46px;flex:none}#scb svg{width:20px;height:20px}#stip{margin:0}#sfacts{flex-wrap:wrap;gap:10px 26px}#sopen{border-radius:14px}
+</style>
+<style>.ctl{max-width:400px!important}#go{font-size:17px!important}.ctl>*{min-height:46px!important}</style>
+<style>#sart:not(.blur){opacity:.22}</style>
+<style>
+/* The art leads, the words stay small beside it */
+#next{grid-template-columns:min(42vw,340px,37vh) minmax(0,1fr);gap:30px;align-items:end;padding-bottom:28px}
+.nxt{padding-bottom:4px}.nxt h1{font-size:calc(clamp(21px,2.9vw,26px)*var(--fs));line-height:1.12}.yy{font-size:16px;margin-bottom:12px}#ngo{min-height:44px;font-size:16.5px;padding:4px 24px}.nxb>*{font-size:16px}.pr{font-size:15px;max-width:340px}
+#sname{font-size:clamp(26px,3.6vw,38px)}#spitch{font-size:17px;margin-bottom:14px}#sfacts{margin-bottom:16px;gap:8px 22px}#sfacts b{font-size:20px}#sopen{min-height:50px;font-size:17.5px}
+#sabout .sp{font-size:16px;margin-top:16px}#sabout dl{margin-top:14px}#sabout dl div{grid-template-columns:100px minmax(0,1fr);padding:8px 0}#sabout dt,#sabout dd{font-size:15.5px}
+@media(min-width:740px){#bk{--bh:min(76vh,640px)}#sgrid{max-width:1080px}#sinfo{max-width:400px}}
+@media(min-width:740px) and (max-width:1000px){#bk{--bh:min(60vh,545px)}#sgrid{gap:50px;padding-inline:64px 26px}#sabout dl div{display:block}}
+@media(max-width:600px){#next{grid-template-columns:46vw minmax(0,1fr);gap:16px}.nxb{gap:2px 16px}.pr{flex-wrap:wrap;gap:6px}.pr i{flex:1 0 100%}}
+</style>
+<style>
+/* Landing page */
+#hero{min-height:min(50vh,470px)}.case h2{margin:22px 0 0;font-size:20px;color:var(--ink);font-weight:600}#hsmall:empty,#tally:empty{display:none}
+.shelfrow{--gap:30px;padding:20px 8px 13px;margin-bottom:6px}.spine .in.sp{display:flex;flex-direction:column;align-items:center}
+.sa{position:absolute;left:0;right:0;top:0;height:62%;overflow:hidden;-webkit-mask:linear-gradient(#000 56%,#0000);mask:linear-gradient(#000 56%,#0000)}.sa img{position:absolute;left:0;width:100%;object-fit:cover}
+.st{position:relative;flex:none;width:100%;height:52px;display:grid;place-items:center;background:linear-gradient(#000c,#0000)}.st svg{width:30px;height:30px}
+.stt{position:relative;flex:1;min-height:0;width:100%;display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-end;gap:2px;padding-bottom:10px}
+.spine .stt b{flex:none;display:block;padding:0;overflow:visible;writing-mode:vertical-rl;line-height:1.04;text-wrap:balance;text-shadow:0 1px 3px #000c,0 2px 10px #0009}.stt em{flex:none;order:2;writing-mode:vertical-rl;font:500 15.5px/1.15 Jost,Arial,sans-serif;white-space:nowrap;color:color-mix(in oklab,var(--f),white 74%);text-shadow:0 1px 4px #000c}
+.sf{position:relative;flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0 12px;border-top:2px solid color-mix(in oklab,var(--f),white 62%)}.sn{font:700 21px/1 Jost,Arial,sans-serif;text-align:center;color:color-mix(in oklab,var(--f),white 80%)}.sn small{font:500 13.5px/1 Jost,Arial,sans-serif;margin-top:3px}.sf .lg{font-size:var(--lz)}.fin .sn{font-size:14px}
+.spine.out{box-shadow:0 0 0 #000}.out .tw{transform:none;transition:transform .25s}.pk.flat1{left:0;right:0;width:100%;aspect-ratio:auto;transform:none;visibility:visible;border-radius:2px 4px 4px 2px;box-shadow:0 0 26px #000b;pointer-events:auto}.flat1::after{background:linear-gradient(90deg,#0006,#fff2 2.5%,#0000 6%)}.flat1 .ct b{font-size:clamp(20px,1.9vw,25px)}.flat1 .cv{min-height:0}
+@media(hover:hover){.spine.out:hover .tw{transform:translateY(-8px)}}
+.og{position:absolute;left:0;right:0;bottom:0;height:7px;background:#000a;border-radius:0 0 4px 2px;overflow:hidden}.og u{display:block;height:100%;background:#e02434}
+#gear{position:absolute;z-index:3;top:10px;right:max(10px,calc(4vw - 8px));width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#0b0b0e8c}#gear svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#hero:has(.mypic) #gear{background:#0000;right:auto;left:calc(max(16px,4vw) + 190px);top:8px}
+#setd{border:0;border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:88dvh;background:#17171b;color:#f4f4f1;color-scheme:dark}#setd::backdrop{background:#000b}#setd header{display:flex;justify-content:space-between;align-items:center;padding:14px 12px 0 24px}#seth{margin:0;font-size:24px;font-weight:600}#setx{width:48px;height:48px;font-size:28px;text-align:center}#setd #tools{padding:0 24px 24px}#setd #add{margin-top:6px}
+#journal{margin-top:34px}
+</style>
+<style>
+/* The shelf of issues */
+#next{display:block;padding:6px 0 24px;text-align:center}#next[hidden]{display:none}
+#rack{--rh:min(46vh,520px);position:relative;height:var(--rh);margin-inline:calc(var(--sp)*-1);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#rack::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg),#0000 9%,#0000 91%,var(--bg))}
+#next::before{content:"";display:block}#rack+#now{border-top:11px solid color-mix(in srgb,var(--ink) 13%,var(--bg));margin-inline:calc(var(--sp)*-1);padding:18px var(--sp) 0}
+.ri{position:absolute;left:0;top:0;height:100%;aspect-ratio:2/3;background:var(--f);will-change:transform,clip-path}.ri img,#read .ri svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}#read .ri svg{fill:#000;stroke:none;stroke-width:initial}
+.ri::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 60%,#000c 92%);opacity:calc(1 - var(--q)*1.6)}.ri b{position:absolute;z-index:1;left:0;right:0;bottom:10px;text-align:center;color:#fff;font:600 13.5px/1 Jost,Arial,sans-serif;letter-spacing:-.02em;opacity:calc(1 - var(--q)*2.2)}
+.ri.rd img,#read .ri.rd svg{filter:grayscale(1) brightness(calc(.48 + .32*var(--q)))}
+#now h1{font-family:var(--face);font-weight:var(--fw);font-stretch:var(--fst);font-size:calc(clamp(21px,2.9vw,27px)*var(--fs));line-height:1.12;margin:0 0 3px;text-wrap:balance}#now h1:focus{outline:0}#now h1 span{white-space:nowrap}#now .yy{margin:0 auto 12px}#now .yy:empty+.nxb{margin-top:12px}
+.nxb{justify-content:center}.pr{margin:12px auto 0}#sub{margin:8px 0 0;font-size:16px;color:var(--soft)}#sub:empty{display:none}#finds{margin-top:6px}#findc{margin:0!important}
+#jump{position:fixed;z-index:20;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:52px;padding:0 24px 0 18px;border-radius:26px;background:#e02434;color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;gap:9px;white-space:nowrap;box-shadow:0 8px 28px #000a;animation:fade2 .25s}#jump svg{width:21px;height:21px;fill:#fff;stroke:none}@keyframes fade2{from{opacity:0;translate:0 16px}}
+#side2{padding-bottom:100px!important}
+@media(max-width:600px){#rack{--rh:min(42vh,380px)}}
 </style>
 <script>
 {
@@ -1552,10 +1620,10 @@ async function measure(k){if(tints.has(k))return;const im=new Image;im.src=pics.
   tints.set(k,[i*15+7,far[j]>S[i]*.22?j*15+7:i*15+7,Math.round(Math.min(1,tot/864/.07)*100)])}
 const keepTints=()=>{try{localStorage.setItem("longbox-tint",JSON.stringify([...tints]))}catch{}};
 // Measure the rest of this story's covers a few at a time, so the box fills with their real colors.
-let tinting=0;async function tintAll(o){const my=++tinting,l=build(o).map(tkey).filter(k=>k&&!tints.has(k));if(!l.length)return;for(let i=0;i<l.length;i++){if(my!==tinting)return;try{await measure(l[i])}catch{tints.set(l[i],[0,0,0])}if(i%12===11){await new Promise(k=>setTimeout(k,30));if(my===tinting&&!browse&&intro<0)box(o,shown,shown.findIndex(y=>y.id===at),curOf(o))}}keepTints();if(my===tinting&&!browse&&intro<0)box(o,shown,shown.findIndex(y=>y.id===at),curOf(o))}
 const edge=x=>{const t=tint(x);return t?hex(.56,.02+.13*t[2]/100,t[0]):FIELD[x.scene]};
+const deep=t=>hex(.235,(.012+.046*t[2]/100)*(t[0]>95&&t[0]<190?.6:1),t[0]),keyOf=(o,x)=>tkey(x)||(pics.has("o|"+o.id)?"o|"+o.id:"");
 const VARS=["--bg","--ink","--a","--pat","color-scheme"];
-function wear(el,x){VARS.forEach(v=>el.style.removeProperty(v));const t=x&&tint(x);if(!t)return;const c=t[2]/100;el.style.setProperty("--bg",hex(.24,.015+.06*c,t[0]));el.style.setProperty("--ink",hex(.97,.012,t[0]));el.style.setProperty("--a",hex(.84,.03+.11*c,t[1]));el.style.setProperty("--pat","none");el.style.setProperty("color-scheme","dark")}
+function wear(el,x){VARS.forEach(v=>el.style.removeProperty(v));const t=x&&(Array.isArray(x)?x:tint(x));if(!t)return;const c=t[2]/100;el.style.setProperty("--bg",deep(t));el.style.setProperty("--ink",hex(.97,.012,t[0]));el.style.setProperty("--a",hex(.84,.03+.11*c,t[1]));el.style.setProperty("--pat","none");el.style.setProperty("color-scheme","dark")}
 // The cover that stands for a whole story.
 const STAR1={hickman:"Fantastic Four #570",daredevil:"Daredevil #168","infinity-gauntlet":"Infinity Gauntlet #1","house-of-m":"House of M #1",annihilation:"Annihilation #6","planet-hulk":"Incredible Hulk #100","civil-war":"Civil War #1","world-war-hulk":"World War Hulk #1","avengers-vs-x-men":"Avengers vs. X-Men #1",infinity:"Infinity #1","secret-wars":"Secret Wars #1"};
 const keyPic=o=>{if(pics.has("o|"+o.id))return pics.get("o|"+o.id);if(!pics.size)return"";const a=build(o),x=a.find(y=>nm(y)===STAR1[o.id]&&pic(y))||(o.mine||STAR1[o.id]?a.find(y=>y.tier===0&&pic(y)):[a.find(y=>y.tier===0)].find(y=>y&&pic(y)));return x?pic(x):""};
@@ -1567,7 +1635,7 @@ const okIn=o=>{const m={all:2,side:1,main:0}[st.mode[o.id]||"all"],sk=new Set(st
 const after=(o,i,no)=>{const a=build(o),ok=okIn(o);for(;i<a.length;i++)if(!st.done[a[i].id]&&a[i]!==no&&ok(a[i]))return a[i]};
 const curOf=o=>after(o,Math.max(0,build(o).findIndex(x=>x.id===st.cur[o.id])));
 const stat=o=>{const v=build(o).filter(okIn(o));return[v.filter(x=>st.done[x.id]).length,v.length,v]};
-function finish(go){const o=ord(),x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=Date.now();st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:"";if(!go&&n&&n.k!==x.k&&fresh0(o,n.k))intro=n.k})}
+function finish(go){const o=ord(),x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=Date.now();st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:"";})}
 
 /* ---- Shelf: every order is a book, thicker when it has more issues ---- */
 const G=(d,x="")=>`<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6">${d}</g>${x}</svg>`,dot=(x,y,q=3)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="currentColor"/>`,ci=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}"/>`;
@@ -1577,38 +1645,57 @@ const FACE={"ultimate-spider-man":"Bungee","ultimate-spider-man-2024":"Racing Sa
 const face2=o=>FACE[o.id]?`font-family:'${FACE[o.id]}',Archivo,Arial,sans-serif;font-stretch:100%;font-weight:${{Jost:700,Cinzel:900,"Londrina Solid":900}[FACE[o.id]]||400}`:"";
 const cover=o=>keyPic(o)?`<img src="${keyPic(o)}" alt="">`:art(o.parts[0][2],.6,7);
 const coverScene=o=>o.parts[0][2],thick=n=>Math.round(52+Math.sqrt(n)*2.1);
-function spine(o,i){const[d,n]=stat(o),k=coverScene(o),N=build(o).length,size=34;
-  const F=fin(o);return`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" style="--f:${FIELD[k]};--w:${thick(N)}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${esc(o.name)}, ${N} issues${F?", finished":d?`, ${d} read`:""}"><span class="tw">${d&&!F?'<em class="rib"></em>':""}<span class="in"><span class="band${pics.has("o|"+o.id)?" mine":""}">${cover(o)}</span><b style="font-size:${size.toFixed(1)}px;${face2(o)}">${esc(o.name)}</b><span class="gl">${glyph(o)}</span><i style="height:${n?(d/n*100).toFixed(1):0}%"></i></span></span></button>`}
+const whole=t=>t.replace(/-/g,"-\u2060"); // keeps Spider-Man on one line
+const WRITER={hickman:"Hickman","x-men":"Various","x-men-side":"Various",daredevil:"Miller","infinity-gauntlet":"Starlin","house-of-m":"Bendis",annihilation:"Giffen","planet-hulk":"Pak","civil-war":"Millar","world-war-hulk":"Pak","avengers-vs-x-men":"Bendis and others",infinity:"Hickman","secret-wars":"Hickman","ultimate-spider-man":"Bendis","ultimate-spider-man-2024":"Hickman","kravens-last-hunt":"DeMatteis","waid-fantastic-four":"Waid","doctor-doom":"Various","brubaker-captain-america":"Brubaker","aaron-thor":"Aaron","immortal-hulk":"Ewing",sentry:"Jenkins"};
+// Which bit of the chosen cover the spine shows: across %, down %, zoom.
+const SPOT={hickman:[50,45,1.7],daredevil:[42,48,1.7],"infinity-gauntlet":[50,38,1.7],annihilation:[50,30,1.7],"planet-hulk":[52,62,1.7],"civil-war":[26,2,2.75],"world-war-hulk":[45,40,1.7],"avengers-vs-x-men":[50,72,1.7],infinity:[50,70,1.7],"secret-wars":[50,50,1.7],"house-of-m":[50,60,1.7]};
+const LOGO='<span class="lg" aria-hidden="true">'+[..."LONGBOX"].map(c=>`<i>${c}</i>`).join("")+"</span>";
+function spineIn(o,w){const[d,n]=stat(o),F=fin(o),own=pics.has("o|"+o.id),[x,y,z]=own||!STAR1[o.id]?[50,12,1.25]:SPOT[o.id]||[50,40,1.7],pc=keyPic(o);
+  return`<span class="in sp"><span class="sa">${pc?`<img src="${pc}" alt="" style="height:${z*100}%;top:${(-(z-1)*y).toFixed(1)}%;object-position:${x}% 0">`:art(o.parts[0][2],.6,7)}</span><span class="st">${glyph(o)}</span><span class="stt"><b style="${face2(o)}">${esc(whole(o.name))}</b>${WRITER[o.id]?`<em>${WRITER[o.id]}</em>`:""}</span><span class="sf" style="--lz:${Math.min(9.5,(w-14)/8.4).toFixed(2)}px"><span class="sn">${F?"Finished":d?`${d}<small>of ${n}</small>`:`${build(o).length}<small>${build(o).length===1?"issue":"issues"}</small>`}</span>${LOGO}</span></span>`}
+const spineLabel=o=>{const[d]=stat(o),N=build(o).length;return`${esc(o.name)}, ${N} issues${fin(o)?", finished":d?`, ${d} read`:""}`};
+function spine(o,i,w,out,H){const k=coverScene(o),F=fin(o),[d,n]=stat(o);
+  return out?`<button class="spine out${F?" fin":""}" data-o="${esc(o.id)}" data-sw="${w}" style="--f:${FIELD[k]};--w:${Math.round(H*.66)}px;--h:0px" aria-label="${spineLabel(o)}"><span class="tw"><span class="pk flat1 ${frontCls(o)}">${frontOf(o).replace(/<(\/?)div/g,"<$1span")}</span></span>${d&&!F?`<span class="og"><u style="width:${(d/n*100).toFixed(1)}%"></u></span>`:""}</button>`
+  :`<button class="spine${F?" fin":""}" data-o="${esc(o.id)}" data-sw="${w}" style="--f:${FIELD[k]};--w:${w}px;--h:${[0,-14,-5,-20,-9][(hash(o.id)+i)%5]}px" aria-label="${spineLabel(o)}"><span class="tw">${spineIn(o,w)}</span></button>`}
+/* Fill a shelf: books you've started face out first, then a few more where there's room, then the spines widen to the end. */
+function fill(id,l){const el=$(id),W=el.clientWidth-16;if(!W||!l.length){el.innerHTML="";return}
+  const H=W<560?330:W<900?400:420,face=Math.round(H*.66),gap=3,last=o=>Math.max(0,...build(o).map(y=>st.done[y.id]||0)),started=o=>{const[d,n]=stat(o);return d&&d<n||st.last===o.id&&d<n};
+  const S=l.filter(started).sort((a,b)=>(b.id===st.last)-(a.id===st.last)||last(b)-last(a)),rest=l.filter(o=>!S.includes(o)),all=[...S,...rest],base=new Map(all.map(o=>[o,Math.round(64+Math.sqrt(build(o).length)*1.9)]));
+  const out=new Set(),cap=W<560?1:Math.max(1,Math.ceil(l.length*.6)),sum=()=>all.reduce((n,o)=>n+(out.has(o)?face:base.get(o))+gap,0);
+  const turn=[...S,...rest.filter((o,i)=>i===0),...rest.filter((o,i)=>i===rest.length-1),...rest.filter((o,i)=>i%3===1),...rest];for(const o of turn){if(out.size>=cap)break;if(out.has(o))continue;out.add(o);if(sum()>W)out.delete(o)}
+  const sp=all.filter(o=>!out.has(o)).reduce((n,o)=>n+base.get(o),0),z=W<560?1:Math.max(.8,Math.min(1.75,(W-out.size*face-all.length*gap)/sp));
+  el.style.setProperty("--H",H+"px");el.innerHTML=all.map((o,i)=>spine(o,i,Math.floor(base.get(o)*z),out.has(o),H)).join("")}
 function shelf(){
   const all=orders(),o=all.find(y=>y.id===st.last),x=o&&curOf(o),y=x||null,read=Object.keys(st.done).length;
   const k=y?y.scene:5,[d,n]=o?stat(o):[0,0];
-  const own=y&&pic(y),W=own||y?[]:[...new Set([...all.map(keyPic),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length*.6|0]):""}),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length-1]):""})])].filter(Boolean);$("hero").style.setProperty("--f",FIELD[k]);$("hart").className=own?"mypic":W.length>5?"wall":"";wear($("hero"),own?y:0);if(own&&!tint(y))measure(tkey(y)).then(()=>{keepTints();if(!oid)wear($("hero"),y)},()=>{});
+  const hk=y&&keyOf(o,y),own=hk&&pics.get(hk),W=own||y?[]:[...new Set([...all.map(keyPic),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length*.6|0]):""}),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length-1]):""})])].filter(Boolean);$("hero").style.setProperty("--f",FIELD[k]);$("hart").className=own?"mypic":W.length>5?"wall":"";wear($("hero"),own?tints.get(hk):0);if(own&&!tints.get(hk))measure(hk).then(()=>{keepTints();if(!oid)wear($("hero"),tints.get(hk))},()=>{});
   $("hart").innerHTML=own?`<img src="${own}" alt="">`:y?face(y,1):W.length>5?W.slice(0,24).map(u=>`<img src="${u}" alt="">`).join(""):art(5,.55,3,ALT[5]);
-  $("hsmall").textContent=y?`Keep reading ${o.name}`:"Pick a book off the shelf";$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hgo").hidden=!y;$("hgo").textContent="Continue";
-  $("tally").textContent=y?`${d} of ${n} read in this story${read>d?`, ${read} overall`:""}`:"It always knows what comes next.";
-  const put=(id,l,x="")=>{$(id).innerHTML=l.map(spine).join("")+x};put("events",LIB.filter(z=>!z.run));put("heroes",LIB.filter(z=>z.run===2));put("runs",[...LIB.filter(z=>z.run===1),...all.filter(z=>z.mine)],'<button class="spine blank" id="addbook" style="--w:64px;--h:-9px"><span class="in"><b style="font-size:24px">Add your own</b><span class="gl">+</span></span></button>');journal();fit();
+  $("hsmall").textContent=y?`Keep reading ${o.name}`:"";$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hgo").hidden=!y;$("hgo").textContent="Continue";
+  $("tally").textContent=y?`${d} of ${n} read in this story${read>d?`, ${read} overall`:""}`:"";
+  fill("events",LIB.filter(z=>!z.run));fill("heroes",LIB.filter(z=>z.run===2));fill("runs",[...LIB.filter(z=>z.run===1),...all.filter(z=>z.mine)]);journal();fit();
 }
-// Shrink any spine title that doesn't fit its book.
-function fit(){document.querySelectorAll(".shelfrow .spine b").forEach(b=>{let z=parseFloat(b.style.fontSize);while(z>11&&(b.scrollHeight>b.clientHeight+1||z*1.12>b.parentNode.clientWidth))b.style.fontSize=(z-=1)+"px"})}
+// Titles stay low, on the solid color: one line if it fits, two if it doesn't.
+function fit(root=document){root.querySelectorAll(".sp .stt").forEach(t=>{const b=t.firstElementChild,w=t.clientWidth,em=t.querySelector("em"),lim=t.clientHeight*.8,av=w-(em?30:14);if(!w)return;let z=Math.min(36,av*.8);const set=()=>b.style.fontSize=z+"px";b.style.whiteSpace="nowrap";b.style.maxHeight="none";set();while(z>25&&b.offsetHeight>lim){z--;set()}
+  if(b.offsetHeight>lim&&/\s/.test(b.textContent)){b.style.whiteSpace="normal";b.style.maxHeight=lim*.86+"px";z=Math.min(31,av*.46);set();while(z>12&&(b.offsetWidth>av||b.scrollHeight>b.clientHeight+1)){z-=.5;set()}const bw=b.offsetWidth;let m=b.offsetHeight;while(m>60){b.style.maxHeight=m-4+"px";if(b.offsetWidth>bw||b.scrollHeight>b.clientHeight+1){b.style.maxHeight=m+"px";break}m-=4}}else while(z>12&&b.offsetHeight>lim){z--;set()}})}
+let shw=0;new ResizeObserver(()=>{const w=$("events").clientWidth;if(w&&w!==shw){const was=shw;shw=w;if(was&&!ord()&&!$("stage").open)shelf()}}).observe($("events"));
 document.fonts?.ready.then(()=>{if(!ord())shelf()});
 /* ---- Pulling a book out ---- */
 const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;let held="",from=null,moving=false;
-const homePose=(turn=90)=>{const a=from.getBoundingClientRect(),b=$("bk").getBoundingClientRect(),z=a.height/b.height;return`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${z.toFixed(4)}) translateZ(${(-b.width/2).toFixed(1)}px) rotateY(${turn}deg)`};
+const homePose=(turn=90)=>{const flat=from.classList.contains("out");if(flat)turn=0;const a=from.getBoundingClientRect(),b=$("bk").getBoundingClientRect(),z=a.height/b.height;return`translate(${(a.left+a.width/2-b.left-b.width/2).toFixed(1)}px,${(a.top+a.height/2-b.top-b.height/2).toFixed(1)}px) scale(${z.toFixed(4)}) translateZ(${(flat?-parseFloat($("bk3").style.getPropertyValue("--d"))/2:-b.width/2).toFixed(1)}px) rotateY(${turn}deg)`};
 const REST="translate(0px,0px) scale(1) translateZ(0px) rotateY(26deg)";
-const frontOf=o=>`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(o.name)}</b><span>${glyph(o)}</span></div>`,frontCls=o=>pics.has("o|"+o.id)?"mine":keyPic(o)?"real":"";
+const frontOf=o=>`<div class="cv">${cover(o)}</div><div class="ct"><b style="${face2(o)}">${esc(whole(o.name))}</b><span>${glyph(o)}</span></div>`,frontCls=o=>pics.has("o|"+o.id)?"mine":keyPic(o)?"real":"";
 function dress(o){$("front").className=frontCls(o);$("front").innerHTML=frontOf(o);$("sart").className=keyPic(o)?"blur":"";$("sart").innerHTML=cover(o);const own=pics.has("o|"+o.id);$("scovL").textContent=own||keyPic(o)?"Change the cover":"Add a cover picture";$("sdrop").hidden=!own;$("smsg").textContent=""}
-const sideOf=(o,btn)=>{const H=$("bk").clientHeight,h0=btn.offsetHeight;$("side").innerHTML=`<div style="width:${btn.offsetWidth}px;height:${h0}px;transform:scale(${H/h0});transform-origin:0 0;--f:${FIELD[coverScene(o)]}" class="spine flat">${btn.querySelector(".in").outerHTML}</div>`};
+const sideOf=(o,btn)=>{const H=$("bk").clientHeight,h0=btn.offsetHeight,w=+btn.dataset.sw;$("side").innerHTML=`<div style="width:${w}px;height:${h0}px;transform:scale(${H/h0});transform-origin:0 0;--f:${FIELD[coverScene(o)]}" class="spine flat">${spineIn(o,w)}</div>`;fit($("side"))};
 // Your own picture on the front of a book.
 async function coverPic(f){const o=orders().find(y=>y.id===held);if(!o)return;try{f?await putPic("o|"+o.id,await shrink(f)):await dropPic("o|"+o.id);shelf();from=$("shelf").querySelector(`[data-o="${CSS.escape(o.id)}"]`);from.style.visibility="hidden";dress(o);sideOf(o,from);$("smsg").textContent=f?"That's the new cover.":"Your picture is off."}catch{$("smsg").textContent="That picture couldn't be added. Try another one."}}
 /* Tip a book halfway out to see its cover: hover with a mouse, or slide a finger along the shelf. */
-let peeked=null;const peek=b=>{if(b===peeked)return;peeked?.classList.remove("peek");peeked=b;if(!b)return;const o=orders().find(y=>y.id===b.dataset.o);if(!o){peeked=null;return}const t=b.querySelector(".tw");if(!t.querySelector(".pk")){const s=document.createElement("span");s.className="pk "+frontCls(o);s.innerHTML=frontOf(o).replace(/<(\/?)div/g,"<$1span");t.append(s);void s.offsetWidth}b.classList.add("peek")};
+let peeked=null;const peek=b=>{if(b?.classList.contains("out"))b=null;if(b===peeked)return;peeked?.classList.remove("peek");peeked=b;if(!b)return;const o=orders().find(y=>y.id===b.dataset.o);if(!o){peeked=null;return}const t=b.querySelector(".tw");if(!t.querySelector(".pk")){const s=document.createElement("span");s.className="pk "+frontCls(o);s.innerHTML=frontOf(o).replace(/<(\/?)div/g,"<$1span");t.append(s);void s.offsetWidth}b.classList.add("peek")};
 async function pull(id,btn){
-  const o=orders().find(y=>y.id===id);if(!o||moving)return;const was=btn.classList.contains("peek");peek(null);btn.querySelector(".pk")?.remove();held=id;from=btn;const[d,n]=stat(o),k=coverScene(o),x=curOf(o),N=build(o).length,S=$("stage");
-  S.style.setProperty("--f",FIELD[k]);{const q=document.createElement("i");q.className=look(o,x?x.k:0);q.style.cssText="position:absolute;visibility:hidden";if(!q.className)q.style.background="light-dark(#fff,#141414)";document.documentElement.append(q);S.style.setProperty("--pg",getComputedStyle(q).backgroundColor);q.remove()}$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
-  const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>${fin(o)>1e12?`<div><b>${day(fin(o))}</b>finished</div>`:""}`;
+  const o=orders().find(y=>y.id===id);if(!o||moving)return;const was=btn.classList.contains("peek");peek(null);if(!btn.classList.contains("out"))btn.querySelector(".pk")?.remove();held=id;from=btn;const[d,n]=stat(o),k=coverScene(o),x=curOf(o),N=build(o).length,S=$("stage");
+  S.style.setProperty("--f",FIELD[k]);{const q=document.createElement("i");q.className=look(o,x?x.k:0);q.style.cssText="position:absolute;visibility:hidden";if(!q.className)q.style.background="light-dark(#fff,#141414)";document.documentElement.append(q);{const z=x&&tints.get(keyOf(o,x));S.style.setProperty("--pg",z?deep(z):getComputedStyle(q).backgroundColor)};q.remove()}$("sname").textContent=o.name;$("sname").style.cssText=face2(o);$("spitch").textContent=ABOUT[o.id]?.[0]||(o.mine?"A reading order you made.":"");
+  const mainN=build(o).filter(y=>y.tier===0).length;$("sfacts").innerHTML=`<div><b>${N}</b>issues</div>${N>7?`<div><b>${Math.round(N/4)}</b>hours</div>`:""}${mainN<N?`<div><b>${mainN}</b>main story</div>`:""}<div><b>${esc(o.mine?"Yours":o.years)}</b>${o.mine?"your list":"published"}</div>${fin(o)>1e12?`<div><b>${day(fin(o))}</b>finished</div>`:""}`;
   $("sopen").textContent=!x?"Open":d?`Continue at ${nm(x)}`:"Start reading";
-  dress(o);
-  S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=btn.offsetWidth*H/h0;$("bk3").style.setProperty("--d",D+"px");sideOf(o,btn);
+  dress(o);blurb(o,x);
+  S.showModal();const H=$("bk").clientHeight,h0=btn.offsetHeight,D=+btn.dataset.sw*H/h0;$("bk3").style.setProperty("--d",D+"px");sideOf(o,btn);
   $("bk3").getAnimations().forEach(a=>a.cancel());$("front").getAnimations().forEach(a=>a.cancel());
   if(calm())return;moving=true;const p=homePose(was?52:90),lift=p.replace(/,(-?[\d.]+)px\)/,(_,v)=>`,${(+v-btn.offsetHeight*.2).toFixed(1)}px)`);btn.style.visibility="hidden";
   S.classList.add("in");$("bk3").animate([{transform:p,easing:"cubic-bezier(.3,0,.3,1)"},{transform:lift,offset:.28,easing:"cubic-bezier(.4,0,.1,1)"},{transform:REST}],{duration:900});
@@ -1623,22 +1710,10 @@ const TIER=o=>["Main story","Also by "+o.by,o.opt?"Optional":"Tie-in"];
 /* ---- Costumes: a look per story or part. Controls and layout never change. ---- */
 const LOOK={0:"lab",1:"phoenix",2:"avengers",3:"infinity",4:"worlds",5:"clock",6:"patch",10:"civil",11:"dream",12:"swarm",13:"gems",14:"noir",15:"arena",16:"stone",18:"school",19:"mind",20:"snow",21:"bloom",22:"mars",23:"panels",24:"swing",25:"lights",26:"hunt",27:"sky",28:"castle",29:"spy",30:"storm",31:"door",32:"eclipse"};
 const look=(o,k=0)=>o.mine||!(o.parts[k][2]in LOOK)?"":"th-"+LOOK[o.parts[k][2]],oneLook=o=>o.parts.every((q,k)=>look(o,k)===look(o));
-let at="",browse=false,shown=[],intro=-1;
+let at="",shown=[];
 const pageOf=(o,k)=>PAGE[PAGES[o.id]?.[k]],fresh0=(o,k)=>!!pageOf(o,k)&&!st.seen[o.id+":"+k]&&!build(o).some(y=>y.k===k&&st.done[y.id]);
 const day=v=>new Date(v).toLocaleDateString(undefined,{month:"short",day:"numeric",...(new Date(v).getFullYear()===new Date().getFullYear()?{}:{year:"numeric"})});
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.5l-6 3.4 1.4-6.7-5-4.6 6.7-.8z"/></svg>',rated=n=>n?`<span class="strs" role="img" aria-label="${n} of 5 stars">${STAR.repeat(n)}</span>`:"";
-/* The opening page of a part, like the first pages of a collected edition. */
-function opening(o,v){const k=intro,g=pageOf(o,k),many=o.parts.length>1,L=v.filter(y=>y.k===k),d=L.filter(y=>st.done[y.id]).length,c=curOf(o),here=c&&c.k===k,f=here?c:L.find(y=>!st.done[y.id])||L[0];
-  $("iart").style.setProperty("--f",FIELD[o.parts[k][2]]);{const P=[...new Set([...L.filter(y=>y.tier===0),...L].map(pic).filter(Boolean))],st4=[0,.33,.66,.95].map(q=>P[Math.floor(q*P.length)]).filter((u,q,z)=>u&&z.indexOf(u)===q);$("iart").className=P.length?"real":"";if(P.length)$("iart").innerHTML=(many?st4:[keyPic(o),...st4.filter(u=>u!==keyPic(o))].slice(0,4)).map(u=>`<img src="${u}" alt="">`).join("");else $("iart").innerHTML=many?art(o.parts[k][2],.6,7,ALT[o.parts[k][2]]):cover(o)}
-  const S=new Map();L.forEach(y=>{const e=S.get(y.s)||{n:0,d:0,t:y.tier,x:y};e.n++;e.u||=pic(y);if(st.done[y.id])e.d++;e.t=Math.min(e.t,y.tier);S.set(y.s,e)});
-  const row=([n,e])=>`<button data-i="${esc(e.x.id)}"><span class="th" style="background:${FIELD[e.x.scene]}">${e.u?`<img src="${e.u}" alt="">`:art(e.x.scene,.6,hash(n)%999,"",hash(n))}</span><span><b>${esc(n)}</b>${esc(about(o.parts[k][2],n))}</span><em>${e.d?e.d+" of "+e.n:e.n}</em></button>`,A=[...S],main=A.filter(q=>q[1].t<2).sort((a,b)=>a[1].t-b[1].t),ties=A.filter(q=>q[1].t===2);
-  const h=Math.round(L.length/4);
-  $("ibody").innerHTML=`<p class="ino">${many?`Part ${k+1} of ${o.parts.length} in ${esc(o.name)}`:esc(o.years)}</p><h1 class="ttl" tabindex="-1">${esc(o.parts[k][0])}</h1><p class="lead">${esc(g.t)}</p><p>${esc(g.b)}</p>
-<button class="solid igo" data-f="${esc(f?.id||"")}">${f?(d?"Continue with ":"Start with ")+esc(nm(f)):"Open the box"}</button>
-<p class="tip"><b>Good to know</b> ${esc(g.q)}</p>
-<dl><div><dt>Length</dt><dd>${L.length} ${L.length===1?"issue":"issues"}${h>1?`, about ${h} hours at 15 minutes each`:""}</dd></div>${g.w.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}<div><dt>Who's in it</dt><dd>${esc(g.c.join(", "))}</dd></div></dl>
-<h2>The books in ${many?"this part":"this story"}</h2><div class="bks">${main.map(row).join("")}</div>${ties.length?`<details><summary>${ties.length} ${o.opt?"optional":"tie-in"} series</summary><div class="bks">${ties.map(row).join("")}</div></details>`:""}
-${many?`<h2>The whole run</h2><div class="toc">${o.parts.map(([q],j)=>{const w=v.filter(y=>y.k===j),e=w.filter(y=>st.done[y.id]).length;return`<button data-k="${j}" ${j===k?'aria-current="true"':""}><b>${j+1}</b><span><strong>${esc(q)}</strong>${esc(ABOUT[o.id]?.[1]?.[j]||"")}</span><em>${w.length&&e===w.length?"Finished":e?e+" of "+w.length:w.length}</em></button>`}).join("")}</div>`:""}`}
 /* Reading history */
 const byId=id=>{for(const o of orders()){const x=build(o).find(y=>y.id===id);if(x)return[o,x]}return null};
 const fin=o=>{const[d,n,v]=stat(o);return n&&d===n?Math.max(...v.map(y=>st.done[y.id])):0};
@@ -1651,34 +1726,51 @@ ${e.length?`<div class="rec">${e.slice(0,3).map(([id,w])=>{const q=byId(id);if(!
 let rid="";
 function rateBox(id){rid=id;const q=byId(id);if(!q)return;const x=q[1],o=q[0];$("rname").textContent=nm(x);$("rwhen").textContent=st.done[id]>1e12?"Read "+day(st.done[id]):st.done[id]?"Read":"Not read yet";$("rnote").value=st.note[id]||"";rateStars();if(!$("ratebox").open)$("ratebox").showModal()}
 const rateStars=()=>{$("rstars").innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} ${n===1?"star":"stars"}" aria-pressed="${st.rate[rid]===n}" class="${st.rate[rid]>=n?"on":""}">${STAR}</button>`).join("")};
+/* The words and buttons under the shelf, for whichever issue is pulled out. The page wears that cover's colors. */
+let openK=null,early=false;
+function front(o,v,c,x){const R=$("read"),hk=x?keyOf(o,x):"",tt=tints.get(hk);R.className=look(o,x?.k||0);R.style.setProperty("--f",FIELD[x?x.scene:0]);if(!hk||tt||!R.style.getPropertyValue("--bg"))wear(R,tt);if(hk&&!tt)measure(hk).then(()=>{keepTints();if(oid===o.id&&at===x.id)front(o,shown,curOf(o),x)},()=>{});document.body.style.background=R.style.getPropertyValue("--bg");R.classList.toggle("lit",!!hk||v.some(pic));
+  $("next").hidden=!x;home();if(!x)return;
+  const d=v.filter(y=>st.done[y.id]).length,now=x===c,done=!!st.done[x.id],n=now&&after(o,build(o).indexOf(c),c),opened=now&&st.open===c.id,t=opened&&n?n:x,lbl=opened&&n?(n.none?"Done, find ":"Done, open ")+nm(n):x.none?"Find this series":done?"Read again":opened?"Open again":"Read",web=inApp?"":'target="_blank"',rt=st.rate[x.id],nt=st.note[x.id],over=!c&&d>=v.length;
+  $("now").innerHTML=`<h1 tabindex="-1">${x.s.split(" ").map(z=>z.includes("-")?`<span>${esc(z)}</span>`:esc(z)).join(" ")} <span>${x.n?"#"+esc(x.n):""}</span></h1><p class="yy">${over?"You finished this story":done?`${rt?rated(rt):"You've read this"}${nt?" "+esc(nt):""}`:x.tier?esc(skipTag(o,x)):""}</p>
+<div class="nxb"><a id="ngo" class="solid" rel="noopener" href="${esc(link(t))}" ${web} data-a="${opened&&n?"next":"open"}" data-id="${esc(x.id)}">${esc(lbl)}</a><button data-n="done">${done?"Mark unread":"Mark read"}</button>${opened&&n?`<a href="${esc(link(x))}" ${web} rel="noopener">Open again</a>`:""}${hist.length?'<button data-n="undo">Undo</button>':""}<button data-n="more">More</button></div>
+<div class="pr"><i><u style="width:${v.length?(d/v.length*100).toFixed(1):0}%"></u></i><span>${d} of ${v.length} read</span></div>`;
+  const pc=matchMedia("(hover:hover) and (pointer:fine)").matches;$("sub").textContent=x.none?"No direct link, so this searches for the series.":"";$("finds").hidden=!pc||pics.has(x.id);$("fmet").href=lookup(o,x);$("fgcd").href=lookup2(o,x)}
+// The way home: shows once you've drifted from your spot, on the shelf or down the page.
+const home=()=>{const o=ord();if(!o){$("jump").hidden=true;return}const c=curOf(o);$("jump").hidden=!c||(at===c.id&&scrollY<innerHeight*.9)};
+addEventListener("scroll",home,{passive:true});
+/* The shelf of issues: thin spines, with one pulled out. Only the ones in view exist. */
+const RK={pos:0,key:"",els:new Map(),raf:0,drag:null};
+function rack(o,v,i){const key=[o.id,st.mode[o.id],st.skip[o.id],v.length,pics.size,deckOf].join("~");
+  if(RK.key!==key){RK.key=key;RK.els.forEach(e=>e.remove());RK.els.clear();cancelAnimationFrame(RK.raf);RK.pos=i;paint()}else if(!RK.drag)scrollY>innerHeight*.35&&!calm()?soonSlide(i):slide(i);RK.els.forEach((e,k)=>e.classList.toggle("rd",!!st.done[v[k]?.id]))}
+// Wait for the page to get back up to the shelf, so the slide is something you see.
+let wait=0;function soonSlide(i){clearInterval(wait);const t0=Date.now();wait=setInterval(()=>{if(scrollY<60||Date.now()-t0>1600){clearInterval(wait);if(ord())slide(shown.findIndex(y=>y.id===at))}},40)}
+function slide(t){clearInterval(wait);if(t<0)return;cancelAnimationFrame(RK.raf);let from=RK.pos;const far=t-from;if(!far||calm()){RK.pos=t;paint();return}if(Math.abs(far)>16)from=t-Math.sign(far)*16;const t0=performance.now(),ms=Math.min(1100,340+Math.abs(t-from)*46);
+  const step=q=>{const u=Math.min(1,(q-t0)/ms),e=1-(1-u)**3;RK.pos=from+(t-from)*e;paint();if(u<1)RK.raf=requestAnimationFrame(step);else RK.pos=t};step(t0)}
+function paint(){const B=$("rack"),W=B.clientWidth,H=B.clientHeight;if(!W||!shown.length)return;const cw=H/1.5,sw=W<560?28:36,g=3,p=RK.pos,i0=Math.floor(p),f=p-i0,half=Math.ceil(W/2/(sw+g))+2,lo=Math.max(0,i0-half),hi=Math.min(shown.length-1,i0+1+half),o=ord();
+  const open=i=>Math.max(0,1-Math.abs(i-p)),w=i=>sw+(cw-sw)*open(i),X=new Map();let x=0;for(let i=lo;i<=hi;i++){X.set(i,x+w(i)/2);x+=w(i)+g}const c0=X.get(Math.max(lo,Math.min(hi,i0))),c1=X.get(Math.min(hi,i0+1))??c0,shift=W/2-(c0+(c1-c0)*f);
+  for(let i=lo;i<=hi;i++){const y=shown[i];let e=RK.els.get(i);if(!e){e=document.createElement("div");e.className="ri"+(st.done[y.id]?" rd":"");e.dataset.i=i;e.style.setProperty("--f",FIELD[y.scene]);e.innerHTML=`${pic(y)?face(y):face(y,1).replace(/ role="img"| aria-label="[^"]*"/g,"")}<b>${esc(y.n)}</b>`;B.append(e);RK.els.set(i,e)}
+    const q=open(i),k=(cw-w(i))/2,top=(1-q)*H*(.07+(i*7%5)*.008);e.style.transform=`translateX(${(X.get(i)+shift-cw/2).toFixed(2)}px)`;e.style.clipPath=`inset(${top.toFixed(1)}px ${k.toFixed(2)}px 0 ${k.toFixed(2)}px round ${q>.5?5:2}px ${q>.5?5:2}px 0 0)`;e.style.setProperty("--q",q.toFixed(3))}
+  for(const[i,e]of RK.els)if(i<lo||i>hi){e.remove();RK.els.delete(i)}}
+{const B=$("rack"),pull1=()=>{const i=Math.max(0,Math.min(shown.length-1,Math.round(RK.pos))),y=shown[i];if(y&&y.id!==at){at=y.id;front(ord(),shown,curOf(ord()),y)}},span=()=>B.clientHeight/3+20,settle=t=>{const i=Math.max(0,Math.min(shown.length-1,Math.round(t)));slide(i);at=shown[i].id;front(ord(),shown,curOf(ord()),shown[i])};
+B.addEventListener("pointerdown",e=>{if(e.button)return;cancelAnimationFrame(RK.raf);RK.drag={x:e.clientX,p:RK.pos,t:performance.now(),lx:e.clientX,v:0,on:false}});
+B.addEventListener("pointermove",e=>{const d=RK.drag;if(!d)return;const dx=e.clientX-d.x;if(!d.on){if(Math.abs(dx)<7)return;d.on=true;try{B.setPointerCapture(e.pointerId)}catch{}}const q=performance.now(),dt=Math.max(1,q-d.t);d.v=.7*(e.clientX-d.lx)/dt+.3*d.v;d.lx=e.clientX;d.t=q;RK.pos=Math.max(-.3,Math.min(shown.length-.7,d.p-dx/span()));paint();pull1()});
+const end=e=>{const d=RK.drag;RK.drag=null;if(!d)return;if(d.on){const still=performance.now()-d.t>90;settle(RK.pos-(still?0:Math.max(-14,Math.min(14,d.v*420/span()))))}else if(e.type==="pointerup"){const r=e.target.closest(".ri");settle(r?+r.dataset.i:RK.pos)}else settle(RK.pos)};B.addEventListener("pointerup",end);B.addEventListener("pointercancel",end);
+let wt;B.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cancelAnimationFrame(RK.raf);RK.pos=Math.max(0,Math.min(shown.length-1,RK.pos+e.deltaX/span()));paint();pull1();clearTimeout(wt);wt=setTimeout(()=>settle(RK.pos),140)},{passive:false});
+new ResizeObserver(()=>{if(ord())paint()}).observe(B)}
+const skipTag=(o,x)=>o.mine?"":x.tier===2?(o.opt?"Optional":"Tie-in")+", safe to skip":x.tier===1?"Also by "+o.by+", safe to skip":"Main story";
+/* What the story is, shown beside the book when it's off the shelf. */
+function blurb(o,x){const k=x?.k||0,g=pageOf(o,k),many=o.parts.length>1,wr=g?.w.find(q=>/writ/i.test(q[0]))||g?.w[0];
+  $("sabout").innerHTML=!g?"":`${many?`<p class="sp"><b>Part ${k+1} of ${o.parts.length}: ${esc(o.parts[k][0])}</b>${esc(g.t)}</p>`:""}<dl>${wr?`<div><dt>${esc(wr[0])}</dt><dd>${esc(wr[1])}</dd></div>`:""}<div><dt>Who's in it</dt><dd>${esc(g.c.join(", "))}</dd></div><div><dt>Good to know</dt><dd>${esc(g.q)}</dd></div></dl>`}
 const tierName=(o,x)=>o.mine?"":TIER(o)[x.tier];
 function read(){
-  const o=ord(),a=build(o),[d,total,v]=stat(o),c=curOf(o);shown=v;
-  let i=v.findIndex(y=>y.id===at);if(i<0){i=c?v.indexOf(c):v.length-1;at=v[i]?.id||""}
-  const x=v[i],n=c&&after(o,a.indexOf(c),c),mineNow=x===c,done=x&&!!st.done[x.id],many=o.parts.length>1;
-  $("read").className=browse?(oneLook(o)?look(o):""):look(o,x?.k||0);$("read").style.setProperty("--f",FIELD[x?x.scene:0]);const op=intro>=0&&!!pageOf(o,intro),px1=!browse&&!op&&x&&pic(x);if(!px1||tint(x)||!$("read").style.getPropertyValue("--bg"))wear($("read"),px1?x:0);if(px1&&!tint(x))measure(tkey(x)).then(()=>{if(at===x.id&&!browse&&intro<0&&oid===o.id)read()},()=>{});if(!browse&&!op&&tintOf!==o.id+pics.size&&pics.size){tintOf=o.id+pics.size;setTimeout(()=>tintAll(o),700)}if(op)$("read").className=look(o,intro);$("read").classList.toggle("lit",px1||(browse||op)&&a.some(pic));$("deckv").hidden=browse||op;$("side2").hidden=!browse||op;$("intro").hidden=!op;$("aboutb").hidden=!pageOf(o,0);if(op){opening(o,v);return}
-  $("title").textContent=o.name;$("part").textContent=x&&many?`Part ${x.k+1} of ${o.parts.length}, ${x.p}`:o.mine?"Your list":o.years;
-  for(const e of document.querySelectorAll(".cnt"))e.textContent=`${d} of ${total} read`;
-  $("undo").hidden=!hist.length;
-  if(x){
-    $("name").textContent=x.s;$("num").textContent=x.n?"#"+x.n:"";
-    const ci=c?v.indexOf(c):-1;$("sub").textContent=x.none?"No direct link, so this searches for the series.":done?"You've read this one.":mineNow?(n?"Next up: "+nm(n):"The last one."):ci<0?"":i>ci?`${i-ci} ahead of your spot.`:"You skipped this one.";
-    {const[q,w]=why(o,x),rt=st.rate[x.id],nt=st.note[x.id];$("why").innerHTML=done&&(rt||nt)?`${rated(rt)} ${nt?esc(nt):""}`:(q?`<b>${esc(q)}.</b> `:"")+esc(w);$("why").hidden=!$("why").textContent&&!rt;const nx=v.slice(i+1,i+4);$("soon").hidden=!nx.length;$("soon").innerHTML="<p>Coming up</p>"+nx.map(y=>`<button data-i="${esc(y.id)}"><b>${esc(nm(y))}</b><span>${esc(y.tier===2?o.opt?"Optional":"Tie-in":y.tier===1?"Extra":"")}</span></button>`).join("")}$("spot").hidden=mineNow||!c;if(c)$("spotL").textContent="Back to "+nm(c);
-    inApp?$("go").removeAttribute("target"):$("go").target="_blank";
-    if(mineNow&&st.open===x.id&&n){$("go").textContent=(n.none?"Done, find ":"Done, open ")+nm(n);$("go").href=link(n);$("go").dataset.a="next"}
-    else{$("go").textContent=x.none?"Find this series":done?"Read again":mineNow&&st.open===x.id?"Open again":"Read this issue";$("go").href=link(x);$("go").dataset.a="open"}
-    $("skipL").textContent=done?"Mark unread":"Mark read";$("line").className=pic(x)?"show":"";$("findc").hidden=!matchMedia("(hover:hover) and (pointer:fine)").matches||pics.has(x.id);$("chainL").hidden=!matchMedia("(hover:hover) and (pointer:fine)").matches;$("fmet").href=lookup(o,x);$("fgcd").href=lookup2(o,x);$("pv").disabled=i<=0;$("nx").disabled=i>=v.length-1;
-  }
-  if(!c&&d>=total&&total)$("sub").textContent="You finished the whole thing.";
-  deck(o,v,i);box(o,v,i,c);
-  if(!browse)return;
-  const ab=ABOUT[o.id]||[];$("pitch").textContent=ab[0]||"";
+  const o=ord(),a=build(o),v=stat(o)[2],c=curOf(o);shown=v;
+  let i=v.findIndex(y=>y.id===at);if(i<0){i=c?v.indexOf(c):0;at=v[i]?.id||""}
+  $("sttl").textContent=o.name;front(o,v,c,v[i]);rack(o,v,i);
   const ti=new Set(a.map(y=>y.tier)),m=st.mode[o.id]||"all",opt=[["all","Everything"]];if(ti.has(1)&&ti.has(2))opt.push(["side","All "+o.by]);if(ti.size>1)opt.push(["main","Main story"]);
   $("mode").hidden=opt.length<2;$("mode").innerHTML=opt.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===m}">${esc(l)}</button>`).join("");
   const sl=st.skip[o.id]||[];$("skipped").hidden=!sl.length;$("skipped").innerHTML="Skipping: "+sl.map(q=>`<button data-u="${esc(q)}" aria-label="Bring back ${esc(q)}">${esc(q)} <b aria-hidden="true">×</b></button>`).join("");
   $("own").hidden=!o.mine;$("src").innerHTML=o.mine?"":o.url?`Order based on <a href="${o.url}" target="_blank" rel="noopener">${/youtube/.test(o.url)?"this video guide":/herald/.test(o.url)?"Comic Book Herald":/marvel\.com/.test(o.url)?"Marvel.com":"Comic Book Reading Orders"}</a>.`:"In the order they came out.";
-  $("parts").hidden=!many;if(many)$("parts").innerHTML="<div>"+o.parts.map(([q],k)=>{const g=v.filter(y=>y.k===k),e=g.filter(y=>st.done[y.id]).length;return g.length?`<button data-k="${k}" ${x?.k===k?'aria-current="true"':""}><b>${k+1}</b>${esc(q)}<i style="width:${(e/g.length*100).toFixed(1)}%"></i></button>`:""}).join("")+"</div>";
-  trail(o,a,v,x);
+  trail(o,a,v,c);
 }
 /* On a computer, a link that looks this issue up on Metron, narrowed to the years the story came out. */
 const YR=s=>+(s.match(/ \((\d{4})\)$/)?.[1]||0),bare=s=>s.replace(/ \(\d{4}\)$/,"").replace(/ Vol\. \d+/,"").trim();
@@ -1686,54 +1778,37 @@ const ERA={24:[2000,2015],25:[2023,2026],27:[2002,2005],28:[1989,2020],29:[2004,
 function lookup(o,x){const q=new URLSearchParams({series_name:(bare(x.s)==="Uncanny X-Men"&&+x.n<142?"X-Men":bare(x.s)).replace(/[:,'?!&]/g," ").replace(/\b(and|the)\b/gi," ").replace(/\s+/g," ").trim(),publisher_name:"Marvel"}),y0=YR(x.s),e=y0?[y0,y0>2015?y0+3:y0+12]:!o.mine&&ERA[o.parts[x.k][2]];if(/^[\d.]+$/.test(x.n))q.set("number",x.n);if(e){q.set("store_date_after",e[0]+"-01-01");q.set("store_date_before",e[1]+"-12-31")}return"https://metron.cloud/issue/?"+q}
 // The same on comics.org, as a page of covers: first printings only, in English.
 function lookup2(o,x){const y0=YR(x.s),e=y0?[y0,y0>2015?y0+3:y0+12]:!o.mine&&ERA[o.parts[x.k][2]],q=new URLSearchParams({target:"issue_cover",method:"icontains",logic:"False",order1:"series",order2:"date",pub_name:"Marvel",series:bare(x.s)==="Uncanny X-Men"&&+x.n<142?"X-Men":bare(x.s),is_variant:"False",language:"en"});if(/^[\d.]+$/.test(x.n))q.set("issues",x.n);if(e){q.set("start_date",e[0]+"-01-01");q.set("end_date",e[1]+"-12-31")}return"https://www.comics.org/search/advanced/process/?"+q}
-/* The deck: each issue is a comic, filed in order. Only the few you can see exist at once. */
-const cards=new Map();let deckOf="";
-function cover1(o,x){const own=!!pic(x);return`<div class="mast">${esc(x.s)}</div><div class="ca">${face(x,1)}</div><div class="foot"><b>${x.n?"#"+esc(x.n):""}</b>${x.tier?`<em>${esc(tierName(o,x))}</em>`:""}</div><u aria-hidden="true"></u>`}
-function deck(o,v,i){const D=$("deck"),key=o.id+pics.size;if(deckOf!==key){D.innerHTML="";cards.clear();deckOf=key}
-  const keep=new Set();for(let j=Math.max(0,i-1);j<=Math.min(v.length-1,i+5);j++){const x=v[j];keep.add(x.id);let e=cards.get(x.id);
-    if(!e){e=document.createElement("div");e.className=`cm ${look(o,x.k)}${pic(x)?" pic":""}`;e.style.setProperty("--f",FIELD[x.scene]);e.dataset.id=x.id;e.innerHTML=cover1(o,x);place(e,j<i?-1:6);D.append(e);cards.set(x.id,e);void e.offsetWidth}
-    place(e,j-i);e.classList.toggle("read",!!st.done[x.id])}
-  for(const[id,e]of cards)if(!keep.has(id)){cards.delete(id);const j=v.findIndex(y=>y.id===id);place(e,j>=0&&j<i?-1:6);setTimeout(()=>e.remove(),420)}}
-function place(e,d){const q=Math.max(0,Math.min(d,5));e.style.zIndex=d<0?60:50-d;e.style.transform=d<0?"translateY(118%) rotate(-5deg)":`translateY(${(-(q?.4+q*1.45:0)).toFixed(1)}%) scale(${(1-q*.04).toFixed(3)})`;e.style.opacity=d>4?0:1;e.style.setProperty("--dim",q*.11);e.inert=d!==0;e.setAttribute("aria-hidden",d!==0)}
-/* The slider is the box itself: one edge per issue, a numbered tab where each part starts. */
-function box(o,v,i,c){const C=$("cv"),W=C.clientWidth,H=C.clientHeight;if(!W)return;const R=Math.min(2,devicePixelRatio||1);if(C.width!==W*R){C.width=W*R;C.height=H*R}const g=C.getContext("2d");g.setTransform(R,0,0,R,0,0);g.clearRect(0,0,W,H);
-  const cs=getComputedStyle($("read")),ink=cs.color,N=v.length,w=(W-16)/N,X=k=>8+k*w,top=24,bot=H-19;
-  v.forEach((x,k)=>{g.globalAlpha=st.done[x.id]?.34:1;g.fillStyle=edge(x);const h=((k*7)%5)*1.1;g.fillRect(X(k),top+6+h,Math.max(.7,w-(w>3?1:0)),bot-top)});
-  g.globalAlpha=1;g.strokeStyle="#ffffff55";g.lineWidth=1;if(w>3)v.forEach((x,k)=>{g.beginPath();g.moveTo(X(k)+.5,top+7+((k*7)%5)*1.1);g.lineTo(X(k)+.5,bot);g.stroke()});
-  if(o.parts.length>1){let last=-99;g.font="600 13px Jost,Arial,sans-serif";g.textAlign="center";o.parts.forEach((q,k)=>{const f=v.findIndex(y=>y.k===k);if(f<0)return;const tx=Math.max(X(f),last+17);last=tx;const on=v[i]?.k===k;g.fillStyle=on?ink:"#e9dcc0";g.beginPath();g.roundRect(tx,5,16,24,[4,4,0,0]);g.fill();g.fillStyle=on?cs.backgroundColor:"#3a2c14";g.fillText(k+1,tx+8,20)})}
-  const y0=bot-12;g.fillStyle="#efe7d6";g.beginPath();g.roundRect(0,y0,W,H-y0,[2,2,8,8]);g.fill();g.fillStyle="#0000001c";g.fillRect(0,y0,W,2);
-  if(c){const k=v.indexOf(c);g.fillStyle="#d22336";g.beginPath();g.moveTo(X(k)+w/2-5,y0);g.lineTo(X(k)+w/2+5,y0);g.lineTo(X(k)+w/2+5,y0+15);g.lineTo(X(k)+w/2,y0+10);g.lineTo(X(k)+w/2-5,y0+15);g.fill()}
-  if(i>=0){const m=X(i)+w/2,q=Math.max(9,w);g.fillStyle=cs.backgroundColor;g.fillRect(m-q/2-2.5,top-10,q+5,y0-top+10);g.fillStyle=edge(v[i]);g.fillRect(m-q/2,top-8,q,y0-top+8);g.strokeStyle=ink;g.lineWidth=2;g.strokeRect(m-q/2,top-8,q,y0-top+8)}
-  $("rng").max=N-1;$("rng").value=i;$("rng").setAttribute("aria-valuetext",v[i]?nm(v[i]):"")}
-let drawn="",eye;let tintOf="";
+let deckOf="";
+let drawn="",eye;
 const tile=y=>`<div class="cell"><u></u><button class="box" data-i="${esc(y.id)}" style="--f:${FIELD[y.scene]}"><div></div><span><i>${esc(y.s)}</i>${y.n?`<b>#${esc(y.n)}${y.tier?`<em>${y.tier===1?"Extra":ord()?.opt?"Optional":"Tie-in"}</em>`:""}</b>`:""}</span></button></div>`;
-const gate=(id,l)=>{const o=LIB.find(y=>y.id===id);return o?`<div class="cell"><u></u><button class="box gate" data-o="${id}" style="--f:${FIELD[o.parts[0][2]]}"><div>${art(o.parts[0][2],.6,7)}</div><span>${l}<b>${esc(o.name)}</b></span></button></div>`:""};
-function trail(o,a,v,x){
-  const q=$("find").value.trim().toLowerCase().replace(/#/g,""),ab=ABOUT[o.id]||[],key=[o.id,st.mode[o.id],st.skip[o.id],q,a.length].join("~"),fresh=key!==drawn,L=$("list");
-  if(fresh){
-    drawn=key;L.classList.toggle("covers",a.some(pic));
+const gate=(id,l)=>{const o=LIB.find(y=>y.id===id);return o?`<div class="cell"><u></u><button class="box gate" data-o="${id}" style="--f:${FIELD[o.parts[0][2]]}"><div>${cover(o)}</div><span>${l}<b>${esc(o.name)}</b></span></button></div>`:""};
+function trail(o,a,v,c){
+  const q=$("find").value.trim().toLowerCase().replace(/#/g,""),ab=ABOUT[o.id]||[],many=o.parts.length>1,L=$("list"),ck=c?c.k:0;
+  openK??=new Set([ck]);
+  const key=[o.id,st.mode[o.id],st.skip[o.id],q,a.length,c?.id,[...openK],early,pics.size,v.filter(y=>st.done[y.id]).length].join("~");
+  if(key!==drawn){drawn=key;L.classList.toggle("covers",true);
     if(q){const w=q.split(/\s+/),hit=a.filter(y=>{const h=y.s.toLowerCase();return w.every(z=>/^[\d.]+$/.test(z)?y.n===z||y.s.split(" ").includes(z):h.includes(z))});
       L.innerHTML=`<p class="hits">${hit.length?`${hit.length} ${hit.length===1?"match":"matches"}${hit.length>60?", showing the first 60":""}`:"No issue matches that."}</p><div class="trail loose">${hit.slice(0,60).map(tile).join("")}</div>`}
-    else{const many=o.parts.length>1;L.innerHTML=o.parts.map(([p],k)=>{const r=v.filter(y=>y.k===k);if(!r.length)return"";const t=`<div class="trail">${k===0&&ab[2]?gate(ab[2],"Read before"):""}${r.map(tile).join("")}${k===o.parts.length-1&&ab[3]?gate(ab[3],"Read after"):""}</div>`;
-      return many?`<section data-p="${k}" class="${look(o,k)}"><h2 class="ch"><b>${k+1}</b><span>${esc(p)}<small>Part ${k+1} of ${o.parts.length}${ab[1]?.[k]?". "+esc(ab[1][k]):""}</small></span><em data-n="${k}"></em></h2>${t}</section>`:t}).join("")}
+    else L.innerHTML=o.parts.map(([p],k)=>{const all=v.filter(y=>y.k===k);if(!all.length)return"";const on=!many||openK.has(k),left=all.filter(y=>!st.done[y.id]),cut=on&&k===ck&&c&&!early?left.indexOf(c):0,r=left.slice(Math.max(0,cut));
+      const t=on?`${cut>0?`<button class="ear" data-early="1">Show the ${cut} you skipped</button>`:""}${left.length?"":`<p class="hits">You've read ${all.length===1?"it":`all ${all.length}`}.</p>`}<div class="trail">${k===0&&cut<=0&&left.length===all.length&&ab[2]?gate(ab[2],"Read before"):""}${r.map(tile).join("")}${k===o.parts.length-1&&ab[3]?gate(ab[3],"Read after"):""}</div>`:"";
+      const th=on?"":[0,.3,.6,.9].map(z=>all[Math.floor(z*all.length)]).filter((y,i,z)=>z.indexOf(y)===i).map(y=>`<i style="background:${FIELD[y.scene]}">${face(y)}</i>`).join("");
+      return many?`<section data-p="${k}"><h2><button class="ph" data-ph="${k}" aria-expanded="${on}"><b>${k+1}</b><span>${esc(p)}</span><span class="ths" aria-hidden="true">${th}</span><em data-n="${k}"></em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>${t}</section>`:t}).join("");
     eye?.disconnect();eye=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target.firstElementChild;if(!e.isIntersecting)d.textContent="";else if(!d.firstChild)d.innerHTML=face(a.find(y=>y.id===e.target.dataset.i))}),{rootMargin:"300px"});
-    L.querySelectorAll("[data-i]").forEach(b=>eye.observe(b));lay();
-  }
-  L.querySelectorAll("[data-i]").forEach(b=>{const d=!!st.done[b.dataset.i],c=b.dataset.i===x?.id;b.classList.toggle("done",d);b.parentNode.classList.toggle("past",d);b.classList.toggle("cur",c);b.setAttribute("aria-label",b.lastElementChild.textContent.replace("#"," #")+(d?", read":c?", next up":""))});
-  L.querySelectorAll("[data-n]").forEach(e=>{const r=v.filter(y=>y.k===+e.dataset.n);e.textContent=r.filter(y=>st.done[y.id]).length+"/"+r.length});
-  if(x&&!q&&x.id!==seen){const b=L.querySelector(`[data-i="${CSS.escape(x.id)}"]`);b?.scrollIntoView({block:"center"})}seen=x?.id;
+    L.querySelectorAll("[data-i]").forEach(b=>eye.observe(b));lay()}
+  L.querySelectorAll("[data-i]").forEach(b=>{const d=!!st.done[b.dataset.i],k=b.dataset.i===c?.id;b.classList.toggle("done",d);b.classList.toggle("cur",k);b.setAttribute("aria-label",b.lastElementChild.textContent.replace("#"," #")+(d?", read":k?", next up":""))});
+  L.querySelectorAll("[data-n]").forEach(e=>{const r=v.filter(y=>y.k===+e.dataset.n),d=r.filter(y=>st.done[y.id]).length;e.textContent=d&&d===r.length?"Finished":d?`${d} of ${r.length}`:`${r.length} ${r.length===1?"issue":"issues"}`});
 }
 let seen="";
 // Lay boxes out as a path that snakes back and forth, so each one touches the next.
 function lay(){const w=$("list").clientWidth;if(!w)return;const c=w<560?3:w<800?4:5;
   $("list").querySelectorAll(".trail").forEach(t=>{t.style.setProperty("--c",c);const k=[...t.children];k.forEach((b,i)=>{const row=i/c|0,p=i%c,back=0;b.style.gridArea=`${row+1}/${p+1}`;b.dataset.to=i===k.length-1?(t.closest("section")?.nextElementSibling?"wrap":""):p===c-1?"wrap":"right";b.classList.toggle("from",!p&&(row>0||!!t.closest("section")?.previousElementSibling))})})}
 new ResizeObserver(lay).observe($("list"));
-function draw(){const o=ord();$("shelf").hidden=!!o;document.body.className=o?"":"dark";$("read").hidden=!o;document.title=o?o.name+" - Longbox":"Longbox";$("inapp").checked=inApp;$("appL").hidden=FRAMED;$("psave").hidden=FRAMED;o?read():shelf()}
-function route(){const h=decodeURIComponent(location.hash.slice(1)),was=oid;oid=orders().some(o=>o.id===h)?h:"";if(oid!==was){first=true;$("find").value="";drawn="";seen="";at="";browse=false;deckOf="";intro=-1;const o=ord(),c=o&&curOf(o);if(c&&!st.open&&fresh0(o,c.k))intro=c.k;scrollTo(0,0)}draw()}
+function draw(){const o=ord();$("shelf").hidden=!!o;document.body.className=o?"":"dark";$("read").hidden=!o;document.title=o?o.name+" - Longbox":"Longbox";$("inapp").checked=inApp;$("appL").hidden=FRAMED;$("psave").hidden=FRAMED;o?read():(document.body.style.background="",shelf(),home())}
+function route(){const h=decodeURIComponent(location.hash.slice(1)),was=oid;oid=orders().some(o=>o.id===h)?h:"";if(oid!==was){first=true;$("find").value="";drawn="";seen="";at="";deckOf="";openK=null;early=false;scrollTo(0,0)}draw()}
 const go=id=>{location.hash=id;route()};
 
 /* ---- Events ---- */
-$("shelf").addEventListener("click",e=>{if(e.target.closest("#addbook")){$("add").open=true;$("add").scrollIntoView({behavior:calm()?"auto":"smooth"});return}const b=e.target.closest("[data-o]");if(b)pull(b.dataset.o,b)});
+$("shelf").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b)pull(b.dataset.o,b)});
 {const S=$("shelf"),at2=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest(".shelfrow .spine[data-o]")||null;let d=null,slid=false;
 S.addEventListener("pointerover",e=>{if(e.pointerType==="mouse"&&!calm()&&!moving)peek(e.target.closest(".shelfrow .spine[data-o]"))});S.addEventListener("pointerleave",()=>peek(null));
 S.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")&&!calm())peek(e.target.closest(".shelfrow .spine[data-o]"))});S.addEventListener("focusout",()=>peek(null));
@@ -1741,44 +1816,39 @@ S.addEventListener("pointerdown",e=>{slid=false;d=e.pointerType!=="mouse"&&e.tar
 S.addEventListener("pointermove",e=>{if(!d||!slid&&Math.abs(e.clientX-d.x)<8)return;slid=true;const b=at2(e);if(b)peek(b)});
 const end=()=>{if(d&&slid)peek(null);d=null};S.addEventListener("pointerup",end);S.addEventListener("pointercancel",end);
 S.addEventListener("click",e=>{if(slid){slid=false;e.stopPropagation();e.preventDefault()}},true)}
+$("gear").onclick=()=>$("setd").showModal();$("setx").onclick=()=>$("setd").close();$("setd").onclick=e=>{if(e.target===$("setd"))$("setd").close()};
 $("scov").onclick=()=>$("sfile").click();$("sfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)coverPic(f)};$("sdrop").onclick=()=>coverPic(null);
 addEventListener("paste",e=>{if(!$("stage").open||moving)return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile();e.preventDefault();if(f)coverPic(f);else $("smsg").textContent="That wasn't a picture. Right-click one, choose Copy image, then try again."});
 $("hgo").onclick=()=>go(st.last);$("sopen").onclick=openBook;$("bk").onclick=openBook;$("sback").onclick=putBack;$("stage").addEventListener("cancel",e=>{e.preventDefault();putBack()});$("stage").onclick=e=>{if(e.target===$("stage")||e.target===$("sgrid"))putBack()};
-let closed=0;$("iback").onclick=()=>go("");$("back").onclick=()=>{if(Date.now()-closed>700)go("")}; // a double-click on Browse's arrow must not also go home
-const closeIntro=id=>{const o=ord();st.seen[o.id+":"+intro]=1;store();save();intro=-1;at=id||"";read();scrollTo(0,0)};
-$("aboutb").onclick=()=>{const x=shown.find(y=>y.id===at);intro=x?x.k:0;read();scrollTo(0,0)};$("iclose").onclick=()=>closeIntro(at);
-$("ibody").onclick=e=>{const f=e.target.closest("[data-f]"),i=e.target.closest("[data-i]"),k=e.target.closest("[data-k]");if(f)closeIntro(f.dataset.f);else if(i)closeIntro(i.dataset.i);else if(k){intro=+k.dataset.k;read();scrollTo(0,0)}};
-$("soon").onclick=e=>{const b=e.target.closest("[data-i]");if(b){at=b.dataset.i;read()}};
+let closed=0;
 $("journal").onclick=e=>{const b=e.target.closest("[data-r]");if(b)rateBox(b.dataset.r)};
 $("rateb").onclick=()=>{$("pop").close();rateBox(pick)};
 $("rstars").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const n=+b.dataset.n;change(()=>{st.rate[rid]===n?delete st.rate[rid]:st.rate[rid]=n});rateStars();$("rstars").querySelector(`[data-n="${n}"]`)?.focus()};
 const keepNote=()=>{const n=$("rnote").value.trim();if(rid&&n!==(st.note[rid]||""))change(()=>{n?st.note[rid]=n:delete st.note[rid]})};
 $("ratebox").addEventListener("close",keepNote);$("rdone").onclick=()=>$("ratebox").close();$("ratebox").onclick=e=>{if(e.target===$("ratebox"))$("ratebox").close()};
 const flip=k=>{const i=shown.findIndex(y=>y.id===at),y=shown[Math.max(0,Math.min(shown.length-1,i+k))];if(y&&y.id!==at){at=y.id;read()}};
-$("pv").onclick=()=>flip(-1);$("nx").onclick=()=>flip(1);$("spot").onclick=()=>{at="";read()};
-$("mapb").onclick=()=>{browse=true;seen="";drawn="";read()};$("mapx").onclick=()=>{closed=Date.now();browse=false;read();scrollTo(0,0)};
-addEventListener("keydown",e=>{if(!ord()||browse||intro>=0||document.querySelector("dialog[open]")||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")flip(1);else if(e.key==="ArrowLeft")flip(-1)});
-{let x0=null,y0=0;const D=$("deck");D.onpointerdown=e=>{x0=e.clientX;y0=e.clientY};D.onpointercancel=()=>x0=null;D.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy))flip(dx<0?1:-1);else if(Math.abs(dx)<8&&Math.abs(dy)<8&&e.clientY<D.getBoundingClientRect().top+D.clientHeight*.16)flip(1)}}
-{const C=$("cv");let on=false;const to=e=>{const b=C.getBoundingClientRect(),i=Math.max(0,Math.min(shown.length-1,Math.floor((e.clientX-b.left-8)/(b.width-16)*shown.length))),y=shown[i];if(!y)return;const B=$("bub");B.hidden=false;B.textContent=nm(y);B.style.left=Math.max(80,Math.min(b.width-80,e.clientX-b.left))+"px";if(y.id!==at){at=y.id;read()}};
-  C.onpointerdown=e=>{on=true;try{C.setPointerCapture(e.pointerId)}catch{}to(e)};C.onpointermove=e=>{if(on)to(e)};C.onpointerup=C.onpointercancel=()=>{on=false;$("bub").hidden=true};$("rng").oninput=e=>{at=shown[+e.target.value]?.id||"";read()}}
-new ResizeObserver(()=>{if(ord()&&!browse&&intro<0)read()}).observe($("cv"));addEventListener("hashchange",route);
+$("mapx").onclick=()=>{if(Date.now()-closed>700)go("")};
+const up=()=>scrollTo({top:0,behavior:calm()?"auto":"smooth"}),look1=id=>{at=id;up();read()};
+$("jump").onclick=()=>{at="";up();read()};
+$("next").addEventListener("click",e=>{const g=e.target.closest("#ngo"),b=e.target.closest("[data-n]");if(g){const w=g.dataset.a,id=g.dataset.id,o=ord();setTimeout(()=>{if(w==="next"){at="";finish(true)}else if(!st.done[id])change(()=>{st.open=id;st.cur[o.id]=id;st.last=o.id})},60)}else if(b){const k=b.dataset.n;k==="undo"?undo():k==="more"?more():mark()}});
+addEventListener("keydown",e=>{if(!ord()||document.querySelector("dialog[open]")||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")flip(1);else if(e.key==="ArrowLeft")flip(-1)});
+addEventListener("hashchange",route);
 // Let the link open first, then move on, so the tap never opens the wrong issue.
-$("go").addEventListener("click",()=>{const a=$("go").dataset.a,o=ord(),id=at;setTimeout(()=>{if(a==="next"){at="";finish(true)}else if(!st.done[id])change(()=>{st.open=id;st.cur[o.id]=id;st.last=o.id})},60)});
-$("skip").onclick=()=>{const o=ord(),id=at,c=curOf(o);if(c&&c.id===id){at="";finish(false)}else if(st.done[id])change(()=>{delete st.done[id]});else{const i=shown.findIndex(y=>y.id===id);change(()=>{st.done[id]=Date.now();at=shown[i+1]?.id||id})}};
+const mark=()=>{const o=ord(),id=at,c=curOf(o);if(c&&c.id===id){at="";finish(false)}else if(st.done[id])change(()=>{delete st.done[id]});else{const i=shown.findIndex(y=>y.id===id);change(()=>{st.done[id]=Date.now();at=shown[i+1]?.id||id})}};
 $("series").onclick=()=>{const o=ord(),x=picked();$("pop").close();at="";change(()=>{(st.skip[o.id]??=[]).push(x.s);st.last=o.id;st.open=""})};
-$("undo").onclick=()=>{const h=hist.pop();if(h){at="";intro=-1;st=clean(JSON.parse(h));st.t=Date.now();store();save();route()}};
+const undo=()=>{const h=hist.pop();if(h){at="";st=clean(JSON.parse(h));st.t=Date.now();store();save();route()}};
 $("mode").onclick=e=>{const m=e.target.dataset.m;if(m)at="";if(m)change(()=>st.mode[oid]=m)};
 $("skipped").onclick=e=>{const b=e.target.closest("[data-u]");if(b)change(()=>st.skip[oid]=st.skip[oid].filter(s=>s!==b.dataset.u))};
 $("find").oninput=()=>read();
 $("inapp").onchange=e=>{inApp=e.target.checked;try{localStorage.setItem("longbox-open",inApp?"app":"web")}catch{}draw()};
-function startAt(id){const o=ord(),y=build(o).find(z=>z.id===id);$("find").value="";change(()=>{delete st.done[id];st.cur[o.id]=id;st.last=o.id;st.open="";if(st.skip[o.id])st.skip[o.id]=st.skip[o.id].filter(s=>s!==y.s);if(!okIn(o)(y))st.mode[o.id]="all"});at=id;browse=false;draw();scrollTo(0,0)}
+function startAt(id){const o=ord(),y=build(o).find(z=>z.id===id);$("find").value="";change(()=>{delete st.done[id];st.cur[o.id]=id;st.last=o.id;st.open="";if(st.skip[o.id])st.skip[o.id]=st.skip[o.id].filter(s=>s!==y.s);if(!okIn(o)(y))st.mode[o.id]="all"});at=id;openK=null;early=false;draw();scrollTo(0,0)}
 /* tap a box: reading first, pictures behind their own button */
 const side3=on=>{$("cpics").hidden=!on;for(const i of["cmain","cread","cedit","clinks"])$(i).hidden=on;$("ctier").hidden=on;$("pop").classList.toggle("slim",!on)};
 let pick="";
 function card(){const o=ord(),x=build(o).find(y=>y.id===pick);if(!x)return;const own=!!pic(x);$("pop").className=look(o,x.k)+($("cpics").hidden?" slim":"");$("cart").innerHTML=face(x,1);$("cart").style.setProperty("--f",FIELD[x.scene]);$("cart").className=own?"own":"";$("cname").textContent=nm(x);$("ctier").textContent=o.mine?"":TIER(o)[x.tier];
   $("series").textContent="Skip all "+x.s;$("web").hidden=!inApp||x.none;$("web").href=x.url;$("cread").textContent=x.none?"Find this series":"Read this";$("cread").href=link(x);inApp?$("cread").removeAttribute("target"):$("cread").target="_blank";$("cdoneL").textContent=st.done[x.id]?"Mark unread":"Mark read";$("cpicL").textContent=pics.has(x.id)?"Change this issue's picture":"Just this issue";$("cserL").textContent=(pics.has(sk(x))?"Change it for every ":"Every ")+x.s+" issue";$("cdelL").textContent=pics.has(x.id)?"Remove this picture":"Remove it from every "+x.s+" issue";$("cdel").hidden=!own;$("cmsg").textContent=""}
-$("list").addEventListener("click",e=>{const b=e.target.closest("[data-i]"),g=e.target.closest("[data-o]");if(g)go(g.dataset.o);else if(b){at=b.dataset.i;$("find").value="";browse=false;read();scrollTo(0,0)}});
-$("moreb").onclick=$("picb").onclick=e=>{pick=at;side3(e.currentTarget.id==="picb");card();$("pop").showModal()};
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-i]"),g=e.target.closest("[data-o]");if(g)go(g.dataset.o);else if(b)look1(b.dataset.i);else{const h=e.target.closest("[data-ph]"),q=e.target.closest("[data-early]");if(h){const k=+h.dataset.ph;openK.has(k)?openK.delete(k):openK.add(k);read();$("list").querySelector(`[data-ph="${k}"]`)?.focus({preventScroll:true})}else if(q){early=true;read()}}});
+const more=()=>{pick=at;side3(false);card();$("pop").showModal()};$("picl").onclick=()=>side3(true);
 $("pop").onclick=e=>{if(e.target===$("pop"))$("pop").close()};$("cx").onclick=()=>$("pop").close();$("cedit").onclick=()=>side3(true);$("cback").onclick=()=>side3(false);
 $("cread").addEventListener("click",()=>{const id=pick;setTimeout(()=>{$("pop").close();startAt(id);st.open=id;store();save();draw()},60)});
 $("cstart").onclick=()=>{$("pop").close();startAt(pick)};
@@ -1812,7 +1882,7 @@ $("grows").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;gkey=b.
 let pasting=false,site="met";try{$("chain").checked=localStorage.getItem("longbox-chain")==="1";site=localStorage.getItem("longbox-site")||"met"}catch{}
 $("chain").onchange=()=>{try{localStorage.setItem("longbox-chain",$("chain").checked?"1":"0")}catch{}};
 for(const k of["met","gcd"])$("f"+k).addEventListener("click",()=>{site=k;try{localStorage.setItem("longbox-site",k)}catch{}});
-addEventListener("paste",async e=>{const o=ord();if(!o||browse||intro>=0||pasting||document.querySelector("dialog[open]")||/INPUT|TEXTAREA/.test(e.target.tagName))return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile(),x=shown.find(y=>y.id===at);if(!x)return;e.preventDefault();
+addEventListener("paste",async e=>{const o=ord();if(!o||pasting||document.querySelector("dialog[open]")||/INPUT|TEXTAREA/.test(e.target.tagName))return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile(),x=shown.find(y=>y.id===at);if(!x)return;e.preventDefault();
   if(!f){$("sub").textContent="That wasn't a picture. Right-click the cover and choose Copy image.";return}
   pasting=true;try{await putPic(x.id,await shrink(f));deckOf="";drawn="";read();if(!calm()&&!$("chain").checked)await new Promise(k=>setTimeout(k,650));if($("chain").checked){const i=shown.indexOf(x),y=shown.slice(i+1).find(q=>!pics.has(q.id));if(y){at=y.id;read();const w=open((site==="gcd"?lookup2:lookup)(o,y),"_blank");if(w)try{w.opener=null}catch{}if(!w){$("sub").textContent="Cover added. Your browser blocked the next tab, so allow pop-ups for this site.";pasting=false;return}}}else if(at===x.id)flip(1);$("sub").textContent=`Cover added to ${nm(x)}.`+(at!==x.id?` Now ${nm(shown.find(y=>y.id===at))}.`:"")}catch{$("sub").textContent="That picture couldn't be added. Try another copy."}pasting=false});
 addEventListener("paste",async e=>{if(!$("gal").open)return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile();e.preventDefault();if(!f){$("gmsg").textContent="That wasn't a picture. Right-click the cover and choose Copy image, then try again.";return}
@@ -1827,7 +1897,6 @@ $("gfile").onchange=async e=>{const fs=[...e.target.files].sort((a,b)=>a.name.lo
   drawn="";draw();gallery(`${n} ${n===1?"picture":"pictures"} added.${bad?` ${bad} couldn't be read.`:""}${miss.length?` ${miss.length} didn't match a name: ${miss.slice(0,4).map(f=>f.name).join(", ")}${miss.length>4?" and more":""}.`:""}`);$("gal").scrollTop=0};
 $("gall").onclick=()=>{gkey="*";$("gfile").click()};
 $("gnames").onclick=async()=>{const t=[...$("grows").querySelectorAll("[data-g^='s|'] b")].map(b=>b.textContent.replace(/[:?"<>|*\\/]/g,"")).join("\n");try{await navigator.clipboard.writeText(t);$("gmsg").textContent="Copied. Use these as your file names."}catch{$("gmsg").textContent="Copying didn't work in this browser."}};
-$("parts").onclick=e=>{const b=e.target.closest("[data-k]");if(b)$("list").querySelector(`section[data-p="${b.dataset.k}"]`)?.scrollIntoView()};
 /* carry pictures to another device as one file */
 const b64=b=>new Promise((ok,no)=>{const f=new FileReader;f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 $("psave").onclick=async()=>{await openPics;if(!pics.size){$("pmsg").textContent="You haven't added any pictures yet.";return}$("pmsg").textContent="Packing...";const k=await px("readonly",t=>t.getAllKeys()),v=await px("readonly",t=>t.getAll()),parts=['{"longbox":1,"pics":['];for(let i=0;i<k.length;i++)parts.push((i?",":"")+JSON.stringify([k[i],await b64(v[i])]));parts.push("]}");
@@ -1840,8 +1909,8 @@ const prev=()=>{const l=parse($("ltext").value),d=l.filter(([s,n,v])=>v||INDEX.g
 $("ltext").oninput=prev;
 $("form").onsubmit=e=>{e.preventDefault();const name=$("lname").value.trim(),text=$("ltext").value.trim();if(!name||!parse(text).length){$("lmsg").textContent="Add a name and at least one issue, like Daredevil #1-5.";return}
   const id=editing||"my-"+(name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)||"list")+"-"+Date.now().toString(36);
-  change(()=>{const c=st.custom.find(y=>y.id===id);c?Object.assign(c,{name,text}):st.custom.push({id,name,text})});editing="";e.target.reset();$("lmsg").textContent="";$("add").open=false;$("save").textContent="Add to my shelf";go(id)};
-$("edit").onclick=()=>{const c=st.custom.find(y=>y.id===oid);editing=c.id;go("");$("add").open=true;$("lname").value=c.name;$("ltext").value=c.text;$("save").textContent="Save changes";prev();$("add").scrollIntoView()};
+  change(()=>{const c=st.custom.find(y=>y.id===id);c?Object.assign(c,{name,text}):st.custom.push({id,name,text})});editing="";e.target.reset();$("lmsg").textContent="";$("add").open=false;$("setd").close();$("save").textContent="Add to my shelf";go(id)};
+$("edit").onclick=()=>{const c=st.custom.find(y=>y.id===oid);editing=c.id;go("");$("setd").showModal();$("add").open=true;$("lname").value=c.name;$("ltext").value=c.text;$("save").textContent="Save changes";prev();$("add").scrollIntoView()};
 $("del").onclick=()=>{if($("del").dataset.sure){const id=oid;delete $("del").dataset.sure;$("del").textContent="Delete this list";change(()=>{st.custom=st.custom.filter(c=>c.id!==id);if(st.last===id)st.last=""});go("")}else{$("del").dataset.sure=1;$("del").textContent="Tap again to delete";setTimeout(()=>{delete $("del").dataset.sure;$("del").textContent="Delete this list"},4000)}};
 /* move progress */
 const packed=()=>{const n=[],o=[];for(const k in st.done)/^i\d+$/.test(k)?n.push(+k.slice(1)):o.push(k);n.sort((a,b)=>a-b);let p=0;return"LB1-"+btoa(unescape(encodeURIComponent(JSON.stringify({n:n.map(x=>{const d=x-p;p=x;return d.toString(36)}).join("."),o,c:st.cur,m:st.mode,s:st.skip,l:st.last,k:st.custom,w:Object.entries(st.done).filter(q=>q[1]>1e12).map(([k,v])=>[k,Math.round(v/6e4)]),r:st.rate,e:st.note}))))};
