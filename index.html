@@ -62,7 +62,7 @@ body.dark{color-scheme:dark;--bg:#0b0b0e;--ink:#f4f4f1;--soft:#a6a6ac;--line:#34
 </style>
 <div id="splash"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></div>
 <div id="shelf">
-<header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.600a3.400 3.400 0 100 6.800 3.400 3.400 0 000-6.800zM10.300 3h3.400l.5 2.500 1.700.9 2.400-.9 1.700 2.900-1.900 1.700v1.800l1.900 1.700-1.700 2.900-2.400-.9-1.700.9-.5 2.500h-3.400l-.5-2.500-1.700-.9-2.400.9L4 13.600l1.900-1.700v-1.800L4 8.400l1.700-2.900 2.400.9 1.700-.9z" transform="translate(0 1)"/></svg></button><div id="hart"></div><div class="w"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><p id="tally"></p><button id="hgo">Continue</button></div></header>
+<header id="hero"><h1 id="mark" aria-label="Longbox"><span class="lg" aria-hidden="true"><i style="--n:0">L</i><i style="--n:1">O</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">B</i><i style="--n:5">O</i><i style="--n:6">X</i></span></h1><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.600a3.400 3.400 0 100 6.800 3.400 3.400 0 000-6.800zM10.300 3h3.400l.5 2.500 1.700.9 2.400-.9 1.700 2.900-1.900 1.700v1.800l1.900 1.700-1.700 2.900-2.400-.9-1.700.9-.5 2.500h-3.400l-.5-2.500-1.700-.9-2.400.9L4 13.600l1.900-1.700v-1.800L4 8.400l1.700-2.900 2.400.9 1.700-.9z" transform="translate(0 1)"/></svg></button><div id="hart"></div><div class="w"><button id="hcov" aria-label="Open this story" hidden></button><div id="hbody"><p id="hsmall"></p><p id="hname"><span id="hnm"></span> <span id="hnum"></span></p><div id="hrow" hidden><a id="hgo" rel="noopener"></a><button id="hstory">See the story</button><div class="pr"><i><u id="hbar"></u></i><span id="tally"></span></div></div></div></div></header>
 <div class="w case"><h2>Big runs</h2><div class="shelfrow" id="runs"></div><h2>Heroes</h2><div class="shelfrow" id="heroes"></div><h2>Events</h2><div class="shelfrow" id="events"></div><section id="journal"></section></div>
 </div>
 <style>
@@ -397,6 +397,25 @@ section[data-p]{scroll-margin-top:8px}
 </style>
 <style>#rack{--rh:min(52vh,640px)}.ri::after{background:linear-gradient(#0007 0 55%,#000d 93%);opacity:calc(1 - var(--q)*1.25)}@media(max-width:600px){#rack{--rh:min(46vh,400px)}}</style>
 <style>@media(min-width:900px) and (max-height:960px){#now{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(170px,.62fr);column-gap:30px;align-items:center;text-align:left;padding-top:14px!important}#now h1{grid-area:1/1}#now .yy{grid-area:2/1;margin:0!important}#now .nxb{grid-area:1/2/3/3;margin:0!important;flex-wrap:nowrap;white-space:nowrap}#now .pr{grid-area:1/3/3/4;margin:0;max-width:none}#next{padding-bottom:14px}.bar{margin-bottom:4px}.ph{min-height:64px}}</style>
+<style>
+/* Top of the landing page: the wall always runs behind, your next issue stands in front */
+#hero{min-height:min(52vh,500px)}#hart.wall{inset:-90px -70px auto;transform:rotate(-5deg);grid-template-columns:repeat(8,1fr)}#hart.wall img{width:100%}#hart.wall img:nth-child(n+17){display:block}#hart.wall img:nth-child(n+25){display:none}
+@media(max-width:900px){#hart.wall{grid-template-columns:repeat(6,1fr)}}@media(max-width:600px){#hart.wall{grid-template-columns:repeat(4,1fr)}#hart.wall img:nth-child(n+17){display:none}}
+@media(prefers-reduced-motion:no-preference){#hart.wall{animation:drift 70s ease-in-out infinite alternate}}@keyframes drift{from{transform:rotate(-5deg) translate3d(-12px,0,0)}to{transform:rotate(-5deg) translate3d(26px,-46px,0)}}
+#hero:has(.wall)::after{background:linear-gradient(#0b0b0e40,#0b0b0e00 24%,#0b0b0ed0 66%,#0b0b0e 90%)}#hero.going:has(.wall)::after{background:linear-gradient(#0b0b0e66,#0b0b0e33 22%,#0b0b0ed9 62%,#0b0b0e 88%)}
+#hero .w{padding-block:84px 16px}#hero.going .w{display:flex;align-items:flex-end;gap:30px}
+#hcov{flex:none;width:min(34vw,250px,31vh);aspect-ratio:2/3;border-radius:5px;overflow:hidden;box-shadow:0 18px 60px #000,0 0 0 1px #ffffff14}#hcov[hidden]{display:none}#hcov img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+#hero.going #hname{font-size:clamp(24px,3.6vw,38px);line-height:1.1;margin:2px 0 14px}#hsmall{color:#c9c9ce}#hbody{flex:1}
+#hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}#hrow[hidden]{display:none}#hgo{display:inline-flex;align-items:center;min-height:48px;padding:4px 30px;margin:0;border-radius:24px;background:#fff!important;color:#0b0b0e;font-weight:600;font-size:18px;line-height:1.15;text-decoration:none}#hstory{min-height:48px;font-weight:500;text-decoration:underline;text-decoration-color:#77777f;text-underline-offset:5px}
+#hrow .pr{flex:1 0 100%;margin:8px 0 0;max-width:420px;color:#c9c9ce}#hrow .pr i{background:#ffffff2e}#hrow .pr u{background:#e02434}#tally{font-size:15px}
+#hero:has(.mypic) #gear,#gear{right:max(10px,calc(4vw - 8px));left:auto;top:10px}
+/* A little light on each shelf, and a thicker board with a shadow under it */
+.case .shelfrow{background:repeating-linear-gradient(#0000 0 calc(var(--H) + 20px),#4a4a53 calc(var(--H) + 20px) calc(var(--H) + 22px),#25252b calc(var(--H) + 22px) calc(var(--H) + 33px),#0000 calc(var(--H) + 33px) calc(var(--H) + 50px));background-size:100% calc(var(--H) + var(--gap) + 20px);--gap:34px;box-shadow:0 18px 22px -16px #000;position:relative}
+.case .shelfrow::before{content:"";position:absolute;z-index:-1;inset:0 0 13px;background:radial-gradient(70% 90% at 50% 100%,#2a2a3399,#0000)}
+.case h2{margin-top:26px}
+.late{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.late::-webkit-scrollbar{display:none}.late button{flex:none;width:104px;text-align:center}.lc{display:block;aspect-ratio:2/3;border-radius:4px;overflow:hidden}.lc img{width:100%;height:100%;object-fit:cover;display:block}.late em{display:block;font-style:normal;margin-top:6px;font-size:15px;color:var(--soft)}.late .strs{margin-top:8px;color:#ffcf3f}.late .strs svg{width:15px;height:15px}#journal .sum{margin:4px 0 14px}
+@media(max-width:600px){#hcov{width:36vw}#hero.going .w{gap:16px}#hgo{padding:4px 22px;font-size:17px}}
+</style>
 <script>
 {
 const TEXT={
@@ -1637,7 +1656,7 @@ const okIn=o=>{const m={all:2,side:1,main:0}[st.mode[o.id]||"all"],sk=new Set(st
 const after=(o,i,no)=>{const a=build(o),ok=okIn(o);for(;i<a.length;i++)if(!st.done[a[i].id]&&a[i]!==no&&ok(a[i]))return a[i]};
 const curOf=o=>after(o,Math.max(0,build(o).findIndex(x=>x.id===st.cur[o.id])));
 const stat=o=>{const v=build(o).filter(okIn(o));return[v.filter(x=>st.done[x.id]).length,v.length,v]};
-function finish(go){const o=ord(),x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=Date.now();st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:"";})}
+function finish(go,o=ord()){const x=curOf(o);if(x)change(()=>{const n=after(o,build(o).indexOf(x),x);st.done[x.id]=Date.now();st.cur[o.id]=n?n.id:x.id;st.last=o.id;st.open=go&&n?n.id:"";})}
 
 /* ---- Shelf: every order is a book, thicker when it has more issues ---- */
 const G=(d,x="")=>`<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6">${d}</g>${x}</svg>`,dot=(x,y,q=3)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="currentColor"/>`,ci=(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q}"/>`;
@@ -1666,13 +1685,15 @@ function fill(id,l){const el=$(id),W=el.clientWidth-16;if(!W||!l.length){el.inne
   const turn=[...S,...rest.filter((o,i)=>i===0),...rest.filter((o,i)=>i===rest.length-1),...rest.filter((o,i)=>i%3===1),...rest];for(const o of turn){if(out.size>=cap)break;if(out.has(o))continue;out.add(o);if(sum()>W)out.delete(o)}
   const sp=all.filter(o=>!out.has(o)).reduce((n,o)=>n+base.get(o),0),z=W<560?1:Math.max(.8,Math.min(1.75,(W-out.size*face-all.length*gap)/sp));
   el.style.setProperty("--H",H+"px");el.innerHTML=all.map((o,i)=>spine(o,i,Math.floor(base.get(o)*z),out.has(o),H)).join("")}
+// The wall at the top: covers from all over the library, a new mix every day.
+function wall(){const day1=new Date().toDateString(),l=[];for(const o of LIB)for(const x of build(o))if(x.tier===0&&pics.has(x.id))l.push([hash(day1+x.id),x.id,x.s]);l.sort((a,b)=>a[0]-b[0]);const sr=new Set(),one=l.filter(q=>!sr.has(q[2])&&sr.add(q[2])),u=[...new Set([...one,...l].map(q=>q[1]))].slice(0,24),key=u.join();if(u.length<12)return"";return[key,u.map(k=>`<img src="${pics.get(k)}" alt="">`).join("")]}
+let wallKey="";
 function shelf(){
-  const all=orders(),o=all.find(y=>y.id===st.last),x=o&&curOf(o),y=x||null,read=Object.keys(st.done).length;
-  const k=y?y.scene:5,[d,n]=o?stat(o):[0,0];
-  const hk=y&&keyOf(o,y),own=hk&&pics.get(hk),W=own||y?[]:[...new Set([...all.map(keyPic),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length*.6|0]):""}),...all.map(z=>{const l=build(z).filter(q=>q.tier===0&&pic(q));return l.length>3?pic(l[l.length-1]):""})])].filter(Boolean);$("hero").style.setProperty("--f",FIELD[k]);$("hart").className=own?"mypic":W.length>5?"wall":"";wear($("hero"),own?tints.get(hk):0);if(own&&!tints.get(hk))measure(hk).then(()=>{keepTints();if(!oid)wear($("hero"),tints.get(hk))},()=>{});
-  $("hart").innerHTML=own?`<img src="${own}" alt="">`:y?face(y,1):W.length>5?W.slice(0,24).map(u=>`<img src="${u}" alt="">`).join(""):art(5,.55,3,ALT[5]);
-  $("hsmall").textContent=y?`Keep reading ${o.name}`:"";$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hgo").hidden=!y;$("hgo").textContent="Continue";
-  $("tally").textContent=y?`${d} of ${n} read in this story${read>d?`, ${read} overall`:""}`:"";
+  const all=orders(),o=all.find(y=>y.id===st.last),y=o&&curOf(o)||null,[d,n]=o?stat(o):[0,0],W=wall(),H=$("hart");
+  if(W){if(wallKey!==W[0]){wallKey=W[0];H.className="wall";H.innerHTML=W[1]}}else{wallKey="";H.className="";H.innerHTML=art(y?y.scene:5,.55,3,ALT[y?y.scene:5])}
+  $("hero").classList.toggle("going",!!y);$("hcov").hidden=$("hrow").hidden=!y;$("hnm").textContent=y?y.s:"Every story, in order";$("hnum").textContent=y&&y.n?"#"+y.n:"";$("hsmall").textContent=y?o.name:"";
+  if(y){const hk=keyOf(o,y),nx=after(o,build(o).indexOf(y),y),open=st.open===y.id,t=open&&nx?nx:y;$("hcov").innerHTML=hk?`<img src="${pics.get(hk)}" alt="">`:face(y,1);$("hcov").style.background=FIELD[y.scene];
+    $("hgo").textContent=open&&nx?(nx.none?"Done, find ":"Done, open ")+nm(nx):y.none?"Find this series":open?"Open again":"Read";$("hgo").href=link(t);inApp?$("hgo").removeAttribute("target"):$("hgo").target="_blank";$("hgo").dataset.a=open&&nx?"next":"open";$("hbar").style.width=(n?d/n*100:0)+"%";$("tally").textContent=`${d} of ${n} read`}
   fill("events",LIB.filter(z=>!z.run));fill("heroes",LIB.filter(z=>z.run===2));fill("runs",[...LIB.filter(z=>z.run===1),...all.filter(z=>z.mine)]);journal();fit();
 }
 // Titles stay low, on the solid color: one line if it fits, two if it doesn't.
@@ -1719,12 +1740,9 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.2
 /* Reading history */
 const byId=id=>{for(const o of orders()){const x=build(o).find(y=>y.id===id);if(x)return[o,x]}return null};
 const fin=o=>{const[d,n,v]=stat(o);return n&&d===n?Math.max(...v.map(y=>st.done[y.id])):0};
-function journal(){const e=Object.entries(st.done).filter(q=>q[1]>1e12).sort((a,b)=>b[1]-a[1]),J=$("journal"),total=Object.keys(st.done).length;J.hidden=!total;
-  const t0=new Date;t0.setHours(0,0,0,0);const days=[...Array(7)].map((_,i)=>{const a=new Date(t0);a.setDate(a.getDate()-6+i);const b=new Date(a);b.setDate(b.getDate()+1);return{a,l:e.filter(q=>q[1]>=+a&&q[1]<+b)}}),wk=days.reduce((n,q)=>n+q.l.length,0);
-  const f=LIB.concat(orders().filter(o=>o.mine)).map(o=>[o,fin(o)]).filter(q=>q[1]);
-  J.innerHTML=`<h2>Your reading</h2><div class="jn"><div class="wk" ${e.length?"":"hidden"} role="img" aria-label="${wk} read in the last 7 days">${days.map(({a,l},i)=>`<div><span>${l.length||""}</span><i>${l.slice(0,11).reverse().map(q=>`<u style="background:${FIELD[byId(q[0])?.[1].scene??0]}"></u>`).join("")}</i><b>${i===6?"Today":a.toLocaleDateString(undefined,{weekday:"short"})}</b></div>`).join("")}</div>
-<p class="sum">${e.length?`<b>${wk}</b> in the last 7 days. <b>${total}</b> in all.${f.length?` <b>${f.length}</b> ${f.length===1?"story":"stories"} finished.`:""}`:`${total?`<b>${total}</b> read so far. `:""}Comics you finish from now on stack up here by day.`}</p>
-${e.length?`<div class="rec">${e.slice(0,3).map(([id,w])=>{const q=byId(id);if(!q)return"";const x=q[1];return`<button data-r="${esc(id)}"><span class="th" style="background:${FIELD[x.scene]}">${face(x)}</span><span><b>${esc(nm(x))}</b>${st.note[id]?`<q>${esc(st.note[id])}</q>`:day(w)}</span>${rated(st.rate[id])||"<em>Rate</em>"}</button>`}).join("")}</div>`:""}</div>`}
+function journal(){const e=Object.entries(st.done).filter(q=>q[1]>1e12).sort((a,b)=>b[1]-a[1]),J=$("journal"),total=Object.keys(st.done).length;J.hidden=!total;if(!total)return;
+  const wk=e.filter(q=>q[1]>Date.now()-6048e5).length,f=orders().filter(fin).length;
+  J.innerHTML=`<h2>Lately</h2><p class="sum">${wk?`<b>${wk}</b> read this week, `:""}<b>${total}</b> in all${f?`, <b>${f}</b> ${f===1?"story":"stories"} finished`:""}</p>${e.length?`<div class="late">${e.slice(0,14).map(([id])=>{const q=byId(id);if(!q)return"";const x=q[1];return`<button data-r="${esc(id)}" aria-label="${esc(nm(x))}, rate it or add a note"><span class="lc" style="background:${FIELD[x.scene]}">${face(x)}</span>${rated(st.rate[id])||`<em>${esc(x.n?"#"+x.n:"")}</em>`}</button>`}).join("")}</div>`:""}`}
 let rid="";
 function rateBox(id){rid=id;const q=byId(id);if(!q)return;const x=q[1],o=q[0];$("rname").textContent=nm(x);$("rwhen").textContent=st.done[id]>1e12?"Read "+day(st.done[id]):st.done[id]?"Read":"Not read yet";$("rnote").value=st.note[id]||"";rateStars();if(!$("ratebox").open)$("ratebox").showModal()}
 const rateStars=()=>{$("rstars").innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} ${n===1?"star":"stars"}" aria-pressed="${st.rate[rid]===n}" class="${st.rate[rid]>=n?"on":""}">${STAR}</button>`).join("")};
@@ -1821,7 +1839,9 @@ S.addEventListener("click",e=>{if(slid){slid=false;e.stopPropagation();e.prevent
 $("gear").onclick=()=>$("setd").showModal();$("setx").onclick=()=>$("setd").close();$("setd").onclick=e=>{if(e.target===$("setd"))$("setd").close()};
 $("scov").onclick=()=>$("sfile").click();$("sfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)coverPic(f)};$("sdrop").onclick=()=>coverPic(null);
 addEventListener("paste",e=>{if(!$("stage").open||moving)return;const f=[...e.clipboardData.items].find(q=>q.type.startsWith("image/"))?.getAsFile();e.preventDefault();if(f)coverPic(f);else $("smsg").textContent="That wasn't a picture. Right-click one, choose Copy image, then try again."});
-$("hgo").onclick=()=>go(st.last);$("sopen").onclick=openBook;$("bk").onclick=openBook;$("sback").onclick=putBack;$("stage").addEventListener("cancel",e=>{e.preventDefault();putBack()});$("stage").onclick=e=>{if(e.target===$("stage")||e.target===$("sgrid"))putBack()};
+$("hcov").onclick=$("hstory").onclick=()=>go(st.last);
+$("hgo").addEventListener("click",()=>{const o=orders().find(y=>y.id===st.last),x=o&&curOf(o),w=$("hgo").dataset.a;if(x)setTimeout(()=>{w==="next"?finish(true,o):change(()=>{st.open=x.id;st.cur[o.id]=x.id;st.last=o.id})},60)});
+$("sopen").onclick=openBook;$("bk").onclick=openBook;$("sback").onclick=putBack;$("stage").addEventListener("cancel",e=>{e.preventDefault();putBack()});$("stage").onclick=e=>{if(e.target===$("stage")||e.target===$("sgrid"))putBack()};
 let closed=0;
 $("journal").onclick=e=>{const b=e.target.closest("[data-r]");if(b)rateBox(b.dataset.r)};
 $("rateb").onclick=()=>{$("pop").close();rateBox(pick)};
